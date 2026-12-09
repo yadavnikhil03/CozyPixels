@@ -1,6 +1,6 @@
 const { after, before, test } = require('node:test');
 const assert = require('node:assert/strict');
-const { app } = require('./server');
+const app = require('./server');
 const allWallpapers = require('./wallpapers.json');
 
 let server;

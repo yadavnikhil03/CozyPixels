@@ -1,21 +1,29 @@
 {
-  "experimentalServices": {
+  "services": {
     "frontend": {
       "root": "frontend",
-      "routePrefix": "/",
       "framework": "astro"
     },
     "backend": {
       "root": "backend",
-      "routePrefix": "/api",
+      "framework": "express",
       "entrypoint": "server.js"
     }
   },
-  "functions": {
-    "backend/**/*.js": {
-      "excludeFiles": "{desktop,frontend,extension,.git}/**"
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
     }
-  },
+  ],
   "headers": [
     {
       "source": "/(.*)",

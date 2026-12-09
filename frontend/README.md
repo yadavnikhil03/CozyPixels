@@ -22,6 +22,13 @@ To refresh `public/wallpapers.json` after changing the image collection, run
 `node ../backend/generate.js` from this directory or `node generate.js` from
 `../backend`.
 
+## Vercel deployment
+
+This repository deploys its Astro website and Express API as Vercel Services.
+Set the Vercel project root to the repository root and the framework preset to
+**Services**. `vercel.json` routes `/api/*` to the backend and all other paths
+to the frontend; do not set the project root to `frontend/`.
+
 ## Other checks
 
 - `npm run lint` checks the frontend source with ESLint.
