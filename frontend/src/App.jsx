@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef, useDeferredValue, useMemo } from 'react';
 import { LazyMotion, domAnimation, m, AnimatePresence } from 'motion/react';
-import { LuGithub, LuWind, LuRotateCcw, LuChevronRight, LuChevronLeft, LuCopy, LuCheck, LuImage, LuTrees, LuBuilding, LuMoon, LuSun, LuPalette, LuLayoutGrid, LuDownload, LuSearch } from 'react-icons/lu';
+import { LuGithub, LuWind, LuRotateCcw, LuChevronRight, LuChevronLeft, LuCopy, LuCheck, LuImage, LuTrees, LuBuilding, LuMoon, LuSun, LuPalette, LuLayoutGrid, LuDownload, LuSearch, LuSparkles } from 'react-icons/lu';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import SanctuaryMode from './components/forgeui/sanctuary-mode';

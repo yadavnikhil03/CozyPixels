@@ -40,8 +40,10 @@ app.use('/api/', apiLimiter);
 // Security: Restrict CORS to trusted origins only
 const allowedOrigins = [
   'https://cozy-pixels.vercel.app',
-  'https://cozy-pixels.eu.org',
+  'https://cozypixels.eu.org',
   'http://localhost:3000',
+  'http://localhost:4321',
+  'http://localhost:5176',
   'http://localhost:1420'
 ];
 
@@ -50,7 +52,7 @@ app.use(cors({
     if (!origin || allowedOrigins.includes(origin)) {
       callback(null, origin);
     } else {
-      callback(new Error('Not allowed by CORS'));
+      callback(null, false);
     }
   },
   credentials: false,
@@ -77,6 +79,41 @@ app.use('/static', (req, res, next) => {
 app.use(express.static(staticDir));
 
 const allWallpapers = require('./wallpapers.json');
+const MAX_PAGE_SIZE = 100;
+const MAX_SEARCH_LENGTH = 100;
+
+function getQueryString(value, name) {
+  if (value === undefined) return { value: undefined };
+  if (typeof value !== 'string') {
+    return { error: `${name} must be a string` };
+  }
+  const normalized = value.trim();
+  if ((name === 'search' || name === 'q') && normalized.length > MAX_SEARCH_LENGTH) {
+    return { error: `${name} must be ${MAX_SEARCH_LENGTH} characters or less` };
+  }
+  return { value: normalized };
+}
+
+function filterWallpapers({ category, search }) {
+  let filtered = allWallpapers;
+  if (category) {
+    filtered = filtered.filter(w => w.category.toLowerCase() === category.toLowerCase());
+  }
+  if (search) {
+    const query = search.toLowerCase();
+    filtered = filtered.filter(w =>
+      w.name.toLowerCase().includes(query) ||
+      w.category.toLowerCase().includes(query)
+    );
+  }
+  return filtered;
+}
+
+function parsePositiveInteger(value) {
+  if (typeof value !== 'string' || !/^[1-9]\d*$/.test(value)) return null;
+  const parsed = Number(value);
+  return Number.isSafeInteger(parsed) ? parsed : null;
+}
 
 app.get('/', (req, res) => {
   res.json({ status: 'ok', message: 'CozyPixels API is running smoothly on Render!' });
@@ -88,30 +125,36 @@ app.get('/wallpapers', (req, res) => {
 
 
 app.get('/api/wallpapers', (req, res) => {
-  const { page, limit, search, category: cat } = req.query;
-  let filtered = [...allWallpapers];
-  if (cat) filtered = filtered.filter(w => w.category === cat);
-
-  // Secure search implementation with input validation and sanitization
-  if (search) {
-    // Input validation: allow alphanumeric characters, spaces, and basic punctuation
-    const sanitizedSearch = String(search).replace(/[^\w\s\-.,]/g, '').trim();
-    const safeSearch = sanitizedSearch.toLowerCase();
-
-    if (safeSearch) {
-      filtered = filtered.filter(w =>
-        w.name.toLowerCase().includes(safeSearch) ||
-        w.category.toLowerCase().includes(safeSearch)
-      );
-    }
+  const { page, limit } = req.query;
+  const searchResult = getQueryString(req.query.search, 'search');
+  const categoryResult = getQueryString(req.query.category, 'category');
+  if (searchResult.error) {
+    return res.status(400).json({ error: 'Invalid search query', message: searchResult.error });
+  }
+  if (categoryResult.error) {
+    return res.status(400).json({ error: 'Invalid category', message: categoryResult.error });
   }
 
-  if (page && limit) {
-    const p = parseInt(page), l = parseInt(limit);
-    if (isNaN(p) || isNaN(l) || p < 1 || l < 1) {
+  const hasPage = page !== undefined;
+  const hasLimit = limit !== undefined;
+  if (hasPage !== hasLimit) {
+    return res.status(400).json({
+      error: 'Invalid pagination parameters',
+      message: 'Page and limit must be provided together'
+    });
+  }
+
+  const filtered = filterWallpapers({
+    category: categoryResult.value,
+    search: searchResult.value
+  });
+  if (hasPage) {
+    const p = parsePositiveInteger(page);
+    const l = parsePositiveInteger(limit);
+    if (!p || !l || l > MAX_PAGE_SIZE || !Number.isSafeInteger((p - 1) * l)) {
       return res.status(400).json({
         error: 'Invalid pagination parameters',
-        message: 'Page and limit must be positive integers'
+        message: `Page and limit must be positive integers; limit cannot exceed ${MAX_PAGE_SIZE}`
       });
     }
     const start = (p - 1) * l;
@@ -142,21 +185,14 @@ app.get('/api/collection/:name', (req, res) => {
 });
 
 app.get('/api/wallpapers/search', (req, res) => {
-  const q = req.query.q?.toLowerCase() || '';
-
-  // Validate search query length
-  if (q.length > 100) {
+  const queryResult = getQueryString(req.query.q, 'q');
+  if (queryResult.error) {
     return res.status(400).json({
-      error: 'Search query too long',
-      message: 'Search query must be 100 characters or less'
+      error: 'Invalid search query',
+      message: queryResult.error
     });
   }
-
-  const filtered = allWallpapers.filter(w =>
-    w.name.toLowerCase().includes(q) ||
-    w.category.toLowerCase().includes(q)
-  );
-  res.json(filtered);
+  res.json(filterWallpapers({ search: queryResult.value }));
 });
 
 // Security: Enhanced error handling middleware
@@ -179,6 +215,10 @@ app.use((req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server started on port ${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server started on port ${PORT}`);
+  });
+}
+
+module.exports = { app };

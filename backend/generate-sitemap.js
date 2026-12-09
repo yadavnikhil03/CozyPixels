@@ -4,6 +4,7 @@ const path = require('path');
 const wallpapersPath = path.join(__dirname, 'wallpapers.json');
 const sitemapPath = path.join(__dirname, '..', 'frontend', 'public', 'sitemap.xml');
 const BASE_URL = 'https://cozypixels.eu.org';
+const WALLPAPER_BASE_URL = 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public';
 
 let wallpapers = [];
 try {
@@ -28,7 +29,7 @@ wallpapers.forEach(wp => {
   xml += `  <url>\n`;
   xml += `    <loc>${BASE_URL}/</loc>\n`;
   xml += `    <image:image>\n`;
-  xml += `      <image:loc>${BASE_URL}${wp.path}</image:loc>\n`;
+  xml += `      <image:loc>${WALLPAPER_BASE_URL}${wp.path}</image:loc>\n`;
   xml += `      <image:title><![CDATA[${wp.name}]]></image:title>\n`;
   xml += `      <image:caption><![CDATA[CozyPixels ${wp.category} Wallpaper - ${wp.name}]]></image:caption>\n`;
   xml += `    </image:image>\n`;

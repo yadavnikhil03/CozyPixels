@@ -5,7 +5,7 @@
   <p><strong>A curated collection of minimalist, serene, and high-resolution wallpapers.</strong></p>
   
   <p>
-    <a href="https://cozy-pixels.vercel.app/"><strong>Visit the Website -></strong></a>
+    <a href="https://cozypixels.eu.org/"><strong>Visit the Website -></strong></a>
   </p>
 </div>
 
@@ -15,8 +15,9 @@
 CozyPixels started as a collection of beautiful wallpapers and turned into a dedicated website, a browser extension, and a native desktop app. The goal is to provide a clean, distraction-free environment for your workspace. 
 
 - **Focus Mode**: Open any wallpaper in full-screen to remove distractions.
-- **Productivity**: Includes a Pomodoro timer built directly into the site.
-- **Ambient Sounds**: Listen to high-quality ambient noise to stay in the zone.
+- **Wallpaper discovery**: Browse curated collections and preview wallpapers before downloading.
+- **Desktop and browser apps**: Keep a rotating wallpaper on your desktop or new-tab page.
+- **Sanctuary Mode**: Use a Pomodoro-style focus timer with optional ambient audio.
 
 ## Desktop App & Browser Extension
 We built native desktop and browser apps to integrate these wallpapers directly into your daily workflow.
@@ -44,7 +45,47 @@ We also built a Chrome extension that replaces your new tab page with a rotating
 5. Click **Load unpacked** and select the folder you extracted.
 
 ### Local Development
-If images do not appear while running locally, make sure the backend is running on port `3001` and the frontend is running on port `5176`. The site and extension both read wallpapers from the shared static image folders.
+The website is a static Astro app and serves its catalog from `frontend/public/wallpapers.json`; it does not require the API server to run.
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Astro serves the site at `http://localhost:4321` by default. To rebuild the wallpaper catalog after adding or moving images:
+
+```bash
+node backend/generate.js
+```
+
+The optional API server runs separately on port `3001`:
+
+```bash
+cd backend
+npm install
+npm run dev
+```
+
+### Wallpaper storage and optimization
+
+The original wallpaper collection is served through jsDelivr from this repository.
+Vercel excludes local wallpaper folders from its deployment; the app keeps the
+catalog and loads the images from the CDN. To prepare a high-quality, 4K-capped
+WebP conversion while preserving embedded attribution metadata:
+
+```bash
+npm --prefix backend install
+npm --prefix backend run optimize:wallpapers -- --dry-run
+npm --prefix backend run optimize:wallpapers
+```
+
+The optimizer keeps animated GIFs and video files unchanged. It retains
+IPTC-tagged PNGs, images whose metadata cannot be preserved, and images that
+trigger decoder warnings without modifying them. Review those warnings before
+publishing. After converting the image collection, publish the changes before
+releasing a desktop-app update. Older desktop releases use a pinned catalog URL
+and will need to be updated after the asset-history migration.
 
 ## Collections
 We feature wallpapers based on popular developer themes:

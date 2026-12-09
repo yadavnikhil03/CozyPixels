@@ -1,7 +1,25 @@
+frontend/public/Abstract/**
+frontend/public/Animated/**
+frontend/public/Anime/**
+frontend/public/Cars/**
 frontend/public/Catppuccin/**
+frontend/public/Cyberpunk/**
+frontend/public/Decay/**
+frontend/public/Gruvbox/**
+frontend/public/Japanese/**
+frontend/public/Linux/**
+frontend/public/Misc/**
+frontend/public/Monochrome/**
+frontend/public/Nature/**
 frontend/public/Nord/**
 frontend/public/One Dark/**
+frontend/public/Other Themes/**
+frontend/public/Pastel/**
+frontend/public/Purple/**
+frontend/public/Space/**
 frontend/public/Spiderman/**
+frontend/public/Tokyo Night/**
+frontend/public/Windows/**
 
 desktop/**
 

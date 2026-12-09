@@ -8,6 +8,54 @@ const {
   title = "CozyPixels | 4K Aesthetic Wallpapers for PC & Mobile",
   description = "Download 900+ free minimalist 4K wallpapers for PC, Mac, iOS, and Android. Explore aesthetic backgrounds, Catppuccin themes, and dark mode wallpapers."
 } = Astro.props;
+
+const siteOrigin = Astro.site?.origin ?? 'https://cozypixels.eu.org';
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteOrigin}/#organization`,
+      "name": "CozyPixels",
+      "url": `${siteOrigin}/`,
+      "logo": {
+        "@type": "ImageObject",
+        "@id": `${siteOrigin}/#logo`,
+        "url": `${siteOrigin}/favicon.svg`,
+        "caption": "CozyPixels Logo"
+      },
+      "sameAs": ["https://github.com/yadavnikhil03/CozyPixels"]
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteOrigin}/#person`,
+      "name": "Nikhil Yadav",
+      "url": "https://github.com/yadavnikhil03",
+      "sameAs": ["https://github.com/yadavnikhil03"]
+    },
+    {
+      "@type": ["WebSite", "WebApplication"],
+      "@id": `${siteOrigin}/#website`,
+      "url": `${siteOrigin}/`,
+      "name": "CozyPixels",
+      "alternateName": ["Cozy Pixels", "cozypixels"],
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Windows, macOS, Linux, Web",
+      "description": "A curated collection of minimalist wallpapers, with desktop and browser apps.",
+      "publisher": { "@id": `${siteOrigin}/#organization` },
+      "author": { "@id": `${siteOrigin}/#person` },
+      "potentialAction": [{
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": `${siteOrigin}/?q={search_term_string}`
+        },
+        "query-input": "required name=search_term_string"
+      }]
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -18,7 +66,7 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="manifest" href="/manifest.json" />
-    <link rel="canonical" href="https://cozy-pixels.vercel.app/" />
+    <link rel="canonical" href={canonicalUrl} />
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
@@ -27,78 +75,22 @@ const {
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://cozy-pixels.vercel.app/" />
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="https://cozy-pixels.vercel.app/og-image.png" />
+    <meta property="og:image" content={`${siteOrigin}/og-image.png`} />
     
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@yadavnikhil03" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://cozy-pixels.vercel.app/og-image.png" />
+    <meta name="twitter:image" content={`${siteOrigin}/og-image.png`} />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <meta name="theme-color" content="#505b93" />
 
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@graph": [
-        {
-          "@type": "Organization",
-          "@id": "https://cozy-pixels.vercel.app/#organization",
-          "name": "CozyPixels",
-          "url": "https://cozy-pixels.vercel.app/",
-          "logo": {
-            "@type": "ImageObject",
-            "@id": "https://cozy-pixels.vercel.app/#logo",
-            "url": "https://cozy-pixels.vercel.app/favicon.svg",
-            "caption": "CozyPixels Logo"
-          },
-          "sameAs": [
-            "https://github.com/yadavnikhil03/CozyPixels"
-          ]
-        },
-        {
-          "@type": "Person",
-          "@id": "https://cozy-pixels.vercel.app/#person",
-          "name": "Nikhil Yadav",
-          "url": "https://github.com/yadavnikhil03",
-          "sameAs": [
-            "https://github.com/yadavnikhil03"
-          ]
-        },
-        {
-          "@type": ["WebSite", "WebApplication"],
-          "@id": "https://cozy-pixels.vercel.app/#website",
-          "url": "https://cozy-pixels.vercel.app/",
-          "name": "CozyPixels",
-          "alternateName": ["Cozy Pixels", "cozypixels"],
-          "applicationCategory": "DesignApplication",
-          "operatingSystem": "Windows, macOS, Linux, Web",
-          "description": "Curated collection of 900+ free minimalist and aesthetic 4K wallpapers for desktop and mobile, along with a dedicated Desktop App and Chrome Extension.",
-          "publisher": {
-            "@id": "https://cozy-pixels.vercel.app/#organization"
-          },
-          "author": {
-            "@id": "https://cozy-pixels.vercel.app/#person"
-          },
-          "potentialAction": [
-            {
-              "@type": "SearchAction",
-              "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://cozy-pixels.vercel.app/?q={search_term_string}"
-              },
-              "query-input": "required name=search_term_string"
-            }
-          ]
-        }
-      ]
-    }
-    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}></script>
   </head>
   <body>
     <slot />

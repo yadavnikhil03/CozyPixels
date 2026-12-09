@@ -1,16 +1,28 @@
-# React + Vite
+# CozyPixels website
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The website is an Astro app with React islands. Wallpaper images and the generated
+catalog are served from `public/` during development. Production wallpaper images
+are loaded from the project CDN, so Vercel deployments exclude the local image
+directories. The API server is optional for local website development.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+npm install
+npm run dev
+```
 
-## React Compiler
+Astro runs at `http://localhost:4321` by default. Build and validate the site with:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+npm run build
+```
 
-## Expanding the ESLint configuration
+To refresh `public/wallpapers.json` after changing the image collection, run
+`node ../backend/generate.js` from this directory or `node generate.js` from
+`../backend`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Other checks
+
+- `npm run lint` checks the frontend source with ESLint.
+- `npm run preview` serves the last production build locally.

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { LazyMotion, domAnimation, m, AnimatePresence } from 'motion/react';
 import { LuPlay, LuPause, LuRotateCcw, LuVolume2, LuVolumeX, LuX, LuMaximize2, LuMinimize2, LuWind } from 'react-icons/lu';
 import { cn } from '../../lib/utils';
@@ -32,13 +32,15 @@ const SanctuaryMode = ({ wallpaper, onClose }) => {
   const controlsTimeoutRef = useRef(null);
 
   useEffect(() => {
-    if (isActive && timeLeft > 0) {
-      timerRef.current = setInterval(() => {
-        setTimeLeft((prev) => prev - 1);
-      }, 1000);
-    } else if (timeLeft === 0) {
-      setIsActive(false);
-    }
+    if (!isActive || timeLeft <= 0) return undefined;
+    timerRef.current = setInterval(() => {
+      setState(prev => {
+        if (prev.timeLeft <= 1) {
+          return { ...prev, timeLeft: 0, isActive: false };
+        }
+        return { ...prev, timeLeft: prev.timeLeft - 1 };
+      });
+    }, 1000);
     return () => clearInterval(timerRef.current);
   }, [isActive, timeLeft]);
 
