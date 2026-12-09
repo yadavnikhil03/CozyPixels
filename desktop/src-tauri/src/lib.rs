@@ -258,6 +258,7 @@ async fn set_lock_screen(url: String) -> Result<String, String> {
     
     #[cfg(not(target_os = "windows"))]
     {
+        let _ = url;
         return Err("Lock screen setting is only supported on Windows".to_string());
     }
 }
@@ -639,56 +640,50 @@ unsafe extern "system" fn enum_child_workerw_proc(child: HWND, lparam: LPARAM) -
     1
 }
 
+#[cfg(target_os = "windows")]
 fn wallpaper_host_hwnd() -> winapi::shared::windef::HWND {
-    #[cfg(target_os = "windows")]
-    {
-        use winapi::um::winuser::{EnumWindows, FindWindowA, FindWindowExA, SendMessageTimeoutA, SMTO_NORMAL, EnumChildWindows};
-        unsafe {
-            let progman = FindWindowA(c"Progman".as_ptr(), std::ptr::null_mut());
-            let mut result = 0;
-            let sm_res = SendMessageTimeoutA(progman, 0x052C, 0, 0, SMTO_NORMAL, 1000, &mut result);
-            eprintln!("[CozyPixels DEBUG] Sent 0x052C to Progman, sm_res: {}, result: {}, err: {}", sm_res, result, winapi::um::errhandlingapi::GetLastError());
+    use winapi::um::winuser::{EnumWindows, FindWindowA, FindWindowExA, SendMessageTimeoutA, SMTO_NORMAL, EnumChildWindows};
+    unsafe {
+        let progman = FindWindowA(c"Progman".as_ptr(), std::ptr::null_mut());
+        let mut result = 0;
+        let sm_res = SendMessageTimeoutA(progman, 0x052C, 0, 0, SMTO_NORMAL, 1000, &mut result);
+        eprintln!("[CozyPixels DEBUG] Sent 0x052C to Progman, sm_res: {}, result: {}, err: {}", sm_res, result, winapi::um::errhandlingapi::GetLastError());
 
-            // FIRST: Prefer a valid child WorkerW of Progman
-            let mut child_workerw: HWND = std::ptr::null_mut();
-            EnumChildWindows(progman, Some(enum_child_workerw_proc), &mut child_workerw as *mut HWND as LPARAM);
+        // FIRST: Prefer a valid child WorkerW of Progman
+        let mut child_workerw: HWND = std::ptr::null_mut();
+        EnumChildWindows(progman, Some(enum_child_workerw_proc), &mut child_workerw as *mut HWND as LPARAM);
 
-            if !child_workerw.is_null() {
-                eprintln!("[CozyPixels DEBUG] Selected CHILD WorkerW HWND: {:?}", child_workerw);
-                return child_workerw;
-            }
-
-            // FALLBACK: Top-level EnumWindows
-            WORKERW = std::ptr::null_mut();
-            let mut retries = 0;
-            while WORKERW.is_null() && retries < 10 {
-                EnumWindows(Some(enum_windows_proc), 0);
-                if !WORKERW.is_null() {
-                    break;
-                }
-                std::thread::sleep(std::time::Duration::from_millis(50));
-                retries += 1;
-            }
-            
-            if WORKERW.is_null() {
-                eprintln!("[CozyPixels DEBUG] WorkerW discovery failed after retries.");
-                if !progman.is_null() {
-                    let shell = FindWindowExA(progman, std::ptr::null_mut(), c"SHELLDLL_DefView".as_ptr(), std::ptr::null_mut());
-                    if !shell.is_null() {
-                        eprintln!("[CozyPixels DEBUG] Runtime evidence: Progman hosts SHELLDLL_DefView directly. Falling back to Progman.");
-                        WORKERW = progman;
-                    }
-                }
-            }
-            
-            let w = WORKERW;
-            eprintln!("[CozyPixels DEBUG] Final selected WorkerW HWND: {:?}", w);
-            w
+        if !child_workerw.is_null() {
+            eprintln!("[CozyPixels DEBUG] Selected CHILD WorkerW HWND: {:?}", child_workerw);
+            return child_workerw;
         }
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        std::ptr::null_mut()
+
+        // FALLBACK: Top-level EnumWindows
+        WORKERW = std::ptr::null_mut();
+        let mut retries = 0;
+        while WORKERW.is_null() && retries < 10 {
+            EnumWindows(Some(enum_windows_proc), 0);
+            if !WORKERW.is_null() {
+                break;
+            }
+            std::thread::sleep(std::time::Duration::from_millis(50));
+            retries += 1;
+        }
+
+        if WORKERW.is_null() {
+            eprintln!("[CozyPixels DEBUG] WorkerW discovery failed after retries.");
+            if !progman.is_null() {
+                let shell = FindWindowExA(progman, std::ptr::null_mut(), c"SHELLDLL_DefView".as_ptr(), std::ptr::null_mut());
+                if !shell.is_null() {
+                    eprintln!("[CozyPixels DEBUG] Runtime evidence: Progman hosts SHELLDLL_DefView directly. Falling back to Progman.");
+                    WORKERW = progman;
+                }
+            }
+        }
+
+        let w = WORKERW;
+        eprintln!("[CozyPixels DEBUG] Final selected WorkerW HWND: {:?}", w);
+        w
     }
 }
 
