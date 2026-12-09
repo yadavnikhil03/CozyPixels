@@ -1,6 +1,10 @@
 # Changelog
 
-## [1.6.1] - 2026-09-17
+## [1.6.1] - 2026-12-09
+
+### Improved
+
+- Desktop wallpaper catalog and asset URLs now follow `main`, so optimized wallpaper updates are available without pinning an older commit.
 
 ### Fixed
 
