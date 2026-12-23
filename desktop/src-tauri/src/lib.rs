@@ -8,6 +8,7 @@ use sha2::{Digest, Sha256};
 
 #[cfg(target_os = "windows")]
 mod gif_wallpaper;
+mod wallpaper_engine;
 
 const APP_USER_AGENT: &str = "CozyPixels-Desktop/1.0 (https://cozy-pixels.vercel.app)";
 
@@ -36,17 +37,14 @@ struct WallpaperInfo {
 
 #[tauri::command]
 async fn set_wallpaper(app: tauri::AppHandle, url: String) -> Result<String, String> {
+    wallpaper_engine::WALLPAPER_GENERATION.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
     #[cfg(target_os = "windows")]
     {
-        if let Some(video_window) = app.get_webview_window("video_bg") {
-            video_window
-                .destroy()
-                .map_err(|e| format!("Failed to stop live wallpaper: {}", e))?;
-        }
-        let app_for_main = app.clone();
-        if dispatch_main(&app_for_main, || unsafe { gif_wallpaper::destroy(); }).is_err() {
-            return Err("Failed to stop animated wallpaper".to_string());
-        }
+        cleanup_live_wallpapers(&app).await?;
+    }
+    wallpaper_engine::clear_engine_state();
+    if let Ok(mut guard) = VIDEO_WALLPAPER_URL.lock() {
+        *guard = None;
     }
 
     if !url.starts_with("http://") && !url.starts_with("https://") {
@@ -473,61 +471,84 @@ async fn delete_cached_wallpaper(app: tauri::AppHandle, url: String) -> Result<(
 }
 
 #[cfg(target_os = "windows")]
-use winapi::shared::windef::HWND;
-#[cfg(target_os = "windows")]
-use winapi::shared::minwindef::{BOOL, LPARAM};
+async fn cleanup_live_wallpapers(app: &tauri::AppHandle) -> Result<(), String> {
+    let (tx, rx) = std::sync::mpsc::channel::<()>();
+    let app_for_main = app.clone();
+    dispatch_main(app, move || {
+        unsafe {
+            gif_wallpaper::destroy();
+        }
+        if let Some(old) = app_for_main.get_webview_window("video_bg") {
+            if let Ok(hwnd) = old.hwnd() {
+                unsafe {
+                    let raw: winapi::shared::windef::HWND = std::mem::transmute(hwnd);
+                    winapi::um::winuser::ShowWindow(raw, winapi::um::winuser::SW_HIDE);
+                    winapi::um::winuser::SetParent(raw, std::ptr::null_mut());
+                }
+            }
+            let _ = old.destroy();
+        }
+        let _ = tx.send(());
+    })?;
+    let _ = rx.recv_timeout(Duration::from_millis(800));
 
-#[cfg(target_os = "windows")]
-fn wallpaper_host_hwnd() -> HWND {
-    use winapi::um::winuser::{
-        EnumWindows, FindWindowA, FindWindowExA, GetClassNameA, GetParent,
-        IsWindowVisible, SendMessageTimeoutA, SMTO_NORMAL,
-    };
-
-    struct HostScan {
-        progman: HWND,
-        found: HWND,
+    // Bounded confirmation loop so a replacement window never collides with the old label.
+    for _ in 0..25 {
+        if app.get_webview_window("video_bg").is_none() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(20)).await;
     }
+    Ok(())
+}
 
-    unsafe extern "system" fn find_host_proc(hwnd: HWND, lparam: LPARAM) -> BOOL {
-        let ctx = &mut *(lparam as *mut HostScan);
-        if IsWindowVisible(hwnd) != 0 {
-            let mut class = [0i8; 64];
-            GetClassNameA(hwnd, class.as_mut_ptr(), class.len() as i32);
-            let name = std::ffi::CStr::from_ptr(class.as_ptr()).to_string_lossy();
-            if name == "WorkerW"
-                && (ctx.progman.is_null() || GetParent(hwnd) == ctx.progman)
-                && FindWindowExA(
-                    hwnd,
-                    std::ptr::null_mut(),
-                    b"SHELLDLL_DefView\0".as_ptr() as *const i8,
-                    std::ptr::null_mut(),
-                )
-                .is_null()
-            {
-                ctx.found = hwnd;
-                return 0;
+#[cfg(target_os = "windows")]
+fn reapply_geometry_internal(app: &tauri::AppHandle) {
+    let app_clone = app.clone();
+    let _ = dispatch_main(app, move || {
+        let Some(host) = wallpaper_engine::win::resolve_desktop_host() else {
+            return;
+        };
+        let (monitor_name, target_rect, _) = wallpaper_engine::win::resolve_target_rect(None);
+        let host_class = wallpaper_engine::win::window_class_name(host.parent);
+
+        if let Some(hwnd) = gif_wallpaper::current_hwnd() {
+            if let Ok(actual) = unsafe { gif_wallpaper::reposition(&host, target_rect) } {
+                if let Ok(mut st) = wallpaper_engine::engine_state().lock() {
+                    st.active_hwnd = hwnd as usize;
+                    st.parent_hwnd = host.parent as usize;
+                    st.worker_w_hwnd = host.worker_w as usize;
+                    st.expected_monitor_name = monitor_name;
+                    st.target_rect = target_rect;
+                    st.is_raised_desktop = host.is_raised_desktop;
+                    st.host_window_class = host_class;
+                }
+                let _ = app_clone.emit("wallpaper-diagnostics-updated", actual);
+            }
+            return;
+        }
+
+        if let Some(video_window) = app_clone.get_webview_window("video_bg") {
+            if let Ok(hwnd) = video_window.hwnd() {
+                let raw: winapi::shared::windef::HWND = unsafe { std::mem::transmute(hwnd) };
+                if let Ok(actual) = unsafe {
+                    wallpaper_engine::win::attach_and_position_hwnd(raw, &host, target_rect, true)
+                } {
+                    if let Ok(mut st) = wallpaper_engine::engine_state().lock() {
+                        st.active_hwnd = raw as usize;
+                        st.parent_hwnd = host.parent as usize;
+                        st.worker_w_hwnd = host.worker_w as usize;
+                        st.expected_monitor_name = monitor_name;
+                        st.target_rect = target_rect;
+                        st.is_raised_desktop = host.is_raised_desktop;
+                        st.host_window_class = host_class;
+                    }
+                    let _ = app_clone.emit("wallpaper-resume", true);
+                    let _ = app_clone.emit("wallpaper-diagnostics-updated", actual);
+                }
             }
         }
-        1
-    }
-
-    unsafe {
-        let progman = FindWindowA(b"Progman\0".as_ptr() as *const i8, std::ptr::null_mut());
-        if !progman.is_null() {
-            let mut result: usize = 0;
-            SendMessageTimeoutA(progman, 0x052C, 0, 0, SMTO_NORMAL, 1000, &mut result);
-        }
-        for _ in 0..25 {
-            let mut ctx = HostScan { progman, found: std::ptr::null_mut() };
-            EnumWindows(Some(find_host_proc), &mut ctx as *mut HostScan as LPARAM);
-            if !ctx.found.is_null() {
-                return ctx.found;
-            }
-            std::thread::sleep(std::time::Duration::from_millis(40));
-        }
-        progman
-    }
+    });
 }
 
 #[cfg(target_os = "windows")]
@@ -560,45 +581,177 @@ where
 {
     app.run_on_main_thread(f).map_err(|e| e.to_string())
 }
+
 #[tauri::command]
 async fn set_video_wallpaper(
     app: tauri::AppHandle,
     url: String,
     player_url: Option<String>,
 ) -> Result<(), String> {
+    let generation = wallpaper_engine::WALLPAPER_GENERATION
+        .fetch_add(1, std::sync::atomic::Ordering::SeqCst)
+        + 1;
     let resolved_url = player_url.clone().unwrap_or_else(|| url.clone());
     if let Ok(mut guard) = VIDEO_WALLPAPER_URL.lock() {
-        *guard = Some(resolved_url);
+        *guard = Some(resolved_url.clone());
     }
 
     #[cfg(target_os = "windows")]
     {
         let video_url = player_url.unwrap_or_else(|| url.clone());
-
         let lower = video_url.to_lowercase();
-        if !lower.ends_with(".gif") {
-            return Err("Animated desktop wallpapers currently support GIF files".to_string());
+
+        // Always tear down BOTH previous GIF and WebView2 wallpaper windows deterministically.
+        cleanup_live_wallpapers(&app).await?;
+        if wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) != generation {
+            return Ok(());
         }
 
-        let bytes = load_wallpaper_bytes(&video_url).await?;
-        let decoded = gif_wallpaper::decode_gif(&bytes)
-            .map_err(|e| format!("Failed to decode animated wallpaper: {}", e))?;
+        let (monitor_name, target_rect, dpi_scale) = wallpaper_engine::win::resolve_target_rect(None);
+        let (host_parent, host_insert, host_worker, host_progman, host_raised, host_class) = {
+            let host = wallpaper_engine::win::resolve_desktop_host()
+                .ok_or_else(|| "Could not find the Windows desktop host window".to_string())?;
+            let host_class = wallpaper_engine::win::window_class_name(host.parent);
+            (
+                host.parent as usize,
+                host.insert_after as usize,
+                host.worker_w as usize,
+                host.progman as usize,
+                host.is_raised_desktop,
+                host_class,
+            )
+        };
 
-        let host = wallpaper_host_hwnd();
-        if host.is_null() {
-            return Err("Could not find the Windows desktop host window".to_string());
+        if lower.ends_with(".gif") {
+            let bytes = load_wallpaper_bytes(&video_url).await?;
+            if wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) != generation {
+                return Ok(());
+            }
+            let decoded = gif_wallpaper::decode_gif(&bytes)
+                .map_err(|e| format!("Failed to decode animated wallpaper: {}", e))?;
+            let gif_w = decoded.width;
+            let gif_h = decoded.height;
+
+            let (tx, rx) = std::sync::mpsc::channel::<Result<(usize, wallpaper_engine::RectPx), String>>();
+            let app_for_main = app.clone();
+            dispatch_main(&app_for_main, move || {
+                let h = wallpaper_engine::win::DesktopHost {
+                    parent: host_parent as winapi::shared::windef::HWND,
+                    insert_after: host_insert as winapi::shared::windef::HWND,
+                    worker_w: host_worker as winapi::shared::windef::HWND,
+                    progman: host_progman as winapi::shared::windef::HWND,
+                    is_raised_desktop: host_raised,
+                };
+                let result = unsafe { gif_wallpaper::show(decoded, &h, target_rect) }
+                    .map(|(hwnd, rect)| (hwnd as usize, rect));
+                let _ = tx.send(result);
+            })?;
+            let (hwnd_id, _actual) = rx
+                .recv_timeout(Duration::from_secs(5))
+                .map_err(|_| "Desktop renderer did not start".to_string())??;
+
+            if let Ok(mut st) = wallpaper_engine::engine_state().lock() {
+                st.wallpaper_kind = "gif".to_string();
+                st.active_hwnd = hwnd_id;
+                st.parent_hwnd = host_parent;
+                st.worker_w_hwnd = host_worker;
+                st.target_rect = target_rect;
+                st.expected_monitor_name = monitor_name;
+                st.is_raised_desktop = host_raised;
+                st.host_window_class = host_class;
+                st.video_metrics = wallpaper_engine::VideoMetrics {
+                    width: gif_w,
+                    height: gif_h,
+                    viewport_width: target_rect.width.max(0) as u32,
+                    viewport_height: target_rect.height.max(0) as u32,
+                    dpr: 1.0,
+                    rendering_mode: "CENTER_CROP".to_string(),
+                    source_url: video_url,
+                    is_gif: true,
+                    frames_progressing: true,
+                    time_progressing: true,
+                    hw_accel_status: "NATIVE_GDI_DIB".to_string(),
+                    ..Default::default()
+                };
+            }
+        } else {
+            let window_label = "video_bg";
+            let encoded_url: String = url::form_urlencoded::byte_serialize(video_url.as_bytes()).collect();
+            let window = tauri::WebviewWindowBuilder::new(
+                &app,
+                window_label,
+                tauri::WebviewUrl::App(format!("/?videoUrl={}", encoded_url).parse().unwrap()),
+            )
+            .title("CozyPixels Video Wallpaper")
+            .decorations(false)
+            .shadow(false)
+            .transparent(false)
+            .background_color(tauri::window::Color(0, 0, 0, 255))
+            .additional_browser_args(wallpaper_engine::WALLPAPER_BROWSER_ARGS)
+            .resizable(false)
+            .skip_taskbar(true)
+            .visible(false)
+            .inner_size(
+                (target_rect.width.max(1) as f64 / dpi_scale).round().max(1.0),
+                (target_rect.height.max(1) as f64 / dpi_scale).round().max(1.0),
+            )
+            .position(
+                (target_rect.x as f64 / dpi_scale).round(),
+                (target_rect.y as f64 / dpi_scale).round(),
+            )
+            .build()
+            .map_err(|e| e.to_string())?;
+
+            let _ = window.set_ignore_cursor_events(true);
+
+            let hwnd = window.hwnd().map_err(|e| e.to_string())?;
+            let hwnd_id = hwnd.0 as usize;
+
+            let (tx, rx) = std::sync::mpsc::channel::<Result<wallpaper_engine::RectPx, String>>();
+            let app_for_main = app.clone();
+            dispatch_main(&app_for_main, move || {
+                let h = wallpaper_engine::win::DesktopHost {
+                    parent: host_parent as winapi::shared::windef::HWND,
+                    insert_after: host_insert as winapi::shared::windef::HWND,
+                    worker_w: host_worker as winapi::shared::windef::HWND,
+                    progman: host_progman as winapi::shared::windef::HWND,
+                    is_raised_desktop: host_raised,
+                };
+                let res = unsafe {
+                    wallpaper_engine::win::attach_and_position_hwnd(
+                        hwnd_id as winapi::shared::windef::HWND,
+                        &h,
+                        target_rect,
+                        true,
+                    )
+                };
+                let _ = tx.send(res);
+            })?;
+            let _actual = rx
+                .recv_timeout(Duration::from_secs(5))
+                .map_err(|_| "Timed out attaching wallpaper window".to_string())??;
+
+            if let Ok(mut st) = wallpaper_engine::engine_state().lock() {
+                st.wallpaper_kind = "video".to_string();
+                st.active_hwnd = hwnd_id;
+                st.parent_hwnd = host_parent;
+                st.worker_w_hwnd = host_worker;
+                st.target_rect = target_rect;
+                st.expected_monitor_name = monitor_name;
+                st.is_raised_desktop = host_raised;
+                st.host_window_class = host_class;
+                st.video_metrics = wallpaper_engine::VideoMetrics {
+                    source_url: video_url,
+                    rendering_mode: "CENTER_CROP".to_string(),
+                    hw_accel_status: "WEBVIEW2_CHROMIUM".to_string(),
+                    ..Default::default()
+                };
+            }
         }
 
-        let (tx, rx) = std::sync::mpsc::channel::<Result<(), String>>();
-        let app_for_main = app.clone();
-        let host_id = host as usize;
-        dispatch_main(&app_for_main, move || {
-            let result = unsafe {
-                gif_wallpaper::show(decoded, host_id as winapi::shared::windef::HWND)
-            };
-            let _ = tx.send(result);
-        })?;
-        rx.recv().map_err(|_| "Desktop renderer did not start".to_string())??;
+        if let Ok(diag) = get_wallpaper_diagnostics(None) {
+            let _ = app.emit("wallpaper-diagnostics-updated", &diag);
+        }
     }
     
     #[cfg(target_os = "macos")]
@@ -624,6 +777,8 @@ async fn set_video_wallpaper(
         .fullscreen(true)
         .build()
         .map_err(|e| e.to_string())?;
+        
+        let _ = window.set_ignore_cursor_events(true);
         
         use cocoa::base::id;
         use objc::{msg_send, sel, sel_impl};
@@ -662,6 +817,8 @@ async fn set_video_wallpaper(
         .fullscreen(true)
         .build()
         .map_err(|e| e.to_string())?;
+        
+        let _ = _window.set_ignore_cursor_events(true);
     }
     
     #[cfg(not(any(target_os = "windows", target_os = "macos", target_os = "linux")))]
@@ -683,8 +840,132 @@ fn get_video_wallpaper_url() -> Result<Option<String>, String> {
     VIDEO_WALLPAPER_URL.lock().map(|g| g.clone()).map_err(|e| e.to_string())
 }
 
+#[tauri::command]
+fn report_video_metrics(metrics: wallpaper_engine::VideoMetrics) -> Result<(), String> {
+    wallpaper_engine::update_video_metrics(metrics);
+    Ok(())
+}
+
+#[tauri::command]
+fn get_wallpaper_diagnostics(
+    monitor_name: Option<String>,
+) -> Result<wallpaper_engine::WallpaperDiagnostics, String> {
+    #[cfg(target_os = "windows")]
+    {
+        let monitors = wallpaper_engine::win::enumerate_monitors();
+        let (kind, hwnd_id, parent_hwnd, worker_w_hwnd, raised, host_class, mut metrics, expected_mon) =
+            if let Ok(st) = wallpaper_engine::engine_state().lock() {
+                (
+                    st.wallpaper_kind.clone(),
+                    st.active_hwnd,
+                    st.parent_hwnd,
+                    st.worker_w_hwnd,
+                    st.is_raised_desktop,
+                    st.host_window_class.clone(),
+                    st.video_metrics.clone(),
+                    if st.expected_monitor_name.is_empty() {
+                        None
+                    } else {
+                        Some(st.expected_monitor_name.clone())
+                    },
+                )
+            } else {
+                (
+                    String::new(),
+                    0,
+                    0,
+                    0,
+                    false,
+                    String::new(),
+                    wallpaper_engine::VideoMetrics::default(),
+                    None,
+                )
+            };
+
+        if kind == "gif" {
+            if let Some((w, h)) = gif_wallpaper::current_dimensions() {
+                metrics.width = w;
+                metrics.height = h;
+                metrics.is_gif = true;
+                metrics.frames_progressing = true;
+                metrics.time_progressing = true;
+            }
+        }
+
+        let hwnd_ptr = hwnd_id as winapi::shared::windef::HWND;
+        let actual_rect_opt = if hwnd_id != 0 {
+            wallpaper_engine::win::get_window_rect_px(hwnd_ptr)
+        } else {
+            None
+        };
+        let actual_client_rect = if hwnd_id != 0 {
+            wallpaper_engine::win::get_client_rect_px(hwnd_ptr).unwrap_or_default()
+        } else {
+            wallpaper_engine::RectPx::default()
+        };
+        let webview_child_rect = if kind == "video" && hwnd_id != 0 {
+            wallpaper_engine::win::get_webview_child_rect_px(hwnd_ptr)
+        } else {
+            wallpaper_engine::RectPx::default()
+        };
+        let has_hwnd = actual_rect_opt.is_some();
+        let actual_rect = actual_rect_opt.unwrap_or_default();
+
+        let requested = monitor_name.as_deref().or(expected_mon.as_deref());
+        return Ok(wallpaper_engine::build_diagnostics_snapshot(
+            monitors,
+            actual_rect,
+            actual_client_rect,
+            webview_child_rect,
+            parent_hwnd,
+            worker_w_hwnd,
+            has_hwnd,
+            kind,
+            raised,
+            host_class,
+            metrics,
+            requested,
+        ));
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        let _ = monitor_name;
+        let metrics = wallpaper_engine::engine_state()
+            .lock()
+            .map(|st| st.video_metrics.clone())
+            .unwrap_or_default();
+        Ok(wallpaper_engine::build_diagnostics_snapshot(
+            Vec::new(),
+            wallpaper_engine::RectPx::default(),
+            wallpaper_engine::RectPx::default(),
+            wallpaper_engine::RectPx::default(),
+            0,
+            0,
+            false,
+            String::new(),
+            false,
+            String::new(),
+            metrics,
+            None,
+        ))
+    }
+}
+
+#[tauri::command]
+fn reapply_wallpaper_geometry(app: tauri::AppHandle) -> Result<wallpaper_engine::WallpaperDiagnostics, String> {
+    #[cfg(target_os = "windows")]
+    reapply_geometry_internal(&app);
+    #[cfg(not(target_os = "windows"))]
+    let _ = app;
+    get_wallpaper_diagnostics(None)
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    #[cfg(target_os = "windows")]
+    wallpaper_engine::win::ensure_dpi_awareness();
+
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             if let Some(window) = app.get_webview_window("main") {
@@ -708,6 +989,21 @@ pub fn run() {
                 .menu(&menu)
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "quit" => {
+                        #[cfg(target_os = "windows")]
+                        {
+                            unsafe {
+                                gif_wallpaper::destroy();
+                            }
+                            if let Some(old) = app.get_webview_window("video_bg") {
+                                if let Ok(hwnd) = old.hwnd() {
+                                    unsafe {
+                                        let raw: winapi::shared::windef::HWND = std::mem::transmute(hwnd);
+                                        winapi::um::winuser::SetParent(raw, std::ptr::null_mut());
+                                    }
+                                }
+                                let _ = old.destroy();
+                            }
+                        }
                         app.exit(0);
                     }
                     "show" => {
@@ -732,6 +1028,14 @@ pub fn run() {
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.hide();
                 }
+            }
+
+            #[cfg(target_os = "windows")]
+            {
+                let app_handle = app.handle().clone();
+                wallpaper_engine::win::start_display_change_watcher(move || {
+                    reapply_geometry_internal(&app_handle);
+                });
             }
             Ok(())
         })
@@ -758,6 +1062,9 @@ pub fn run() {
             set_video_wallpaper,
             sync_all_wallpapers,
             get_video_wallpaper_url,
+            report_video_metrics,
+            get_wallpaper_diagnostics,
+            reapply_wallpaper_geometry,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
