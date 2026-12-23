@@ -1,5 +1,6 @@
 #![cfg(target_os = "windows")]
 
+use crate::wallpaper_engine::{self, RectPx};
 use std::num::NonZeroU64;
 use std::sync::Mutex;
 use std::sync::OnceLock;
@@ -9,7 +10,8 @@ use winapi::um::errhandlingapi::GetLastError;
 use winapi::um::libloaderapi::GetModuleHandleW;
 use winapi::um::wingdi::{
     BITMAPINFO, BITMAPINFOHEADER, BI_RGB, CreateCompatibleDC, CreateDIBSection, DeleteDC,
-    DeleteObject, DIB_RGB_COLORS, HALFTONE, SelectObject, SetStretchBltMode, StretchBlt,
+    DeleteObject, DIB_RGB_COLORS, HALFTONE, SelectObject, SetBrushOrgEx, SetStretchBltMode,
+    StretchBlt,
 };
 use winapi::um::winuser::*;
 
@@ -82,23 +84,31 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, wparam: WPARAM, lparam
                 if let Some(st) = guard.as_mut() {
                     let mut rc: RECT = std::mem::zeroed();
                     GetClientRect(hwnd, &mut rc);
-                    let w = rc.right;
-                    let h = rc.bottom;
+                    let w = rc.right - rc.left;
+                    let h = rc.bottom - rc.top;
                     if w > 0 && h > 0 && st.dib_hdc != 0 {
-                        SetStretchBltMode(hdc, HALFTONE as i32);
-                        StretchBlt(
-                            hdc,
-                            0,
-                            0,
-                            w,
-                            h,
-                            st.dib_hdc as HDC,
-                            0,
-                            0,
+                        if let Some(crop) = wallpaper_engine::compute_center_crop_src(
                             st.native_w,
                             st.native_h,
-                            winapi::um::wingdi::SRCCOPY,
-                        );
+                            w,
+                            h,
+                        ) {
+                            SetStretchBltMode(hdc, HALFTONE as i32);
+                            SetBrushOrgEx(hdc, 0, 0, std::ptr::null_mut());
+                            StretchBlt(
+                                hdc,
+                                0,
+                                0,
+                                w,
+                                h,
+                                st.dib_hdc as HDC,
+                                crop.sx,
+                                crop.sy,
+                                crop.sw,
+                                crop.sh,
+                                winapi::um::wingdi::SRCCOPY,
+                            );
+                        }
                     }
                 }
             }
@@ -119,6 +129,10 @@ unsafe extern "system" fn wnd_proc(hwnd: HWND, msg: UINT, wparam: WPARAM, lparam
                     }
                 }
             }
+            0
+        }
+        WM_SIZE => {
+            InvalidateRect(hwnd, std::ptr::null_mut(), 0);
             0
         }
         WM_ERASEBKGND => 1,
@@ -167,7 +181,37 @@ unsafe fn build_dib(st: &mut State) -> Result<(), String> {
     Ok(())
 }
 
-pub unsafe fn show(decoded: DecodedGif, host: HWND) -> Result<(), String> {
+pub fn current_hwnd() -> Option<HWND> {
+    state()
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|st| st.hwnd as HWND))
+        .filter(|h| !h.is_null() && unsafe { IsWindow(*h) } != 0)
+}
+
+pub fn current_dimensions() -> Option<(u32, u32)> {
+    state()
+        .lock()
+        .ok()
+        .and_then(|g| g.as_ref().map(|st| (st.native_w.max(0) as u32, st.native_h.max(0) as u32)))
+}
+
+pub unsafe fn reposition(host: &wallpaper_engine::win::DesktopHost, target: RectPx) -> Result<RectPx, String> {
+    let Some(hwnd) = current_hwnd() else {
+        return Err("No active GIF wallpaper window".to_string());
+    };
+    let actual = wallpaper_engine::win::attach_and_position_hwnd(hwnd, host, target, false)?;
+    InvalidateRect(hwnd, std::ptr::null_mut(), 0);
+    UpdateWindow(hwnd);
+    Ok(actual)
+}
+
+pub unsafe fn show(
+    decoded: DecodedGif,
+    host: &wallpaper_engine::win::DesktopHost,
+    target: RectPx,
+) -> Result<(HWND, RectPx), String> {
+    let _dpi = wallpaper_engine::win::ThreadDpiScope::enter();
     if decoded.frames.is_empty() {
         return Err("The GIF has no frames".to_string());
     }
@@ -181,24 +225,21 @@ pub unsafe fn show(decoded: DecodedGif, host: HWND) -> Result<(), String> {
     wc.lpszClassName = GIF_CLASS.as_ptr();
     RegisterClassExW(&wc);
 
-    let mut rc: RECT = std::mem::zeroed();
-    GetClientRect(host, &mut rc);
-    let w = rc.right;
-    let h = rc.bottom;
-    if w <= 0 || h <= 0 {
+    let local = wallpaper_engine::win::map_screen_rect_to_parent_client(host.parent, target);
+    if local.width <= 0 || local.height <= 0 {
         return Err("Desktop host has an invalid size".to_string());
     }
 
     let hwnd = CreateWindowExW(
-        0,
+        WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE,
         GIF_CLASS.as_ptr(),
         std::ptr::null(),
         WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN,
-        0,
-        0,
-        w,
-        h,
-        host,
+        local.x,
+        local.y,
+        local.width,
+        local.height,
+        host.parent,
         std::ptr::null_mut(),
         hinstance,
         std::ptr::null_mut(),
@@ -206,6 +247,8 @@ pub unsafe fn show(decoded: DecodedGif, host: HWND) -> Result<(), String> {
     if hwnd.is_null() {
         return Err(format!("CreateWindowExW failed (error {})", GetLastError()));
     }
+
+    let actual = wallpaper_engine::win::attach_and_position_hwnd(hwnd, host, target, false)?;
 
     let mut st = Box::new(State {
         hwnd: hwnd as usize,
@@ -220,7 +263,7 @@ pub unsafe fn show(decoded: DecodedGif, host: HWND) -> Result<(), String> {
     });
     build_dib(&mut st)?;
 
-let delay = st.delays[0].clamp(10, 1000);
+    let delay = st.delays[0].clamp(10, 1000);
     let multi = st.frames.len() > 1;
     *state()
         .lock()
@@ -228,10 +271,10 @@ let delay = st.delays[0].clamp(10, 1000);
     if multi {
         SetTimer(hwnd, 1usize, delay, None);
     }
-    ShowWindow(hwnd, SW_SHOW);
+    ShowWindow(hwnd, SW_SHOWNA);
     InvalidateRect(hwnd, std::ptr::null_mut(), 0);
     UpdateWindow(hwnd);
-    Ok(())
+    Ok((hwnd, actual))
 }
 
 pub unsafe fn destroy() {
