@@ -35,3 +35,8 @@ extension/md.mdr u n s . j s o n
  
 .agents/
 
+# Ignore all Markdown files except README.md
+*.md
+!README.md
+!readme.md
+
