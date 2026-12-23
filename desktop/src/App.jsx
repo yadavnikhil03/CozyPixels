@@ -22,6 +22,7 @@ import { WallpaperCard } from './components/WallpaperCard.jsx';
 import { Lightbox } from './components/Lightbox.jsx';
 import { UpdateModal } from './components/UpdateModal.jsx';
 import { ConfirmModal } from './components/ConfirmModal.jsx';
+import { DiagnosticsModal } from './components/DiagnosticsModal.jsx';
 import { VideoBackgroundPlayer } from './components/VideoBackgroundPlayer.jsx';
 import { getVersion } from '@tauri-apps/api/app';
 import { API_URL, STATIC_URL, MEDIA_EXTENSIONS } from './constants.js';
@@ -247,6 +248,19 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('cozy_localFolders', JSON.stringify(localFolders));
     let cancelled = false;
+    
+    const getVideoDuration = (url) => new Promise((resolve) => {
+      const video = document.createElement('video');
+      video.preload = 'metadata';
+      video.onloadedmetadata = () => {
+        resolve(video.duration);
+        video.src = '';
+      };
+      video.onerror = () => resolve(0);
+      video.src = url;
+      setTimeout(() => resolve(0), 3000);
+    });
+
     async function scanLocal() {
        try {
          const results = await Promise.allSettled(
@@ -254,12 +268,21 @@ export default function App() {
          );
          if (cancelled) return;
          let arr = [];
-         results.forEach((res, i) => {
+         
+         for (let i = 0; i < results.length; i++) {
+           const res = results[i];
            if (res.status === 'fulfilled') {
              const folder = localFolders[i];
-             arr.push(...res.value.map(p => {
+             const processedPaths = await Promise.all(res.value.map(async (p) => {
+               if (cancelled) return null;
                const pClean = p.replace(/\\/g, '/');
                const localUrl = convertFileSrc(pClean);
+               
+               if (/\.(mp4|webm|mkv)$/i.test(pClean)) {
+                 const duration = await getVideoDuration(localUrl);
+                 if (duration > 60) return null;
+               }
+               
                return {
                  name: pClean.split('/').pop(),
                  path: localUrl,
@@ -268,11 +291,14 @@ export default function App() {
                  downloadPath: localUrl
                };
              }));
+             
+             arr.push(...processedPaths.filter(Boolean));
            } else {
              console.error('Local scan error:', res.reason);
            }
-         });
-         setCustomWallpapers(arr);
+         }
+         
+         if (!cancelled) setCustomWallpapers(arr);
        } catch (e) {
          console.error('Parallel scan error:', e);
        }
@@ -283,6 +309,41 @@ export default function App() {
   
   const [updateModal, setUpdateModal] = useState({ show: false, state: 'checking', version: '', progress: 0, error: '' });
   const pendingUpdateRef = useRef(null);
+  const [diagnosticsModal, setDiagnosticsModal] = useState({ show: false, data: null, loading: false });
+
+  const loadDiagnostics = useCallback(async () => {
+    setDiagnosticsModal(prev => ({ ...prev, show: true, loading: true }));
+    try {
+      const data = await invoke('get_wallpaper_diagnostics', { monitorName: null });
+      setDiagnosticsModal({ show: true, data, loading: false });
+    } catch (err) {
+      setDiagnosticsModal(prev => ({ ...prev, loading: false }));
+      addToast(`${err}`, 'error');
+    }
+  }, [addToast]);
+
+  const handleReapplyGeometry = useCallback(async () => {
+    setDiagnosticsModal(prev => ({ ...prev, loading: true }));
+    try {
+      const data = await invoke('reapply_wallpaper_geometry');
+      setDiagnosticsModal(prev => ({ ...prev, data, loading: false }));
+      addToast('Wallpaper geometry refreshed', 'success');
+    } catch (err) {
+      setDiagnosticsModal(prev => ({ ...prev, loading: false }));
+      addToast(`${err}`, 'error');
+    }
+  }, [addToast]);
+
+  const handleCopyDiagnostics = useCallback(async () => {
+    const text = diagnosticsModal.data?.formatted_report;
+    if (!text) return;
+    try {
+      await navigator.clipboard.writeText(text);
+      addToast('Diagnostics copied', 'success');
+    } catch {
+      addToast('Failed to copy diagnostics', 'error');
+    }
+  }, [diagnosticsModal.data, addToast]);
 
   const showUpdateModal = useCallback((s) => setUpdateModal(prev => ({ ...prev, show: true, ...s })), []);
   const closeUpdateModal = useCallback(() => setUpdateModal(prev => ({ ...prev, show: false })), []);
@@ -456,10 +517,11 @@ export default function App() {
           ? rustUrl
           : convertFileSrc(rustUrl);
         await invoke('set_video_wallpaper', { url: rustUrl, playerUrl });
+        addToast('Live wallpaper set', 'wallpaper');
       } else {
         await invoke('set_wallpaper', { url: rustUrl });
+        addToast('Wallpaper set', 'wallpaper');
       }
-      addToast('Wallpaper set', 'wallpaper');
       return true;
     } catch (err) {
       addToast(`${err}`, 'error');
@@ -862,6 +924,11 @@ export default function App() {
             </AnimatePresence>
           </div>
 
+          <button className="nav__item" onClick={loadDiagnostics} title="Inspect live wallpaper geometry and rendering diagnostics" style={{ marginTop: '4px' }}>
+            <LuMonitor size={15} />
+            <span>Diagnostics</span>
+          </button>
+
           <button className="nav__item" onClick={handleManualUpdateCheck} title={updatesEnabled ? 'Check for updates' : 'Open a mock update flow for testing'} style={{ marginTop: '4px' }}>
             <LuDownload size={15} />
             <span>Check for updates</span>
@@ -987,6 +1054,16 @@ export default function App() {
         errorMsg={updateModal.error}
         onClose={closeUpdateModal}
         onInstall={handleInstallUpdate}
+      />
+
+      <DiagnosticsModal
+        show={diagnosticsModal.show}
+        data={diagnosticsModal.data}
+        loading={diagnosticsModal.loading}
+        onClose={() => setDiagnosticsModal(prev => ({ ...prev, show: false }))}
+        onRefresh={loadDiagnostics}
+        onReapply={handleReapplyGeometry}
+        onCopy={handleCopyDiagnostics}
       />
     </div>
   );
