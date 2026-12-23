@@ -86,6 +86,7 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
           loop
           muted
           playsInline
+          preload="metadata"
           onLoadedData={() => setLoaded(true)}
           onError={handleImageError}
         />
