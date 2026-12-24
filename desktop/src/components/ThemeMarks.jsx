@@ -1,4 +1,7 @@
-/** Sidebar marks. Both are drawn as a right half that is mirrored. */
+import doomUrl from '../assets/doom-mark.webp';
+import ironUrl from '../assets/iron-mark.webp';
+
+/** Sidebar marks. Everything drawn here is a right half that is mirrored. */
 const both = (half) => (
   <>
     <g transform="scale(-1 1)">{half}</g>
@@ -6,17 +9,11 @@ const both = (half) => (
   </>
 );
 
-export function DoomMark({ size = 34 }) {
+export function DoomMark({ size = 40 }) {
   return (
-    <svg className="mark" width={size} height={size} viewBox="-190 -120 380 470" aria-hidden="true">
-      {both(
-        <>
-          <path fill="#0a120c" stroke="#8fd46a" strokeWidth="7" d="M-1-108C80-98 150-24 166 88 176 180 162 258 184 344H-1z" />
-          <path fill="#aeb9b3" d="M0-4 62 4 108 40 118 118 104 206 78 270 40 312 0 324z" />
-          <path fill="#050805" d="M20 96 106 76 100 142 80 160 28 162zM12 226h18v52l-9 12-9-12zM46 222h18v38l-9 12-9-12z" />
-          <path className="mark__eye" fill="#5dff70" d="M34 120 98 100 93 132 80 146 40 148z" />
-        </>,
-      )}
+    <svg className="mark" width={size} height={size} viewBox="-220 -264 440 500" aria-hidden="true">
+      <image href={doomUrl} x="-220" y="-264" width="440" height="500" />
+      {both(<path className="mark__eye" fill="#6dff72" d="M30-20 48-29 90-38 94-25 82-9 60-4 38-7z" />)}
     </svg>
   );
 }
@@ -31,6 +28,15 @@ export function SpiderMark({ size = 34 }) {
       {both(
         <path className="mark__lens" fill="#f4f8ff" stroke="#0a0708" strokeWidth="15" strokeLinejoin="round" d="M20 12C34-34 78-66 116-66 120-22 96 24 58 32 38 34 26 26 20 12z" />,
       )}
+    </svg>
+  );
+}
+
+export function IronMark({ size = 40 }) {
+  return (
+    <svg className="mark" width={size} height={size} viewBox="-240 -330 480 656" aria-hidden="true">
+      <image href={ironUrl} x="-240" y="-330" width="480" height="656" />
+      {both(<path className="mark__eye mark__eye--arc" fill="#eafcff" d="M40-26 56-35 137-60 142-50 131-28 112-16 63-11z" />)}
     </svg>
   );
 }

@@ -8,7 +8,8 @@
     "dev": "nodemon server.js",
     "test": "node --test",
     "catalog": "node generate.js && node generate-sitemap.js",
-    "optimize:wallpapers": "node optimize-wallpapers.js"
+    "optimize:wallpapers": "node optimize-wallpapers.js",
+    "art": "node art/index.mjs"
   },
   "type": "commonjs",
   "dependencies": {

@@ -3,12 +3,12 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke, isTauri } from '../lib/tauri.js';
 import { useStoredState } from './useStoredState.js';
 
-const TITLEBAR = { dark: [16, 18, 31], light: [240, 239, 247], doomsday: [10, 18, 10], spiderman: [110, 8, 18] };
+const TITLEBAR = { dark: [16, 18, 31], light: [240, 239, 247], doomsday: [10, 18, 10], spiderman: [110, 8, 18], ironman: [92, 11, 15] };
 
 /** The window frame only knows light and dark. */
-const FRAME = { system: null, light: 'light', dark: 'dark', doomsday: 'dark', spiderman: 'dark' };
+const FRAME = { system: null, light: 'light', dark: 'dark', doomsday: 'dark', spiderman: 'dark', ironman: 'dark' };
 
-/** `theme` is the preference: system, light, dark, doomsday or spiderman. */
+/** `theme` is the preference: system, light, dark, doomsday, spiderman or ironman. */
 export function useTheme() {
   const [theme, setTheme] = useStoredState('cozy_theme', 'system');
   const [systemDark, setSystemDark] = useState(

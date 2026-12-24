@@ -27,7 +27,7 @@ The standalone desktop app gives you a beautiful native experience to manage and
 - Browse the collection or add folders from your own computer.
 - Play GIF, MP4 and WebM files as live wallpapers behind your desktop icons.
 - Change the wallpaper automatically on a timer.
-- Choose a light, dark, Doomsday or Spider-Man theme.
+- Choose a light, dark, Doomsday, Spider-Man or Iron Man theme.
 - Keep running in the system tray, and optionally start at login.
 - Optionally keep the whole library offline (about 700 MB).
 
@@ -104,6 +104,7 @@ WebP conversion while preserving embedded attribution metadata:
 npm --prefix backend install
 npm --prefix backend run optimize:wallpapers -- --dry-run
 npm --prefix backend run optimize:wallpapers
+npm --prefix backend run art                 # renders the theme helmets into desktop/src/assets
 ```
 
 The optimizer keeps animated GIFs and video files unchanged. It retains

@@ -1,16 +1,12 @@
-import { easeIn, easeOut, ramp, random, step } from './tools.js';
+import cloakUrl from '../assets/doom-cloak.webp';
+import maskUrl from '../assets/doom-mask.webp';
+import { easeIn, easeOut, loaded, picture, ramp, random, step } from './tools.js';
+
+const [CLOAK, MASK] = [cloakUrl, maskUrl].map(picture);
 
 const GLASS = [[236, 245, 200], [178, 206, 112], [92, 134, 58], [40, 82, 38], [16, 42, 22], [6, 18, 10]];
-// Right halves around x = 0; the left side is mirrored.
-const CLOAK = 'M0-150C92-138 176-54 196 78 208 176 194 250 232 322 350 380 560 440 680 900H0z';
-const HOOD = 'M0-96C70-88 138-22 150 84 160 180 142 262 170 352L0 420z';
-const RIM = CLOAK.replace('H0z', '');
-const FOLDS = 'M196 330C250 480 280 640 292 900M280 368C370 510 420 660 440 900M372 410C480 530 550 680 580 900';
-const PLATE = 'M0 0 62 8 110 42 122 118 108 204 80 268 40 310 0 322z';
-const RELIEF = 'M0 62 28 92 112 74 116 98 30 116 0 104zM0 100 11 116 20 188 0 206z';
-const SLITS = 'M24 122 100 106 98 130 84 146 34 148zM14 230h8v44l-4 6-4-6zM30 228h8v33l-4 6-4-6zM46 226h8v22l-4 6-4-6z';
-const SEAMS = 'M92 148 72 196 80 268M72 196 0 214';
-const EYE = 'M38 127 92 115 90 127 80 138 42 140z';
+// Right eye in the rendered mask (backend/art/doom.mjs).
+const EYE = 'M34-20 48-27 86-35 90-25 82-12 60-7 40-9z';
 
 /** Leaded glass lit from behind. A hooded figure steps in front of it, then the glass shatters. */
 export function doomsday(width, height) {
@@ -48,9 +44,7 @@ export function doomsday(width, height) {
   }
   uprights.push({ x: width / 2, at: 0 });
 
-  const paths = Object.fromEntries(
-    Object.entries({ CLOAK, RIM, HOOD, FOLDS, PLATE, RELIEF, SLITS, SEAMS, EYE }).map(([k, d]) => [k, new Path2D(d)]),
-  );
+  const eye = new Path2D(EYE);
 
   /** Black lead with a thin lit edge. */
   const lead = (ctx, size, trace) => {
@@ -67,71 +61,50 @@ export function doomsday(width, height) {
 
   const figure = (ctx, build, hold, leave) => {
     const shown = easeOut(step(build, 0.5, 0.36)) * (1 - step(leave, 0, 0.34));
-    if (!shown) return;
-    const size = (height / 1000) * (1 + easeIn(leave) * 0.5);
-    const closed = 1 - easeIn(step(build, 0.58, 0.32));
-    const steel = ctx.createLinearGradient(0, 0, 90, 320);
-    steel.addColorStop(0, '#c9d2cd');
-    steel.addColorStop(0.4, '#66716b');
-    steel.addColorStop(1, '#141b17');
+    if (!shown || !loaded(CLOAK) || !loaded(MASK)) return;
+    const size = (height / 830) * (1 + easeIn(leave) * 0.5);
+    const away = 1 - easeIn(step(build, 0.58, 0.32));
     // Two flickers, then the eyes stay lit.
     const eyes = hold < 0.12 ? 0 : hold < 0.2 ? 1 : hold < 0.28 ? 0.2 : 1;
 
     ctx.save();
     ctx.globalAlpha = shown;
-    ctx.translate(width / 2, height * 0.34 + (1 - shown) * height * 0.12);
+    ctx.translate(width / 2, height * 0.43 + (1 - shown) * height * 0.12);
     ctx.scale(size, size);
+    ctx.drawImage(CLOAK, -700, -264, 1400, 1004);
+    // The mask comes out of the dark and is pressed onto the face.
+    ctx.scale(1.08 + away * 0.16, 1.08 + away * 0.16);
+    ctx.globalAlpha = shown * (1 - away) ** 0.5;
+    ctx.drawImage(MASK, -126, -170, 252, 348);
     for (const side of [-1, 1]) {
       ctx.save();
       ctx.scale(side, 1);
-      ctx.fillStyle = '#060a07';
-      ctx.fill(paths.CLOAK);
-      ctx.lineWidth = 5;
-      ctx.strokeStyle = 'rgb(196 232 132 / 0.55)';
-      ctx.stroke(paths.RIM);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = 'rgb(120 190 96 / 0.2)';
-      ctx.stroke(paths.FOLDS);
-      ctx.fillStyle = '#010201';
-      ctx.fill(paths.HOOD);
-      ctx.restore();
-    }
-    for (const side of [-1, 1]) {
-      ctx.save();
-      ctx.scale(side, 1);
-      ctx.save();
-      ctx.clip(paths.HOOD);
-      ctx.globalAlpha = shown * (1 - closed * 0.7);
-      ctx.translate(closed * 130, 0);
-      ctx.fillStyle = steel;
-      ctx.fill(paths.PLATE);
-      if (side === 1) {
-        ctx.fillStyle = 'rgb(0 6 2 / 0.38)';
-        ctx.fill(paths.PLATE);
-      }
-      ctx.fillStyle = 'rgb(226 236 230 / 0.5)';
-      ctx.fill(paths.RELIEF);
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#070b08';
-      ctx.stroke(paths.SEAMS);
-      ctx.fillStyle = '#020402';
-      ctx.fill(paths.SLITS);
-      ctx.restore();
       ctx.globalAlpha = shown * eyes;
-      ctx.shadowColor = '#35e04f';
-      ctx.shadowBlur = 34;
-      ctx.fillStyle = '#7dff86';
-      ctx.fill(paths.EYE);
+      ctx.fillStyle = iris;
+      ctx.fill(eye);
+      ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = halo;
+      ctx.fillRect(-20, -110, 170, 170);
       ctx.restore();
     }
     ctx.restore();
   };
 
+  let iris;
+  let halo;
   let sheen;
   let murk;
   let glow;
   let vignette;
   const prepare = (ctx) => {
+    iris = ctx.createRadialGradient(63, -20, 0, 63, -20, 34);
+    iris.addColorStop(0, '#e6ffd9');
+    iris.addColorStop(0.35, '#6dff72');
+    iris.addColorStop(1, '#0c5a1c');
+    halo = ctx.createRadialGradient(63, -21, 0, 63, -21, 80);
+    halo.addColorStop(0, 'rgb(90 255 100 / 0.5)');
+    halo.addColorStop(0.4, 'rgb(50 210 70 / 0.16)');
+    halo.addColorStop(1, 'rgb(30 160 50 / 0)');
     sheen = ctx.createLinearGradient(-0.5, -0.5, 0.5, 0.5);
     sheen.addColorStop(0, 'rgb(240 255 190 / 0.3)');
     sheen.addColorStop(0.5, 'rgb(240 255 190 / 0)');

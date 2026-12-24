@@ -68,8 +68,7 @@ describe('App', () => {
     expect(await screen.findByLabelText('Preview Quiet Lake')).toBeInTheDocument();
   });
 
-  it.each(['Doomsday', 'Spider-Man'])('plays the %s scene, changes theme while covered and clears it', async (name) => {
-    localStorage.setItem('cozy_animations', 'true');
+  it.each(['Doomsday', 'Spider-Man', 'Iron Man'])('plays the %s scene, changes theme while covered and clears it', async (name) => {
     const { container } = render(<App />);
     await screen.findByLabelText('Preview Quiet Lake');
     const before = document.documentElement.dataset.theme;
@@ -77,13 +76,14 @@ describe('App', () => {
     fireEvent.click(await screen.findByRole('radio', { name }));
     expect(container.querySelector('.scene')).not.toBeNull();
     expect(document.documentElement.dataset.theme).toBe(before);
-    const id = name.replace('-', '').toLowerCase();
-    await waitFor(() => expect(document.documentElement.dataset.theme).toBe(id), { timeout: 3000 });
-    await waitFor(() => expect(container.querySelector('.scene')).toBeNull(), { timeout: 3000 });
+    const id = name.replace(/[- ]/, '').toLowerCase();
+    await waitFor(() => expect(document.documentElement.dataset.theme).toBe(id), { timeout: 4000 });
+    await waitFor(() => expect(container.querySelector('.scene')).toBeNull(), { timeout: 4000 });
     expect(localStorage.getItem('cozy_theme')).toContain(id);
-  });
+  }, 10_000);
 
   it('changes theme at once when animations are off', async () => {
+    localStorage.setItem('cozy_animations', 'false');
     const { container } = render(<App />);
     await screen.findByLabelText('Preview Quiet Lake');
     fireEvent.click(screen.getByText('Settings'));

@@ -27,6 +27,7 @@
     "@fontsource-variable/instrument-sans": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/saira-condensed": "^5.3.1",
     "@tauri-apps/api": "^2.11.1",
     "@tauri-apps/plugin-autostart": "^2.5.1",
     "@tauri-apps/plugin-dialog": "^2.7.2",

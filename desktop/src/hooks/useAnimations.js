@@ -1,12 +1,11 @@
 import { useLayoutEffect } from 'react';
 import { useStoredState } from './useStoredState.js';
 
-/** Follows the system's reduced-motion setting until the person chooses for this app. */
+/** On unless switched off in Settings, whatever the system's own animation setting is. */
 export function useAnimations() {
-  const [choice, setChoice] = useStoredState('cozy_animations', null);
-  const enabled = choice ?? !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const [enabled, setEnabled] = useStoredState('cozy_animations', true);
   useLayoutEffect(() => {
     document.documentElement.dataset.motion = enabled ? 'on' : 'off';
   }, [enabled]);
-  return [enabled, setChoice];
+  return [enabled, setEnabled];
 }

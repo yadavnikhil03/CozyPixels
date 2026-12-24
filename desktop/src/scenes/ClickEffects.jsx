@@ -48,7 +48,32 @@ function shards(ctx, t, size, seed) {
   }
 }
 
-const EFFECTS = { spiderman: splat, doomsday: shards };
+/** A repulsor blast: a flash, a ring and rays. */
+function repulsor(ctx, t, size) {
+  const grown = size * easeOut(t);
+  ctx.globalCompositeOperation = 'lighter';
+  const flash = ctx.createRadialGradient(0, 0, 0, 0, 0, size);
+  flash.addColorStop(0, 'rgb(255 255 255 / 0.95)');
+  flash.addColorStop(0.25, 'rgb(150 232 255 / 0.6)');
+  flash.addColorStop(1, 'rgb(40 130 255 / 0)');
+  ctx.globalAlpha = (1 - t) ** 2;
+  ctx.fillStyle = flash;
+  ctx.fillRect(-size, -size, size * 2, size * 2);
+  ctx.globalAlpha = 1 - t;
+  ctx.strokeStyle = '#a5ecff';
+  ctx.lineWidth = 5 * (1 - t) + 0.5;
+  ctx.beginPath();
+  ctx.arc(0, 0, grown, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 1.5;
+  for (let i = 0; i < 10; i++) {
+    ctx.beginPath();
+    ctx.arc(0, 0, grown * 0.72, (i / 10) * Math.PI * 2 + t * 2, (i / 10) * Math.PI * 2 + t * 2 + 0.4);
+    ctx.stroke();
+  }
+}
+
+const EFFECTS = { spiderman: splat, doomsday: shards, ironman: repulsor };
 
 export function ClickEffects({ theme }) {
   const canvas = useRef(null);

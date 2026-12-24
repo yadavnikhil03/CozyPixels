@@ -4,9 +4,9 @@ import {
 } from 'react-icons/lu';
 import { folderName, titleOf } from '../lib/catalog.js';
 import { Mark } from './Brand.jsx';
-import { DoomMark, Spider, SpiderMark } from './ThemeMarks.jsx';
+import { DoomMark, IronMark, Spider, SpiderMark } from './ThemeMarks.jsx';
 
-const MARKS = { doomsday: DoomMark, spiderman: SpiderMark };
+const MARKS = { doomsday: DoomMark, spiderman: SpiderMark, ironman: IronMark };
 
 function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   return (

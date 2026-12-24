@@ -6,6 +6,7 @@ import './styles/app.css';
 import './styles/scenes.css';
 import './styles/doomsday.css';
 import './styles/spiderman.css';
+import './styles/ironman.css';
 import { PixelLoader } from './components/Brand.jsx';
 import { ConfirmDialog, UpdateDialog } from './components/Dialog.jsx';
 import { Hero } from './components/Hero.jsx';

@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/instrument-sans';
 import '@fontsource/barlow-condensed/latin-700-italic.css';
 import '@fontsource/chakra-petch/latin-700-italic.css';
+import '@fontsource/saira-condensed/latin-700.css';
 import './styles/base.css';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';

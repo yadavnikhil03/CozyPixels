@@ -16,6 +16,7 @@ const THEMES = [
   { label: 'Dark', value: 'dark' },
   { label: 'Doomsday', value: 'doomsday' },
   { label: 'Spider-Man', value: 'spiderman' },
+  { label: 'Iron Man', value: 'ironman' },
 ];
 
 function Row({ title, hint, children }) {

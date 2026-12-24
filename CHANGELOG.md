@@ -6,7 +6,8 @@
 
 - New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
 - New app icon, startup screen and loading animation.
-- **Doomsday** and **Spider-Man** themes, each with a full-window scene when you switch theme or start the app, plus its own click, hover and loading animations.
+- **Doomsday**, **Spider-Man** and **Iron Man** themes, each with a full-window scene when you switch theme or start the app, plus its own click, hover and loading animations.
+- Animations are on by default, even when Windows has its own animation effects switched off. You can turn them off in Settings.
 - Animations switch in Settings. It follows your system's motion setting until you change it.
 - **Live** section that collects every GIF and video wallpaper.
 - "Open at login" setting, which starts the app in the tray and restores your live wallpaper.

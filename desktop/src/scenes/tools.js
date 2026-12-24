@@ -23,3 +23,12 @@ export function ramp(stops, t) {
   const mix = stops[i].map((v, c) => Math.round(v + (stops[i + 1][c] - v) * (at - i)));
   return `rgb(${mix.join(' ')})`;
 }
+
+/** Starts loading a picture right away and has it decoded before a scene needs it. */
+export function picture(url) {
+  const image = new Image();
+  image.src = url;
+  image.decode?.().catch((err) => console.error(`Could not load ${url}:`, err));
+  return image;
+}
+export const loaded = (image) => image.complete && image.naturalWidth > 0;

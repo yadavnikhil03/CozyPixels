@@ -20,11 +20,11 @@
 }
 
 /* Theme picker */
-.themes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; padding: 6px 0 10px; }
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 6px 0 10px; }
 .theme { display: grid; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; }
 .theme i {
   display: block;
-  height: 48px;
+  height: 58px;
   border-radius: 9px;
   border: 1px solid var(--line);
   background-size: cover;
@@ -42,12 +42,17 @@
 .theme[data-theme-id='spiderman'] i {
   background: url('../assets/suit.svg') 50% 20% / 130px auto, linear-gradient(#c81525, #6e060e);
 }
+.theme[data-theme-id='ironman'] i {
+  background: url('../assets/reactor.svg') center / 38px no-repeat, radial-gradient(circle, #8fe8ff, transparent 42%),
+    linear-gradient(100deg, #5a090d, #c5272a 30%, #7a1013 50%, #d9a441 50%, #fbe3a2 66%, #96651d);
+}
 
 @keyframes shine { to { background-position: -120% 0, 0 0; } }
 @keyframes flicker { 0%, 91%, 95%, 100% { opacity: 1; } 93% { opacity: 0.15; } 97% { opacity: 0.55; } }
 @keyframes squint { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.35); } }
 .mark__eye { filter: drop-shadow(0 0 10px #35e04f); animation: flicker 7s infinite; }
+.mark__eye--arc { filter: drop-shadow(0 0 14px #58c8ff); }
 .mark__lens { transform-box: fill-box; transform-origin: center; animation: squint 6s infinite; }
 
 [data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { transition-duration: 0.01ms !important; }
-[data-motion='off'] :is(.splash__sun, .splash__glow, .mark__eye, .mark__lens, .spider, .sidebar::before) { animation: none !important; }
+[data-motion='off'] :is(.splash__sun, .splash__glow, .mark__eye, .mark__lens, .spider, .sidebar::before, .sidebar::after, .main::before, .hero::before, .nav__marker::after, .card__open::after) { animation: none !important; }
