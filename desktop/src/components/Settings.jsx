@@ -13,6 +13,7 @@ const THEMES = [
   { label: 'System', value: 'system' },
   { label: 'Light', value: 'light' },
   { label: 'Dark', value: 'dark' },
+  { label: 'Doomsday', value: 'doomsday' },
 ];
 
 function Row({ title, hint, children }) {

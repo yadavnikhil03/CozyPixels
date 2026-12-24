@@ -6,6 +6,7 @@
 
 - New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
 - New app icon, startup screen and loading animation.
+- **Doomsday** theme, under Settings: a hooded iron mask, riveted plate, a cloak for a sidebar and the daily pick seen through cathedral windows.
 - **Live** section that collects every GIF and video wallpaper.
 - "Open at login" setting, which starts the app in the tray and restores your live wallpaper.
 
@@ -14,7 +15,7 @@
 - GIF and video wallpapers now share one renderer.
 - The app no longer downloads the whole library (about 700 MB) by itself. Turn on **Keep the library offline** in Settings if you want it.
 - Double-clicking a wallpaper no longer applies it. Use **Set as wallpaper**.
-- Identical images are shown once instead of once per category.
+- Identical images are stored once (94 MB less to download) and still appear in each of their collections.
 
 ### Fixed
 

@@ -1,11 +1,14 @@
-import { useEffect, useState } from 'react';
+import { useLayoutEffect, useEffect, useState } from 'react';
 import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke, isTauri } from '../lib/tauri.js';
 import { useStoredState } from './useStoredState.js';
 
-const TITLEBAR = { dark: [16, 18, 31], light: [240, 239, 247] };
+const TITLEBAR = { dark: [16, 18, 31], light: [240, 239, 247], doomsday: [31, 51, 41] };
 
-/** `theme` is the preference: system, light or dark. */
+/** The window frame only knows light and dark. */
+const FRAME = { system: null, light: 'light', dark: 'dark', doomsday: 'dark' };
+
+/** `theme` is the preference: system, light, dark or doomsday. */
 export function useTheme() {
   const [theme, setTheme] = useStoredState('cozy_theme', 'system');
   const [systemDark, setSystemDark] = useState(
@@ -21,10 +24,11 @@ export function useTheme() {
 
   const resolved = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
 
-  useEffect(() => {
+  // Before paint, so the first frame already has the right colors.
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = resolved;
     if (!isTauri()) return;
-    getCurrentWindow().setTheme(theme === 'system' ? null : theme).catch(console.error);
+    getCurrentWindow().setTheme(FRAME[theme]).catch(console.error);
     const [red, green, blue] = TITLEBAR[resolved];
     invoke('set_titlebar_color', { red, green, blue }).catch(console.error);
   }, [theme, resolved]);

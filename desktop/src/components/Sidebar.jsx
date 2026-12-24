@@ -3,6 +3,7 @@ import {
 } from 'react-icons/lu';
 import { folderName, titleOf } from '../lib/catalog.js';
 import { Mark } from './Brand.jsx';
+import { DoomMark } from './Doomsday.jsx';
 
 function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   return (
@@ -21,14 +22,14 @@ function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   );
 }
 
-export function Sidebar({ view, onView, counts, categories, folders, onAddFolder, onRemoveFolder, live, onStopLive, onSettings }) {
+export function Sidebar({ doomsday, view, onView, counts, categories, folders, onAddFolder, onRemoveFolder, live, onStopLive, onSettings }) {
   const item = (id, label, icon) => (
     <Item key={id} icon={icon} label={label} count={counts[id] ?? 0} active={view === id} onSelect={() => onView(id)} />
   );
   return (
     <aside className="sidebar">
       <div className="brand">
-        <Mark size={30} />
+        {doomsday ? <DoomMark size={42} /> : <Mark size={30} />}
         <span>CozyPixels</span>
       </div>
 

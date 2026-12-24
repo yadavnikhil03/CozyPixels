@@ -68,6 +68,17 @@ describe('App', () => {
     expect(await screen.findByLabelText('Preview Quiet Lake')).toBeInTheDocument();
   });
 
+  it('switches to the Doomsday theme, plays its intro and remembers it', async () => {
+    render(<App />);
+    await screen.findByLabelText('Preview Quiet Lake');
+    await waitFor(() => expect(screen.queryByLabelText('Loading CozyPixels')).toBeNull(), { timeout: 3000 });
+    fireEvent.click(screen.getByText('Settings'));
+    fireEvent.click(await screen.findByRole('radio', { name: 'Doomsday' }));
+    expect(document.documentElement.dataset.theme).toBe('doomsday');
+    expect(screen.getByLabelText('Loading CozyPixels')).toBeInTheDocument();
+    expect(localStorage.getItem('cozy_theme')).toContain('doomsday');
+  });
+
   it('does not download the whole library unless asked to', async () => {
     render(<App />);
     await screen.findByLabelText('Preview Quiet Lake');

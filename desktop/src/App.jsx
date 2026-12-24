@@ -3,7 +3,9 @@ import { AnimatePresence, MotionConfig } from 'motion/react';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { LuMousePointerClick, LuSearch, LuX } from 'react-icons/lu';
 import './styles/app.css';
+import './styles/doomsday.css';
 import { ConfirmDialog, UpdateDialog } from './components/Dialog.jsx';
+import { DoomSplash } from './components/Doomsday.jsx';
 import { Hero } from './components/Hero.jsx';
 import { Preview } from './components/Preview.jsx';
 import { Settings } from './components/Settings.jsx';
@@ -25,6 +27,8 @@ import { errorText, invoke, isTauri, subscribe } from './lib/tauri.js';
 const PAGE = 48;
 /** Long enough for the sunrise to read as an intro rather than a flicker. */
 const SPLASH_MS = 1100;
+/** The mask has to close and its eyes light up. */
+const DOOMSDAY_SPLASH_MS = 2000;
 
 const EMPTY_MESSAGES = {
   favorites: ['No favorites yet', 'Press the heart on any wallpaper to keep it here.'],
@@ -40,6 +44,7 @@ function emptyMessage(view, query) {
 export default function App() {
   const [toast, notify] = useToasts();
   const [theme, setTheme] = useTheme();
+  const doomsday = theme === 'doomsday';
   const { catalog, status: catalogStatus, retry } = useCatalog();
   const { folders, local, addFolder, removeFolder, deleteFiles } = useLocalFolders(notify);
   const [favoriteList, setFavorites] = useStoredState('cozy_favorites', []);
@@ -78,9 +83,16 @@ export default function App() {
   const pick = useMemo(() => pickOfTheDay(catalog), [catalog]);
 
   useEffect(() => {
-    const timer = setTimeout(() => setIntroDone(true), SPLASH_MS);
+    if (introDone) return undefined;
+    const timer = setTimeout(() => setIntroDone(true), doomsday ? DOOMSDAY_SPLASH_MS : SPLASH_MS);
     return () => clearTimeout(timer);
-  }, []);
+  }, [introDone, doomsday]);
+
+  const changeTheme = (next) => {
+    setTheme(next);
+    // Switching to Doomsday is an entrance, so it plays its intro.
+    if (next === 'doomsday' && !doomsday) setIntroDone(false);
+  };
 
   const openView = useCallback((next) => {
     setView(next);
@@ -230,6 +242,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <div className="app">
         <Sidebar
+          doomsday={doomsday}
           view={view}
           onView={openView}
           counts={counts}
@@ -300,7 +313,7 @@ export default function App() {
 
           <div className="scroller" ref={scroller}>
             {showHero && (
-              <Hero key={pick.path} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
+              <Hero key={pick.path} doomsday={doomsday} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
             )}
             {visible.length > 0 ? (
               <div className="grid">
@@ -353,7 +366,7 @@ export default function App() {
             <Settings
               key="settings"
               theme={theme}
-              setTheme={setTheme}
+              setTheme={changeTheme}
               rotate={rotate}
               rotateViews={views}
               downloadFolder={downloadFolder}
@@ -372,7 +385,9 @@ export default function App() {
         </AnimatePresence>
 
         <Toast toast={toast} />
-        <AnimatePresence>{(loading || !introDone) && <Splash key="splash" />}</AnimatePresence>
+        <AnimatePresence>
+          {(loading || !introDone) && (doomsday ? <DoomSplash key="doomsday" /> : <Splash key="splash" />)}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

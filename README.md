@@ -27,6 +27,7 @@ The standalone desktop app gives you a beautiful native experience to manage and
 - Browse the collection or add folders from your own computer.
 - Play GIF, MP4 and WebM files as live wallpapers behind your desktop icons.
 - Change the wallpaper automatically on a timer.
+- Choose a light, dark or Doomsday theme.
 - Keep running in the system tray, and optionally start at login.
 - Optionally keep the whole library offline (about 700 MB).
 
@@ -128,6 +129,7 @@ We welcome contributions of all kinds! Whether you are fixing a bug, adding new 
 1. **Fork the Repository**: Click the **Fork** button at the top right of this page.
 2. **Add Wallpapers**:
    * Place your high-res wallpapers inside the correct subfolder in `frontend/public/` (e.g. `Catppuccin`, `Nord`, or `One Dark`).
+   * To show one image in several collections, keep a single file and list its path in `backend/shared-wallpapers.json`.
    * Run the indexer script to auto-generate the catalog:
      ```bash
      npm --prefix backend run catalog

@@ -1,6 +1,7 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import '@fontsource-variable/instrument-sans';
+import '@fontsource-variable/grenze-gotisch';
 import './styles/base.css';
 import App from './App.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';

@@ -3,13 +3,15 @@ import { LuMonitor } from 'react-icons/lu';
 import { imageUrl, titleOf } from '../lib/catalog.js';
 import { useCachedImage } from '../hooks/useCachedImage.js';
 import { PixelLoader } from './Brand.jsx';
+import { DoomWindows } from './Doomsday.jsx';
 
-export function Hero({ wallpaper, setting, onSet, onPreview }) {
+export function Hero({ doomsday, wallpaper, setting, onSet, onPreview }) {
   const [ready, setReady] = useState(false);
   const src = useCachedImage(imageUrl(wallpaper));
   return (
     <section className="hero" data-ready={ready} aria-label="Today's pick">
       {src && <img src={src} alt="" onLoad={() => setReady(true)} />}
+      {doomsday && <DoomWindows />}
       <div className="hero__text">
         <p>Today's pick from {wallpaper.category}</p>
         <h2>{titleOf(wallpaper)}</h2>
