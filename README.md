@@ -137,7 +137,7 @@ We welcome contributions of all kinds! Whether you are fixing a bug, adding new 
      ```
 3. **Desktop & Extension Enhancements**:
    * Navigate to `/desktop` or `/extension` folders.
-   * **Important for Desktop**: The desktop app uses a Tauri backend, which requires [Rust](https://rustup.rs/) to be installed. After installing Rust, make sure to restart your terminal.
+   * **Important for Desktop**: The desktop app uses a Tauri backend, which requires [Rust](https://rustup.rs/) and, on Windows, the Visual Studio Build Tools with the "Desktop development with C++" workload. After installing them, make sure to restart your terminal.
    * Run the desktop app locally:
      ```bash
      cd desktop
