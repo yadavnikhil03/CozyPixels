@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { onSettingsChange, settingsFor } from '../lib/lively.js';
+import { livelyFor, loadImported, onSettingsChange, settingsFor } from '../lib/lively.js';
 import { fileUrl, invoke, subscribe } from '../lib/tauri.js';
 import { WebWallpaper } from './WebWallpaper.jsx';
 
@@ -16,7 +16,12 @@ const cursorOn = (screen) => (move) =>
 
 function WebLayer({ playing, screen, style, paused, onReady }) {
   const [settings, setSettings] = useState(() => settingsFor(playing.source));
-  useEffect(() => onSettingsChange(() => setSettings(settingsFor(playing.source))), [playing.source]);
+  useEffect(() => {
+    const read = () => setSettings(settingsFor(playing.source));
+    // This window doesn't know about imported wallpapers until it asks.
+    if (!livelyFor(playing.source)) loadImported().then(read).catch(console.error);
+    return onSettingsChange(read);
+  }, [playing.source]);
   const { x, y, width, height } = screen;
   const cursor = useMemo(() => cursorOn({ x, y, width, height }), [x, y, width, height]);
   return <WebWallpaper page={playing.page} settings={settings} paused={paused} cursor={cursor} style={style} onReady={onReady} />;

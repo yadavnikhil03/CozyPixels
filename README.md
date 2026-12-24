@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="https://github.com/yadavnikhil03/CozyPixels/releases/latest"><b>Download the app</b></a>
-  &nbsp;·&nbsp; <a href="https://cozypixels.eu.org/"><b>Browse the website</b></a>
+  &nbsp;·&nbsp; <a href="https://cozy-pixels.vercel.app/"><b>Browse the website</b></a>
   &nbsp;·&nbsp; <a href="#browser-extension"><b>Get the extension</b></a>
   &nbsp;·&nbsp; <a href="CHANGELOG.md"><b>What's new</b></a>
 </p>
@@ -32,9 +32,11 @@ CozyPixels is a hand-picked collection of more than 1,300 wallpapers, and three 
 
 <img src="docs/images/lively.webp" alt="The Lively community section with interactive wallpapers" width="100%">
 
-The app includes 30 interactive wallpapers shared by the [Lively Wallpaper](https://github.com/lively-community/lively) community: moving planets, falling snow, clocks and more. Many react to your mouse, and most can be customized.
+The app includes 100 interactive wallpapers: 88 openly licensed ones by the [Lively Wallpaper](https://github.com/lively-community/lively) community and other authors, and 12 of our own. There are moving planets, falling snow, clocks and more. Many react to your mouse, and most can be customized.
 
 <img src="docs/images/customize.webp" alt="Customizing the Snow wallpaper while it runs" width="100%">
+
+Already use Lively? Choose **Import from Lively** and pick your library or one wallpaper folder, or import a zip file.
 
 Each wallpaper downloads the first time you open it and is checked against the version we reviewed. It then runs in a sandbox, without access to your files or the internet. Wallpapers that need sound or system information aren't included. Every author and license is listed in the [credits](desktop/lively/CREDITS.md).
 
@@ -54,13 +56,13 @@ Get the file for your system from the [latest release](https://github.com/yadavn
 
 Cozy Engine shows a wallpaper on every new tab, changes it on a timer and keeps images offline so tabs open instantly.
 
-1. On the [website](https://cozypixels.eu.org/), choose **Install Extension** and unzip the download.
+1. On the [website](https://cozy-pixels.vercel.app/), choose **Download the extension** and unzip the download.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the unzipped folder.
 
 ## Website
 
-Browse and download the whole collection at [cozypixels.eu.org](https://cozypixels.eu.org/). **Focus Mode** shows a wallpaper full screen, and **Sanctuary Mode** adds a Pomodoro timer with optional ambient sound.
+Try our own live wallpapers in your browser, and browse and download the whole collection, at [cozy-pixels.vercel.app](https://cozy-pixels.vercel.app/). The focus timer runs a 25-minute session over any of them, with optional rain.
 
 ## Development
 
@@ -113,7 +115,7 @@ cd desktop/src-tauri && cargo check    # or cargo test on macOS and Linux
 
 The apps load wallpapers through jsDelivr from the `main` branch, so new ones appear without an app update.
 
-To update the Lively wallpapers, edit the list in `backend/lively.js` and run it on a checkout of [Lively-Wallpapers](https://github.com/Ringmast4r/Lively-Wallpapers). Only add wallpapers whose license allows sharing.
+To add a community wallpaper, list its repository, commit and folder in `desktop/lively/sources.json`. Our own are in `desktop/lively/originals/`. Then run `node backend/lively.js <folder for checkouts> [folder with <id>.png screenshots]`, which updates the app and the website. Only add wallpapers whose license allows sharing.
 
 ### Release the desktop app
 
@@ -133,7 +135,7 @@ CozyPixels began with the wallpaper collection curated by **[SleepyCatHey](https
 
 - **Wallpapers:** [walls-catppuccin-mocha](https://github.com/orangci/walls-catppuccin-mocha) by orangci, [nordic-wallpapers](https://github.com/linuxdotexe/nordic-wallpapers) by linuxdotexe, [onedark-wallpapers](https://github.com/Narmis-E/onedark-wallpapers) by Narmis-E, [r/unixporn](https://www.reddit.com/r/unixporn), [r/wallpaper](https://www.reddit.com/r/wallpaper), and artists on X and Pinterest
 - **Color themes:** [Catppuccin](https://catppuccin.com), [Nord](https://www.nordtheme.com) and [One Dark](https://github.com/one-dark)
-- **Interactive wallpapers:** the [Lively Wallpaper](https://github.com/lively-community/lively) community, collected in [Lively-Wallpapers](https://github.com/Ringmast4r/Lively-Wallpapers). See the [full list of authors](desktop/lively/CREDITS.md).
+- **Interactive wallpapers:** the [Lively Wallpaper](https://github.com/lively-community/lively) community, partly through [Lively-Wallpapers](https://github.com/Ringmast4r/Lively-Wallpapers), and [Vanta.js](https://www.vantajs.com). See the [full list of authors](desktop/lively/CREDITS.md).
 
 **Artists:** if your work is here without credit, contact [@yadavnikhil03](https://github.com/yadavnikhil03). We'll gladly credit you or remove it.
 

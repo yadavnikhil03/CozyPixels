@@ -1,7 +1,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const BASE_URL = 'https://cozypixels.eu.org';
+const BASE_URL = 'https://cozy-pixels.vercel.app';
 const CDN_URL = 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public';
 const PAGES = ['/', '/about', '/faq', '/contact', '/privacy', '/terms'];
 const MAX_IMAGES_PER_PAGE = 1000; // Limit set by the image sitemap format.

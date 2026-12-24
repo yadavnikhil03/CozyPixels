@@ -27,10 +27,6 @@
     "@astrojs/react": "^6.0.4",
     "@astrojs/sitemap": "^3.7.3",
     "astro": "^7.2.4",
-    "embla-carousel-autoplay": "^8.6.0",
-    "embla-carousel-react": "^8.6.0",
-    "lenis": "^1.3.23",
-    "motion": "^12.40.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-icons": "^5.6.0"

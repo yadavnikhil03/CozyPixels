@@ -1,0 +1,12 @@
+---
+import Footer from '../components/Footer.astro';
+import Layout from './Layout.astro';
+const { heading, ...meta } = Astro.props;
+---
+<Layout {...meta}>
+  <main class="page">
+    <h1>{heading}</h1>
+    <slot />
+  </main>
+  <Footer />
+</Layout>

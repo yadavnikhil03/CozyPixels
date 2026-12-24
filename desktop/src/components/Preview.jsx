@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuDownload, LuExternalLink, LuHeart, LuLock, LuMonitor, LuSlidersHorizontal } from 'react-icons/lu';
+import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuDownload, LuExternalLink, LuHeart, LuLock, LuMonitor, LuSlidersHorizontal, LuTrash2 } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
-import { isLively, saveSettings, settingsFor } from '../lib/lively.js';
+import { isImported, isLively, saveSettings, settingsFor } from '../lib/lively.js';
 import { errorText, invoke, isWindows, subscribe } from '../lib/tauri.js';
 import { useCachedImage } from '../hooks/useCachedImage.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
@@ -11,6 +11,8 @@ import { Customize } from './Customize.jsx';
 import { WebWallpaper } from './WebWallpaper.jsx';
 
 const megabytes = (bytes) => (bytes < 1e6 ? 'under 1 MB' : `${Math.round(bytes / 1e6)} MB`);
+
+const credit = ({ author, license }) => [author && `by ${author}`, license].filter(Boolean).join(', ') || 'Imported';
 
 /** Fetches the wallpaper on first use, then runs it. */
 function LivelyStage({ wallpaper, settings }) {
@@ -32,7 +34,7 @@ function LivelyStage({ wallpaper, settings }) {
 
   return (
     <>
-      <img className="preview__media" data-ready="true" src={wallpaper.thumb} alt="" />
+      {wallpaper.thumb && <img className="preview__media" data-ready="true" src={wallpaper.thumb} alt="" />}
       {page && <WebWallpaper className="preview__media" data-ready="true" page={page} settings={settings} />}
       {!page && !error && (
         <div className="preview__status">
@@ -125,12 +127,16 @@ export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious
       <div className="preview__bar">
         <div className="preview__meta">
           <strong>{title}</strong>
-          <span>{lively ? `by ${wallpaper.author}, ${wallpaper.license}` : wallpaper.category}</span>
+          <span>{lively ? credit(wallpaper) : wallpaper.category}</span>
         </div>
         <button className="icon-btn" aria-pressed={favorite} onClick={() => actions.favorite(wallpaper)} aria-label="Favorite" title="Favorite">
           <LuHeart size={18} fill={favorite ? 'currentColor' : 'none'} />
         </button>
-        {lively ? (
+        {isImported(wallpaper) ? (
+          <button className="icon-btn" onClick={() => actions.remove(wallpaper)} aria-label="Remove this wallpaper" title="Remove this wallpaper">
+            <LuTrash2 size={18} />
+          </button>
+        ) : lively ? (
           <button className="icon-btn" onClick={() => actions.openSource(wallpaper)} aria-label="Open the author's page" title="Open the author's page">
             <LuExternalLink size={18} />
           </button>

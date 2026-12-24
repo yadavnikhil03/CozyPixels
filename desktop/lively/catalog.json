@@ -1,5 +1,482 @@
 [
  {
+  "id": "cozy-aurora",
+  "title": "Northern Lights",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 5301,
+  "settings": [
+   {
+    "name": "strength",
+    "label": "Brightness",
+    "value": 1,
+    "type": "slider",
+    "min": 0.2,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "low",
+    "label": "Lower color",
+    "value": "#2dffa0",
+    "type": "color"
+   },
+   {
+    "name": "high",
+    "label": "Upper color",
+    "value": "#8a4dff",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-contours",
+  "title": "Contour Map",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 4545,
+  "settings": [
+   {
+    "name": "lines",
+    "label": "Lines",
+    "value": 11,
+    "type": "slider",
+    "min": 4,
+    "max": 24,
+    "step": 1
+   },
+   {
+    "name": "ink",
+    "label": "Line color",
+    "value": "#ffb27a",
+    "type": "color"
+   },
+   {
+    "name": "paper",
+    "label": "Background",
+    "value": "#14152a",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-fireflies",
+  "title": "Firefly Woods",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 5458,
+  "settings": [
+   {
+    "name": "count",
+    "label": "Fireflies",
+    "value": 1,
+    "type": "slider",
+    "min": 0.2,
+    "max": 1.6,
+    "step": 0.05
+   },
+   {
+    "name": "light",
+    "label": "Glow",
+    "value": "#ffd75e",
+    "type": "color"
+   },
+   {
+    "name": "mist",
+    "label": "Mist",
+    "value": "#3f8f8a",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-hearth",
+  "title": "Fireplace",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 6375,
+  "settings": [
+   {
+    "name": "heat",
+    "label": "Fire size",
+    "value": 1,
+    "type": "slider",
+    "min": 0.4,
+    "max": 1.6,
+    "step": 0.05
+   },
+   {
+    "name": "flame",
+    "label": "Flame color",
+    "value": "#ff6a1f",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-lagoon",
+  "title": "Sunlit Lagoon",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 6027,
+  "settings": [
+   {
+    "name": "shallow",
+    "label": "Water",
+    "value": "#19c3c9",
+    "type": "color"
+   },
+   {
+    "name": "sand",
+    "label": "Sand",
+    "value": "#e9cf9a",
+    "type": "color"
+   },
+   {
+    "name": "ripple",
+    "label": "Ripples",
+    "value": 1,
+    "type": "slider",
+    "min": 0.3,
+    "max": 1.8,
+    "step": 0.05
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-nebula",
+  "title": "Deep Nebula",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 4642,
+  "settings": [
+   {
+    "name": "gas",
+    "label": "Gas",
+    "value": "#ff5d8f",
+    "type": "color"
+   },
+   {
+    "name": "deep",
+    "label": "Dust",
+    "value": "#3a5bff",
+    "type": "color"
+   },
+   {
+    "name": "density",
+    "label": "Density",
+    "value": 1,
+    "type": "slider",
+    "min": 0.3,
+    "max": 1.6,
+    "step": 0.05
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-ocean",
+  "title": "Golden Hour Sea",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 5262,
+  "settings": [
+   {
+    "name": "sun",
+    "label": "Sun height",
+    "value": 0.32,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "waves",
+    "label": "Waves",
+    "value": 1,
+    "type": "slider",
+    "min": 0.2,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "glow",
+    "label": "Light",
+    "value": "#ff8a4c",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-pixel-town",
+  "title": "Pixel Town",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 14746,
+  "settings": [
+   {
+    "name": "hour",
+    "label": "Time of day",
+    "value": 19.2,
+    "type": "slider",
+    "min": 0,
+    "max": 24,
+    "step": 0.05
+   },
+   {
+    "name": "realTime",
+    "label": "Follow the clock",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "rain",
+    "label": "Rain",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-rain",
+  "title": "Rainy Window",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 6256,
+  "settings": [
+   {
+    "name": "amount",
+    "label": "Rain",
+    "value": 0.75,
+    "type": "slider",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "warm",
+    "label": "Street lights",
+    "value": "#ff9a4a",
+    "type": "color"
+   },
+   {
+    "name": "cool",
+    "label": "Signs",
+    "value": "#4aa8ff",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-silk",
+  "title": "Silk",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 4464,
+  "settings": [
+   {
+    "name": "one",
+    "label": "First color",
+    "value": "#2b1a6b",
+    "type": "color"
+   },
+   {
+    "name": "two",
+    "label": "Second color",
+    "value": "#ff7a59",
+    "type": "color"
+   },
+   {
+    "name": "three",
+    "label": "Third color",
+    "value": "#ffd9a0",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-snowfall",
+  "title": "Winter Cabin",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 6610,
+  "settings": [
+   {
+    "name": "snow",
+    "label": "Snow",
+    "value": 1,
+    "type": "slider",
+    "min": 0.2,
+    "max": 1.8,
+    "step": 0.05
+   },
+   {
+    "name": "window",
+    "label": "Windows",
+    "value": "#ffb14a",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-synthwave",
+  "title": "Night Drive",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 5188,
+  "settings": [
+   {
+    "name": "grid",
+    "label": "Grid",
+    "value": "#ff3fb4",
+    "type": "color"
+   },
+   {
+    "name": "sunTop",
+    "label": "Sun top",
+    "value": "#ffd65c",
+    "type": "color"
+   },
+   {
+    "name": "sunLow",
+    "label": "Sun bottom",
+    "value": "#ff2f8e",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
   "id": "nerdless-between-planets",
   "title": "Between Planets",
   "author": "Zhang Lingkang",
@@ -10,7 +487,7 @@
   "settings": [
    {
     "name": "speed",
-    "label": "运行速度",
+    "label": "Speed",
     "value": 1,
     "type": "slider",
     "min": 0.25,
@@ -19,119 +496,119 @@
    },
    {
     "name": "mode",
-    "label": "公转周期",
+    "label": "Orbit times",
     "value": 0,
     "type": "dropdown",
     "options": [
      {
-      "label": "观赏：压缩周期差异",
+      "label": "Evened out",
       "value": 0
      },
      {
-      "label": "真实比例：统一模拟时间",
+      "label": "True to life",
       "value": 1
      }
     ]
    },
    {
     "name": "quality",
-    "label": "帧率",
+    "label": "Pictures per second",
     "value": 4,
     "type": "dropdown",
     "options": [
      {
-      "label": "20 · 省电",
+      "label": "20, saves power",
       "value": 0
      },
      {
-      "label": "30 · 平衡",
+      "label": "30, balanced",
       "value": 1
      },
      {
-      "label": "60 · 流畅",
+      "label": "60, smooth",
       "value": 2
      },
      {
-      "label": "90 · 高帧",
+      "label": "90",
       "value": 3
      },
      {
-      "label": "120 · 高刷",
+      "label": "120",
       "value": 4
      },
      {
-      "label": "144 · 高刷",
+      "label": "144",
       "value": 5
      },
      {
-      "label": "跟随屏幕",
+      "label": "Match the screen",
       "value": 6
      }
     ]
    },
    {
     "name": "orbits",
-    "label": "显示轨道线",
+    "label": "Show orbits",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "names",
-    "label": "显示行星名称",
+    "label": "Show planet names",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "galaxy",
-    "label": "银河星野",
+    "label": "Milky Way",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "meteors",
-    "label": "流星特效",
+    "label": "Meteors",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "blackhole",
-    "label": "黑洞吸积盘（艺术远景）",
+    "label": "Distant black hole",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "clock",
-    "label": "显示时钟",
+    "label": "Show clock",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "interaction",
-    "label": "鼠标交互",
+    "label": "React to the mouse",
     "value": false,
     "type": "checkbox"
    },
    {
     "name": "comet",
-    "label": "长尾彗星",
+    "label": "Comet",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "satellites",
-    "label": "行星卫星",
+    "label": "Moons",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "solaractivity",
-    "label": "太阳活动",
+    "label": "Solar activity",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "probes",
-    "label": "深空探测器 · 6 艘",
+    "label": "Space probes",
     "value": true,
     "type": "checkbox"
    }
@@ -1836,7 +2313,7 @@
   "settings": [
    {
     "name": "transX",
-    "label": "Положение по X",
+    "label": "Horizontal position",
     "value": 50,
     "type": "slider",
     "min": 0,
@@ -1845,7 +2322,7 @@
    },
    {
     "name": "transY",
-    "label": "Положение по Y",
+    "label": "Vertical position",
     "value": 50,
     "type": "slider",
     "min": 0,
@@ -1854,7 +2331,7 @@
    },
    {
     "name": "radius",
-    "label": "Масштаб циферблата",
+    "label": "Dial size",
     "value": 0.669,
     "type": "slider",
     "min": 0.01,
@@ -1863,13 +2340,13 @@
    },
    {
     "name": "bgColor",
-    "label": "Цвет циферблата",
+    "label": "Dial color",
     "value": "#000000",
     "type": "color"
    },
    {
     "name": "bgAlpha",
-    "label": "Альфа фона циферблата",
+    "label": "Dial opacity",
     "value": 0.5,
     "type": "slider",
     "min": 0,
@@ -1878,13 +2355,13 @@
    },
    {
     "name": "numCheck",
-    "label": "Отображать цифры",
+    "label": "Show numbers",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "nameFont",
-    "label": "Шрифт",
+    "label": "Font",
     "value": "fonts/aksent.ttf",
     "type": "dropdown",
     "options": [
@@ -1957,18 +2434,6 @@
       "value": "fonts/0016.ttf"
      },
      {
-      "label": "aksent.ttf",
-      "value": "fonts/aksent.ttf"
-     },
-     {
-      "label": "consola.ttf",
-      "value": "fonts/consola.ttf"
-     },
-     {
-      "label": "courbd.ttf",
-      "value": "fonts/courbd.ttf"
-     },
-     {
       "label": "JetBrainsMono-Medium.ttf",
       "value": "fonts/JetBrainsMono-Medium.ttf"
      },
@@ -1981,6 +2446,18 @@
       "value": "fonts/Roboto-Thin.ttf"
      },
      {
+      "label": "aksent.ttf",
+      "value": "fonts/aksent.ttf"
+     },
+     {
+      "label": "consola.ttf",
+      "value": "fonts/consola.ttf"
+     },
+     {
+      "label": "courbd.ttf",
+      "value": "fonts/courbd.ttf"
+     },
+     {
       "label": "segoesc.ttf",
       "value": "fonts/segoesc.ttf"
      }
@@ -1988,7 +2465,7 @@
    },
    {
     "name": "sizeFont",
-    "label": "Размер шрифта",
+    "label": "Text size",
     "value": 0.28,
     "type": "slider",
     "min": 0.05,
@@ -1997,7 +2474,7 @@
    },
    {
     "name": "numRadius",
-    "label": "Положение Цифр",
+    "label": "Number position",
     "value": 1.281,
     "type": "slider",
     "min": 0.01,
@@ -2006,13 +2483,13 @@
    },
    {
     "name": "numColor",
-    "label": "Цвет цифр на циферблате",
+    "label": "Number color",
     "value": "#ffffff",
     "type": "color"
    },
    {
     "name": "numAlpha",
-    "label": "Альфа цифр на циферблате",
+    "label": "Number opacity",
     "value": 1,
     "type": "slider",
     "min": 0,
@@ -2021,19 +2498,19 @@
    },
    {
     "name": "strokCheck",
-    "label": "Отображать деления",
+    "label": "Show ticks",
     "value": true,
     "type": "checkbox"
    },
    {
     "name": "strokColor",
-    "label": "Цвет делений на циферблате",
+    "label": "Tick color",
     "value": "#ffffff",
     "type": "color"
    },
    {
     "name": "strockHourWidth",
-    "label": "Толщина Часовых делений",
+    "label": "Hour tick width",
     "value": 0.01,
     "type": "slider",
     "min": 0.003,
@@ -2042,7 +2519,7 @@
    },
    {
     "name": "lineHourWidth",
-    "label": "Длина Часовых делений",
+    "label": "Hour tick length",
     "value": 0.14,
     "type": "slider",
     "min": 0.01,
@@ -2051,7 +2528,7 @@
    },
    {
     "name": "strockMinuteWidth",
-    "label": "Толщина Минутных делений",
+    "label": "Minute tick width",
     "value": 0.006,
     "type": "slider",
     "min": 0.003,
@@ -2060,7 +2537,7 @@
    },
    {
     "name": "lineMinuteWidth",
-    "label": "Длина Минутных делений",
+    "label": "Minute tick length",
     "value": 0.07,
     "type": "slider",
     "min": 0.01,
@@ -2069,7 +2546,7 @@
    },
    {
     "name": "strokAlpha",
-    "label": "Альфа делений на циферблате",
+    "label": "Tick opacity",
     "value": 1,
     "type": "slider",
     "min": 0,
@@ -2078,7 +2555,7 @@
    },
    {
     "name": "vnRadius",
-    "label": "Внутренний радиус стрелок",
+    "label": "Inner radius of the hands",
     "value": -0.13,
     "type": "slider",
     "min": -0.4,
@@ -2087,7 +2564,7 @@
    },
    {
     "name": "imgSelect",
-    "label": "Изображение для фона",
+    "label": "Background picture",
     "value": "wallpapers/3dhuman.jpg",
     "type": "dropdown",
     "options": [
@@ -2107,13 +2584,13 @@
    },
    {
     "name": "hourColor",
-    "label": "Цвет Часовой стрелки",
+    "label": "Hour hand color",
     "value": "#ffffff",
     "type": "color"
    },
    {
     "name": "hourWidth",
-    "label": "Толщина Часовой стрелки",
+    "label": "Hour hand width",
     "value": 0.022,
     "type": "slider",
     "min": 0.001,
@@ -2122,7 +2599,7 @@
    },
    {
     "name": "hourLength",
-    "label": "Длина Часовой стрелки",
+    "label": "Hour hand length",
     "value": 0.657,
     "type": "slider",
     "min": 0.001,
@@ -2131,13 +2608,13 @@
    },
    {
     "name": "minuteColor",
-    "label": "Цвет Минутной стрелки",
+    "label": "Minute hand color",
     "value": "#ffffff",
     "type": "color"
    },
    {
     "name": "munuteWidth",
-    "label": "Толщина Минутной стрелки",
+    "label": "Minute hand width",
     "value": 0.012,
     "type": "slider",
     "min": 0.001,
@@ -2146,7 +2623,7 @@
    },
    {
     "name": "munuteLength",
-    "label": "Длина Минутной стрелки",
+    "label": "Minute hand length",
     "value": 0.782,
     "type": "slider",
     "min": 0.001,
@@ -2155,13 +2632,13 @@
    },
    {
     "name": "secondColor",
-    "label": "Цвет Секундной стрелки",
+    "label": "Second hand color",
     "value": "#ffffff",
     "type": "color"
    },
    {
     "name": "secondWidth",
-    "label": "Толщина Секундной стрелки",
+    "label": "Second hand width",
     "value": 0.007,
     "type": "slider",
     "min": 0.001,
@@ -2170,7 +2647,7 @@
    },
    {
     "name": "secondLength",
-    "label": "Длина Секундной стрелки",
+    "label": "Second hand length",
     "value": 0.859,
     "type": "slider",
     "min": 0.001,
@@ -2179,7 +2656,7 @@
    },
    {
     "name": "handAlpha",
-    "label": "Альфа стрелок на циферблате",
+    "label": "Hand opacity",
     "value": 1,
     "type": "slider",
     "min": 0,
@@ -2188,7 +2665,7 @@
    },
    {
     "name": "speed",
-    "label": "Скорость минутной стрелки",
+    "label": "Minute hand speed",
     "value": 1000,
     "type": "slider",
     "min": 1,
@@ -2506,6 +2983,3866 @@
     "label": "Y",
     "value": 0,
     "type": "textbox"
+   }
+  ]
+ },
+ {
+  "id": "meokisama-roadside-sunset",
+  "title": "Roadside Sunset",
+  "author": "Alex Trost",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Roadside%20Sunset",
+  "size": 269235,
+  "settings": []
+ },
+ {
+  "id": "meokisama-attractive-particles",
+  "title": "Attractive Particles",
+  "author": "George (gmihalios)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractive%20Particles",
+  "size": 14217,
+  "settings": []
+ },
+ {
+  "id": "meokisama-particle-stream",
+  "title": "Particle Stream",
+  "author": "Szenia Zadvornykh",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Particle%20Stream",
+  "size": 501484,
+  "settings": [
+   {
+    "name": "fpsLock",
+    "label": "30FPS Lock",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "meokisama-fluids-v2",
+  "title": "Fluids v2",
+  "author": "Pavel Dobryakov",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Fluids%20v2",
+  "size": 448516,
+  "settings": [
+   {
+    "name": "audioReact",
+    "label": "Audio Visualiser",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "randomSplats",
+    "label": "Random Splats",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "quality",
+    "label": "Quality",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "High",
+      "value": 0
+     },
+     {
+      "label": "Medium",
+      "value": 1
+     },
+     {
+      "label": "Low",
+      "value": 2
+     },
+     {
+      "label": "Very Low",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "simResolution",
+    "label": "Sim Resolution",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "32",
+      "value": 0
+     },
+     {
+      "label": "64",
+      "value": 1
+     },
+     {
+      "label": "128",
+      "value": 2
+     },
+     {
+      "label": "256",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "densityDiffusion",
+    "label": "Density Diffusion",
+    "value": 10,
+    "type": "slider",
+    "min": 0,
+    "max": 40,
+    "step": 1
+   },
+   {
+    "name": "velocityDiffusion",
+    "label": "Velocity Diffusion",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 400,
+    "step": 1
+   },
+   {
+    "name": "pressure",
+    "label": "Pressure",
+    "value": 10,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "vorticity",
+    "label": "Vorticity",
+    "value": 20,
+    "type": "slider",
+    "min": 0,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "splatRadius",
+    "label": "Splat Radius",
+    "value": 20,
+    "type": "slider",
+    "min": 1,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "shading",
+    "label": "Shading",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "colorful",
+    "label": "Colorful",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "bloomEnable",
+    "label": "Bloom",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "bloomIntensity",
+    "label": "Bloom Intensity",
+    "value": 15,
+    "type": "slider",
+    "min": 10,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "bloomThreshold",
+    "label": "Bloom Threshold",
+    "value": 75,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "sunRaysEnable",
+    "label": "Sunrays",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "sunRaysWeight",
+    "label": "Sunray Weight",
+    "value": 40,
+    "type": "slider",
+    "min": 30,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bgColor",
+    "label": "BG Color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "transparentChk",
+    "label": "BG Transparent",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "den4md-animated-clock",
+  "title": "Animated Clock",
+  "author": "Denis Staritin",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/den4md/Animated-Clock-Wallpaper",
+  "size": 98599,
+  "settings": [
+   {
+    "name": "clock-size-use-absolute",
+    "label": "Use absolute value for clock size",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "clock-size-absolute",
+    "label": "Clock Size (Absolute - always stay the same)",
+    "value": 40,
+    "type": "slider",
+    "min": 5,
+    "max": 150,
+    "step": 1
+   },
+   {
+    "name": "clock-size-relative",
+    "label": "Clock Size (Relative - resizes with the window/screen)",
+    "value": 4,
+    "type": "slider",
+    "min": 0.5,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "bg-image",
+    "label": "Background Image",
+    "value": "wallpapers/empty.jpg",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "empty.jpg",
+      "value": "wallpapers/empty.jpg"
+     }
+    ]
+   },
+   {
+    "name": "enable-am-pm",
+    "label": "Show clock 12-hour value",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "show-seconds",
+    "label": "Show seconds",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "number-separator",
+    "label": "Character that separates numbers (hours, minutes, seconds)",
+    "value": ":",
+    "type": "textbox"
+   },
+   {
+    "name": "clock-animation-speed",
+    "label": "Clock's animation speed",
+    "value": 400,
+    "type": "slider",
+    "min": 50,
+    "max": 950,
+    "step": 50
+   }
+  ]
+ },
+ {
+  "id": "flufiku-clock-of-clocks",
+  "title": "Clock of Clocks",
+  "author": "Flufiku",
+  "license": "AGPL-3.0",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/Flufiku/Clock-of-Clocks",
+  "size": 59301,
+  "settings": [
+   {
+    "name": "CheckboxShowSeconds",
+    "label": "Show Seconds",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "SliderClockSize",
+    "label": "Clock Size",
+    "value": 75,
+    "type": "slider",
+    "min": 20,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "ColorClockHandle",
+    "label": "Clock Handle Color",
+    "value": "#00FF00",
+    "type": "color"
+   }
+  ]
+ },
+ {
+  "id": "xephosbot-musifyze",
+  "title": "Musifyze Visualizer",
+  "author": "xephosbot",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/xephosbot/MusifyzeVisualizer",
+  "size": 128678,
+  "settings": [
+   {
+    "name": "visualizerColor",
+    "label": "Visualizer",
+    "value": "#7100BF",
+    "type": "color"
+   },
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#000000",
+    "type": "color"
+   }
+  ]
+ },
+ {
+  "id": "limpbzkt5-koi-pond",
+  "title": "Nagomi Koi Pond",
+  "author": "Triet Pham",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/limpbzkt5-cloud/wallpaper-koi-interactive",
+  "size": 2085782,
+  "settings": [
+   {
+    "name": "weather_mode",
+    "label": "Weather Mode",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Manual Preset",
+      "value": 0
+     },
+     {
+      "label": "Sync with Device Time",
+      "value": 1
+     },
+     {
+      "label": "Cycle Automatically",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "weather",
+    "label": "Weather Preset (When Manual)",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Sunny",
+      "value": 0
+     },
+     {
+      "label": "Sunset",
+      "value": 1
+     },
+     {
+      "label": "Moonlight",
+      "value": 2
+     },
+     {
+      "label": "Rain",
+      "value": 3
+     },
+     {
+      "label": "Overcast",
+      "value": 4
+     },
+     {
+      "label": "Mist",
+      "value": 5
+     },
+     {
+      "label": "Deep Clear",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "name": "rain",
+    "label": "Rain Ripples",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "sound",
+    "label": "Ambient River Audio",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "sound_sfx",
+    "label": "Interactive Sound Effects",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "season",
+    "label": "Seasonal Drift",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Auto (Device Date)",
+      "value": 0
+     },
+     {
+      "label": "Spring (Sakura)",
+      "value": 1
+     },
+     {
+      "label": "Summer (Lotus Petals)",
+      "value": 2
+     },
+     {
+      "label": "Autumn (Momiji)",
+      "value": 3
+     },
+     {
+      "label": "Winter (Snow)",
+      "value": 4
+     },
+     {
+      "label": "Off",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "name": "season_density",
+    "label": "Seasonal Drift Density (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 10,
+    "max": 200,
+    "step": 10
+   },
+   {
+    "name": "season_wind",
+    "label": "Seasonal Wind Speed (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "step": 10
+   },
+   {
+    "name": "lanterns",
+    "label": "Floating Paper Lanterns",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Auto (Sunset & Moonlight)",
+      "value": 0
+     },
+     {
+      "label": "Always On",
+      "value": 1
+     },
+     {
+      "label": "Off",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "lantern_count",
+    "label": "Floating Lantern Count",
+    "value": 2,
+    "type": "slider",
+    "min": 1,
+    "max": 5,
+    "step": 1
+   },
+   {
+    "name": "hover_ripple",
+    "label": "Cursor Glide Wake",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "hover_ripple_strength",
+    "label": "Cursor Glide Wake Strength (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 20,
+    "max": 200,
+    "step": 10
+   },
+   {
+    "name": "clock_mode",
+    "label": "Pond Clock Style",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Submerged (Underwater Refraction)",
+      "value": 0
+     },
+     {
+      "label": "Floating (Crisp Surface HUD)",
+      "value": 1
+     },
+     {
+      "label": "Off (Disabled)",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "clock_format",
+    "label": "Clock Format",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "24-Hour",
+      "value": 0
+     },
+     {
+      "label": "12-Hour (AM/PM)",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "clock_seconds",
+    "label": "Show Seconds Counter",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "clock_opacity",
+    "label": "Clock Opacity (%)",
+    "value": 45,
+    "type": "slider",
+    "min": 10,
+    "max": 100,
+    "step": 2
+   },
+   {
+    "name": "boat_scale",
+    "label": "Pixel Wooden Boat Scale (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "step": 5
+   },
+   {
+    "name": "boat_speed",
+    "label": "Boat Cruising Speed (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "step": 5
+   },
+   {
+    "name": "koicount",
+    "label": "Koi Population",
+    "value": 16,
+    "type": "slider",
+    "min": 1,
+    "max": 48,
+    "step": 1
+   },
+   {
+    "name": "visitorfrequency",
+    "label": "Rare Visitor Frequency",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Balanced (~2 Mins)",
+      "value": 0
+     },
+     {
+      "label": "Often (~1 Min)",
+      "value": 1
+     },
+     {
+      "label": "Rare (~5 Mins)",
+      "value": 2
+     },
+     {
+      "label": "Disabled",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "mutationchance",
+    "label": "Mutation Metamorphosis Rate (%)",
+    "value": 70,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 5
+   },
+   {
+    "name": "allow_abyssal",
+    "label": "Allow Abyssal (Mythic Trench)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_astraeus",
+    "label": "Allow Astraeus (Mythic Star)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_serene",
+    "label": "Allow Serene (Jade Shimmer)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_umbra",
+    "label": "Allow Umbra (Solar Eclipse)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_aurora",
+    "label": "Allow Aurora (Polar Glow)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_midas",
+    "label": "Allow Midas (Molten Gold)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_frozen",
+    "label": "Allow Frozen (Ice Glaze)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_electric",
+    "label": "Allow Electric (Volt Spark)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_nuclear",
+    "label": "Allow Nuclear (Toxic Radiance)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_mythical",
+    "label": "Allow Mythical (Ethereal Pearl)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_rainbow_cluster",
+    "label": "Allow Rainbow Cluster",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_ishmael",
+    "label": "Allow Ishmael (Monochrome)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_crimson",
+    "label": "Allow Crimson (Blood Sun)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "allow_bunny",
+    "label": "Allow Bunny (Whimsical)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "framerate",
+    "label": "Frame Rate Limit",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Native (Uncapped)",
+      "value": 0
+     },
+     {
+      "label": "60 FPS (Smooth)",
+      "value": 1
+     },
+     {
+      "label": "45 FPS (Balanced)",
+      "value": 2
+     },
+     {
+      "label": "30 FPS (Power Saver)",
+      "value": 3
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "kr0817-lotus-pond",
+  "title": "Lotus Pond",
+  "author": "KR0817, based on Rezaye Rabbi",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/KR0817/lotus-pond-wallpaper",
+  "size": 167653,
+  "settings": [
+   {
+    "name": "fishCount",
+    "label": "Number of Koi",
+    "value": 60,
+    "type": "slider",
+    "min": 5,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "fishSize",
+    "label": "Fish Size Multiplier",
+    "value": 0.36,
+    "type": "slider",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.01
+   },
+   {
+    "name": "fishSpeed",
+    "label": "Fish Speed Multiplier",
+    "value": 0.8,
+    "type": "slider",
+    "min": 0.5,
+    "max": 3,
+    "step": 0.1
+   },
+   {
+    "name": "waterHue",
+    "label": "Water Color Hue",
+    "value": 157,
+    "type": "slider",
+    "min": 0,
+    "max": 360,
+    "step": 1
+   },
+   {
+    "name": "rippleStrength",
+    "label": "Ripple Strength",
+    "value": 1,
+    "type": "slider",
+    "min": 0.1,
+    "max": 5,
+    "step": 0.1
+   },
+   {
+    "name": "fishTheme",
+    "label": "Fish Color Theme",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Traditional",
+      "value": 0
+     },
+     {
+      "label": "Neon",
+      "value": 1
+     },
+     {
+      "label": "Monochrome",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "enableCaustics",
+    "label": "Enable Light Caustics",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "enableFeeding",
+    "label": "Enable Feeding on Click",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "shyFish",
+    "label": "Fish Avoid Cursor (Shy)",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "lego514-shallow-sea",
+  "title": "Shallow Sea",
+  "author": "Lego514",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/Lego514/shallow-sea/tree/964904caab8db6497b628b32552184cc1e3969c2/shallow-sea",
+  "size": 5323785,
+  "settings": [
+   {
+    "name": "timeOfDay",
+    "label": "Time of day",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Auto (system clock)",
+      "value": 0
+     },
+     {
+      "label": "Morning",
+      "value": 1
+     },
+     {
+      "label": "Noon",
+      "value": 2
+     },
+     {
+      "label": "Sunset",
+      "value": 3
+     },
+     {
+      "label": "Night",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "shore",
+    "label": "Beach",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Top left",
+      "value": 0
+     },
+     {
+      "label": "Top",
+      "value": 1
+     },
+     {
+      "label": "Top right",
+      "value": 2
+     },
+     {
+      "label": "Left",
+      "value": 3
+     },
+     {
+      "label": "Right",
+      "value": 4
+     },
+     {
+      "label": "Bottom",
+      "value": 5
+     },
+     {
+      "label": "No beach (open shallows)",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "name": "waterColor",
+    "label": "Shallow water colour",
+    "value": "#1F9EBD",
+    "type": "color"
+   },
+   {
+    "name": "deepColor",
+    "label": "Deep water colour",
+    "value": "#114A82",
+    "type": "color"
+   },
+   {
+    "name": "seabedNumber",
+    "label": "Fixed seabed number",
+    "value": "",
+    "type": "textbox"
+   },
+   {
+    "name": "tide",
+    "label": "Tides",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "causticStrength",
+    "label": "Caustic light",
+    "value": 90,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "waveStrength",
+    "label": "Wave size",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "waveSpeed",
+    "label": "Wave speed",
+    "value": 40,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "rippleStrength",
+    "label": "Mouse ripples",
+    "value": 60,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "rain",
+    "label": "Rain",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "clouds",
+    "label": "Cloud shadows",
+    "value": 30,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "fishCount",
+    "label": "Small fish",
+    "value": 26,
+    "type": "slider",
+    "min": 0,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "bigFish",
+    "label": "Big fish",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "rays",
+    "label": "Rays",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "corals",
+    "label": "Corals",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "turtle",
+    "label": "Sea turtles",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "dolphins",
+    "label": "Dolphins",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "sharks",
+    "label": "Reef sharks",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "anemones",
+    "label": "Clownfish & anemones",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "octopus",
+    "label": "Octopus",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "beachLife",
+    "label": "Hermit crabs & gulls",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "hatchlings",
+    "label": "Turtle hatchlings",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "feedFish",
+    "label": "Feed the fish",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "jellyCount",
+    "label": "Jellyfish",
+    "value": 6,
+    "type": "slider",
+    "min": 0,
+    "max": 20,
+    "step": 1
+   },
+   {
+    "name": "floatCount",
+    "label": "Floating flowers & leaves",
+    "value": 4,
+    "type": "slider",
+    "min": 0,
+    "max": 12,
+    "step": 1
+   },
+   {
+    "name": "sound",
+    "label": "Wave sounds",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "volume",
+    "label": "Volume",
+    "value": 60,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "quality",
+    "label": "Quality",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "High (always native resolution)",
+      "value": 0
+     },
+     {
+      "label": "Medium (75%)",
+      "value": 1
+     },
+     {
+      "label": "Low (50%)",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "idleSave",
+    "label": "Save power when idle",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "fps30",
+    "label": "Limit to 30 FPS",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "lego514-horizon",
+  "title": "Horizon",
+  "author": "Lego514",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/Lego514/shallow-sea/tree/964904caab8db6497b628b32552184cc1e3969c2/horizon",
+  "size": 358039,
+  "settings": [
+   {
+    "name": "view",
+    "label": "View",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "On the beach",
+      "value": 0
+     },
+     {
+      "label": "Out at sea",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "timeOfDay",
+    "label": "Time of day",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Auto (system clock)",
+      "value": 0
+     },
+     {
+      "label": "Sunrise",
+      "value": 1
+     },
+     {
+      "label": "Morning",
+      "value": 2
+     },
+     {
+      "label": "Noon",
+      "value": 3
+     },
+     {
+      "label": "Sunset",
+      "value": 4
+     },
+     {
+      "label": "Blue hour",
+      "value": 5
+     },
+     {
+      "label": "Night",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "name": "timelapse",
+    "label": "Time-lapse",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "clouds",
+    "label": "Clouds",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "palm",
+    "label": "Palm tree",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "meteors",
+    "label": "Shooting stars",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "quality",
+    "label": "Quality",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "High (always native resolution)",
+      "value": 0
+     },
+     {
+      "label": "Medium (75%)",
+      "value": 1
+     },
+     {
+      "label": "Low (50%)",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "idleSave",
+    "label": "Save power when idle",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "fps30",
+    "label": "Limit to 30 FPS",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "pabilo8-forest",
+  "title": "Deep Forest",
+  "author": "Pabilo8",
+  "license": "GPL-3.0",
+  "category": "Scenes and weather",
+  "source": "https://github.com/Pabilo8/forest-wallpaper",
+  "size": 29623380,
+  "settings": [
+   {
+    "name": "backgroundGradient1",
+    "label": "Background Gradient Color 1",
+    "value": "#f8c0c3",
+    "type": "color"
+   },
+   {
+    "name": "backgroundGradient2",
+    "label": "Background Gradient Color 2",
+    "value": "#fcd7cf",
+    "type": "color"
+   },
+   {
+    "name": "backgroundGradient3",
+    "label": "Background Gradient Color 3",
+    "value": "#fef0e3",
+    "type": "color"
+   },
+   {
+    "name": "clouds",
+    "label": "Show clouds",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "bird",
+    "label": "Show the flying bird",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "particles",
+    "label": "Show particles",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "chawapong-star-trails",
+  "title": "Star Trails",
+  "author": "chawapong",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/chayapolsuriyajan-stack/StarWallpaper",
+  "size": 3101414,
+  "settings": [
+   {
+    "name": "speed",
+    "label": "Rotation speed",
+    "value": 52,
+    "type": "slider",
+    "min": 1,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "showTrails",
+    "label": "Star trails",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "trailLength",
+    "label": "Trail length",
+    "value": 60,
+    "type": "slider",
+    "min": 5,
+    "max": 180,
+    "step": 1
+   },
+   {
+    "name": "trailStyle",
+    "label": "Trail style",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Comet",
+      "value": 0
+     },
+     {
+      "label": "Exposure",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "trailBuildup",
+    "label": "Build trails up from start",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showConstellations",
+    "label": "Constellation lines",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "constellationNames",
+    "label": "Constellation names",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "constellationOpacity",
+    "label": "Constellation opacity",
+    "value": 25,
+    "type": "slider",
+    "min": 5,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "starDensity",
+    "label": "Faintest star (magnitude x10)",
+    "value": 70,
+    "type": "slider",
+    "min": 40,
+    "max": 80,
+    "step": 1
+   },
+   {
+    "name": "exposure",
+    "label": "Exposure",
+    "value": 100,
+    "type": "slider",
+    "min": 20,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "latitude",
+    "label": "Latitude (pole height)",
+    "value": 15,
+    "type": "slider",
+    "min": 0,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "longitude",
+    "label": "Longitude",
+    "value": 100,
+    "type": "slider",
+    "min": -180,
+    "max": 180,
+    "step": 1
+   },
+   {
+    "name": "showMilkyWay",
+    "label": "Milky Way glow",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showForeground",
+    "label": "Mountain silhouette",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "grain",
+    "label": "Film grain",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "mirror",
+    "label": "Mirror composition (pole on the right)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "fov",
+    "label": "Field of view",
+    "value": 55,
+    "type": "slider",
+    "min": 30,
+    "max": 90,
+    "step": 1
+   },
+   {
+    "name": "fpsCap",
+    "label": "Frame rate",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "30 fps",
+      "value": 0
+     },
+     {
+      "label": "60 fps",
+      "value": 1
+     },
+     {
+      "label": "120 fps",
+      "value": 2
+     },
+     {
+      "label": "144 fps",
+      "value": 3
+     },
+     {
+      "label": "Unlimited",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "renderScale",
+    "label": "Render scale (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 50,
+    "max": 100,
+    "step": 5
+   },
+   {
+    "name": "dayNight",
+    "label": "Day and night",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Real day and night",
+      "value": 0
+     },
+     {
+      "label": "Darker days (stop at the blue hour)",
+      "value": 1
+     },
+     {
+      "label": "Always night",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "weather",
+    "label": "Real weather (clouds, fog, rain, snow where you are)",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "weatherLocation",
+    "label": "Weather location",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Automatic (IP address; the city below on a VPN)",
+      "value": 0
+     },
+     {
+      "label": "Always the city below",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "weatherCity",
+    "label": "City for weather (e.g. Chiang Mai)",
+    "value": "",
+    "type": "textbox"
+   },
+   {
+    "name": "weatherIntensity",
+    "label": "Weather intensity (%)",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 5
+   }
+  ]
+ },
+ {
+  "id": "murtiuzun-botanik-adalari",
+  "title": "Garden Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_botanik_adalari",
+  "size": 82684,
+  "settings": []
+ },
+ {
+  "id": "murtiuzun-bulut-adalari",
+  "title": "Cloud Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_bulut_adalari",
+  "size": 98591,
+  "settings": []
+ },
+ {
+  "id": "murtiuzun-col-adalari",
+  "title": "Desert Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_col_adalari",
+  "size": 80739,
+  "settings": []
+ },
+ {
+  "id": "murtiuzun-istanbul-kiz-kulesi",
+  "title": "Maiden's Tower",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_istanbul_kiz_kulesi",
+  "size": 133376,
+  "settings": []
+ },
+ {
+  "id": "murtiuzun-lav-adalari",
+  "title": "Lava Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_lav_adalari",
+  "size": 154561,
+  "settings": []
+ },
+ {
+  "id": "murtiuzun-uzay-adalari",
+  "title": "Space Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_uzay_adalari",
+  "size": 100962,
+  "settings": []
+ },
+ {
+  "id": "fgourdeau-mars",
+  "title": "Rotating Mars",
+  "author": "François Gourdeau",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/fgourdeau/rotating-mars-wallpaper",
+  "size": 31708349,
+  "settings": [
+   {
+    "name": "period",
+    "label": "Rotation period (minutes per turn)",
+    "value": 10,
+    "type": "slider",
+    "min": 1,
+    "max": 120,
+    "step": 1
+   },
+   {
+    "name": "zoom",
+    "label": "Zoom (globe radius / screen height)",
+    "value": 0.45,
+    "type": "slider",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "offsetX",
+    "label": "Position: left (-) / right (+), % of screen height",
+    "value": 0,
+    "type": "slider",
+    "min": -150,
+    "max": 150,
+    "step": 1
+   },
+   {
+    "name": "offsetY",
+    "label": "Position: down (-) / up (+), % of screen height",
+    "value": 0,
+    "type": "slider",
+    "min": -100,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "sunAz",
+    "label": "Sun: left (-) / right (+), degrees",
+    "value": -55,
+    "type": "slider",
+    "min": -120,
+    "max": 120,
+    "step": 1
+   },
+   {
+    "name": "sunEl",
+    "label": "Sun: down (-) / up (+), degrees",
+    "value": 12,
+    "type": "slider",
+    "min": -60,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "relief",
+    "label": "Terrain relief (0 = smooth, 1 = true to scale)",
+    "value": 3,
+    "type": "slider",
+    "min": 0,
+    "max": 8,
+    "step": 0.25
+   },
+   {
+    "name": "atmosphere",
+    "label": "Atmosphere",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.1
+   },
+   {
+    "name": "stars",
+    "label": "Stars",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.1
+   },
+   {
+    "name": "distance",
+    "label": "Camera distance (radii; large = flatter)",
+    "value": 3,
+    "type": "slider",
+    "min": 1.3,
+    "max": 20,
+    "step": 0.1
+   },
+   {
+    "name": "tilt",
+    "label": "Tilt towards viewer: south pole (-) / north pole (+), degrees",
+    "value": 20,
+    "type": "slider",
+    "min": -90,
+    "max": 90,
+    "step": 1
+   },
+   {
+    "name": "roll",
+    "label": "Axis lean: left (-) / right (+), degrees",
+    "value": 18,
+    "type": "slider",
+    "min": -45,
+    "max": 45,
+    "step": 1
+   },
+   {
+    "name": "fps",
+    "label": "Frames per second",
+    "value": 30,
+    "type": "slider",
+    "min": 5,
+    "max": 60,
+    "step": 5
+   }
+  ]
+ },
+ {
+  "id": "arnav-black-hole",
+  "title": "Interactive ASCII Black Hole",
+  "author": "Arnav Srivastava",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Arnav-sys-29/ASCII-BLACKHOLE-INTERACTIVE-WALLPAPER",
+  "size": 632218,
+  "settings": [
+   {
+    "name": "colorMode",
+    "label": "Color Theme",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Cosmic Silver",
+      "value": 0
+     },
+     {
+      "label": "Relativistic Fire",
+      "value": 1
+     },
+     {
+      "label": "Luminet B&W",
+      "value": 2
+     },
+     {
+      "label": "Gargantua Gold",
+      "value": 3
+     },
+     {
+      "label": "Quasar Blue",
+      "value": 4
+     },
+     {
+      "label": "Nebula Violet",
+      "value": 5
+     },
+     {
+      "label": "Event Emerald",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "name": "asciiStyle",
+    "label": "ASCII Character Set",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Stipple",
+      "value": 0
+     },
+     {
+      "label": "Matrix",
+      "value": 1
+     },
+     {
+      "label": "Blocks",
+      "value": 2
+     },
+     {
+      "label": "Minimal",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "asciiDetail",
+    "label": "ASCII Detail",
+    "value": 10,
+    "type": "slider",
+    "min": 6,
+    "max": 12,
+    "step": 1
+   },
+   {
+    "name": "dispersionStrength",
+    "label": "Hover Dispersion",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 2.5,
+    "step": 0.1
+   },
+   {
+    "name": "galaxyLine",
+    "label": "Show Galaxy Line Image",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "galaxyAngleDeg",
+    "label": "Galaxy Line Angle (°)",
+    "value": 0,
+    "type": "slider",
+    "min": -180,
+    "max": 180,
+    "step": 1
+   },
+   {
+    "name": "galaxyScale",
+    "label": "Galaxy Line Scale",
+    "value": 1.25,
+    "type": "slider",
+    "min": 0.6,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "galaxyOpacity",
+    "label": "Galaxy Line Brightness",
+    "value": 0.72,
+    "type": "slider",
+    "min": 0,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "gammaBurst",
+    "label": "Polar Gamma-Ray Jets",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "jetIntensity",
+    "label": "Jet Intensity",
+    "value": 1,
+    "type": "slider",
+    "min": 0.3,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "horizonScale",
+    "label": "Event Horizon Size",
+    "value": 1,
+    "type": "slider",
+    "min": 0.6,
+    "max": 1.55,
+    "step": 0.05
+   },
+   {
+    "name": "diskScale",
+    "label": "Accretion Disk Size",
+    "value": 1,
+    "type": "slider",
+    "min": 0.55,
+    "max": 1.65,
+    "step": 0.05
+   },
+   {
+    "name": "diskBrightness",
+    "label": "Disk Brightness",
+    "value": 1,
+    "type": "slider",
+    "min": 0.5,
+    "max": 1.85,
+    "step": 0.05
+   },
+   {
+    "name": "turbulence",
+    "label": "Plasma Turbulence",
+    "value": 1,
+    "type": "slider",
+    "min": 0.25,
+    "max": 1.8,
+    "step": 0.05
+   },
+   {
+    "name": "photonRingGlow",
+    "label": "Photon Ring Glow",
+    "value": 1,
+    "type": "slider",
+    "min": 0.25,
+    "max": 2.2,
+    "step": 0.05
+   },
+   {
+    "name": "dopplerStrength",
+    "label": "Doppler Beaming",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1.65,
+    "step": 0.05
+   },
+   {
+    "name": "lensingStrength",
+    "label": "Gravitational Lensing",
+    "value": 1,
+    "type": "slider",
+    "min": 0.75,
+    "max": 1.45,
+    "step": 0.05
+   },
+   {
+    "name": "spinDir",
+    "label": "Disk Spin Direction",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Counter-Clockwise",
+      "value": 0
+     },
+     {
+      "label": "Clockwise",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "spinSpeed",
+    "label": "Disk Spin Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.1
+   },
+   {
+    "name": "autoCameraOrbit",
+    "label": "Auto Camera Orbit",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "cameraOrbitSpeed",
+    "label": "Camera Orbit Speed",
+    "value": 0.5,
+    "type": "slider",
+    "min": 0.1,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "defaultTiltDeg",
+    "label": "Default Tilt (°)",
+    "value": -39,
+    "type": "slider",
+    "min": -65,
+    "max": 65,
+    "step": 1
+   },
+   {
+    "name": "defaultPitchDeg",
+    "label": "Default Pitch (°)",
+    "value": 10,
+    "type": "slider",
+    "min": -45,
+    "max": 45,
+    "step": 1
+   },
+   {
+    "name": "defaultZoom",
+    "label": "Default Zoom",
+    "value": 1,
+    "type": "slider",
+    "min": 0.55,
+    "max": 2.35,
+    "step": 0.05
+   },
+   {
+    "name": "autoResetDelayMs",
+    "label": "Auto-Reset View",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "3 Seconds",
+      "value": 0
+     },
+     {
+      "label": "5 Seconds",
+      "value": 1
+     },
+     {
+      "label": "10 Seconds",
+      "value": 2
+     },
+     {
+      "label": "Off",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "bgIntensity",
+    "label": "Ambient Nebula Glow",
+    "value": 0.35,
+    "type": "slider",
+    "min": 0,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "starDensity",
+    "label": "Star Density",
+    "value": 1.2,
+    "type": "slider",
+    "min": 0,
+    "max": 2.5,
+    "step": 0.1
+   },
+   {
+    "name": "galaxyDensity",
+    "label": "Distant Galaxies",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 2.5,
+    "step": 0.1
+   }
+  ]
+ },
+ {
+  "id": "ketpesh-black-hole",
+  "title": "Amber Black Hole",
+  "author": "Ketpesh",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/ascii_black_hole",
+  "size": 135132,
+  "settings": []
+ },
+ {
+  "id": "nemoking-black-hole",
+  "title": "Typed Black Hole",
+  "author": "NemoKing1210",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/NemoKing1210/ascii-wallpapers/tree/032a54dc1a4447d4a281854ca92f81ad9d0d9dd6/wallpapers/blackhole",
+  "size": 366507,
+  "settings": []
+ },
+ {
+  "id": "nemoking-cosmos",
+  "title": "Typed Cosmos",
+  "author": "NemoKing1210",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/NemoKing1210/ascii-wallpapers/tree/032a54dc1a4447d4a281854ca92f81ad9d0d9dd6/wallpapers/cosmos",
+  "size": 234114,
+  "settings": []
+ },
+ {
+  "id": "ketpesh-starburst",
+  "title": "Starburst",
+  "author": "Ketpesh",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/starburst_wallpaper",
+  "size": 99487,
+  "settings": []
+ },
+ {
+  "id": "halo2freeek-starfield",
+  "title": "Starfield",
+  "author": "HaLo2FrEeEk",
+  "license": "GPL-3.0",
+  "category": "Space and globes",
+  "source": "https://github.com/HaLo2FrEeEk/Starfield-wallpaper-for-Lively/tree/b8c6a3102caf86e22ea6436e50eb12e004a49dde/Starfield",
+  "size": 1556448,
+  "settings": [
+   {
+    "name": "count",
+    "label": "Count",
+    "value": 6000,
+    "type": "slider",
+    "min": 1000,
+    "max": 14000,
+    "step": 100
+   },
+   {
+    "name": "size",
+    "label": "Size",
+    "value": 2,
+    "type": "slider",
+    "min": 0,
+    "max": 7,
+    "step": 0.1
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 3,
+    "type": "slider",
+    "min": 1,
+    "max": 7,
+    "step": 0.1
+   },
+   {
+    "name": "fade",
+    "label": "Fade Intensity",
+    "value": 0.05,
+    "type": "slider",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "maxAge",
+    "label": "Max Age",
+    "value": 96,
+    "type": "slider",
+    "min": 12,
+    "max": 3000,
+    "step": 12
+   },
+   {
+    "name": "res",
+    "label": "Noise field resolution",
+    "value": 4,
+    "type": "slider",
+    "min": 1,
+    "max": 16,
+    "step": 0.1
+   },
+   {
+    "name": "color",
+    "label": "Color",
+    "value": "#FF0F7F",
+    "type": "color"
+   },
+   {
+    "name": "rainbow",
+    "label": "Rainbow Mode (ignores Color)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "frozen",
+    "label": "Freeze noise field",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "showtime",
+    "label": "Show Time",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showseconds",
+    "label": "Show Seconds",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "24hr",
+    "label": "24hr Time",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "showampm",
+    "label": "Show AM/PM",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "slubs-starfield",
+  "title": "Drifting Stars",
+  "author": "Slubs",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Slubs/lively-wallpaper/tree/b1ac415048d5c18aeec395f742ae127d1d5e6181/Starfield",
+  "size": 708130,
+  "settings": []
+ },
+ {
+  "id": "daem-t-star",
+  "title": "Star",
+  "author": "Daem-t",
+  "license": "GPL-3.0",
+  "category": "Space and globes",
+  "source": "https://github.com/Daem-t/star-wallpaper",
+  "size": 45684,
+  "settings": []
+ },
+ {
+  "id": "ascii-zoo",
+  "title": "ASCII Zoo",
+  "author": "Eric Cristelli and contributors",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/ascii-things/ascii-zoo/tree/43060e1074b80c9c093d20b5ba74868d29357f0e/app/assets",
+  "size": 501967,
+  "settings": []
+ },
+ {
+  "id": "marscfy-ascii-eye",
+  "title": "ASCII Eye",
+  "author": "marscfy",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/marscfy/ascii-eye-wallpaper/tree/2682c30103ded38dd7146d3031c0290c867eb7dd/web",
+  "size": 1793245,
+  "settings": [
+   {
+    "name": "parallax",
+    "label": "Gyro Parallax Strength",
+    "value": 65,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 5
+   },
+   {
+    "name": "clickTrauma",
+    "label": "Interactive Click Trauma & Nanobots",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "lowPower",
+    "label": "Low Power Mode (30 FPS)",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "startStage",
+    "label": "Default Visual Mode",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Calm White (Interactive)",
+      "value": 0
+     },
+     {
+      "label": "Full Glitch (Bloody Eye)",
+      "value": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "larp-crimson-eye",
+  "title": "Crimson Eye",
+  "author": "larp.archive",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/Deathmetal-1/crimson-ascii-eye",
+  "size": 704650,
+  "settings": []
+ },
+ {
+  "id": "ketpesh-taped-star",
+  "title": "Taped Star",
+  "author": "Ketpesh",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/taped_star_collage",
+  "size": 101274,
+  "settings": []
+ },
+ {
+  "id": "demon-lin-trigrams",
+  "title": "Eight Trigrams Clock",
+  "author": "demon_lin",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/demon-zhonglin/lively-collection/tree/70c800e4dce61d6a2e5e3e90e4e532ec33209f51/EightTrigramsClock",
+  "size": 8756,
+  "settings": []
+ },
+ {
+  "id": "meokisama-periodic-table",
+  "title": "Periodic Table",
+  "author": "Mike Golus",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Periodic%20Table",
+  "size": 498671,
+  "settings": []
+ },
+ {
+  "id": "augustoicaro-matrix",
+  "title": "Digital Rain",
+  "author": "Rezmason",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/augustoicaro/Lively-Matrix-Rain",
+  "size": 4548769,
+  "settings": [
+   {
+    "name": "rainbowSpectrum",
+    "label": "Rainbow spectrum effect",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "backgroundColor",
+    "label": "Background color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "isolateCursor",
+    "label": "Isolate cursor color",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "cursorColor",
+    "label": "Cursor color",
+    "value": "#B3FFB3",
+    "type": "color"
+   },
+   {
+    "name": "cursorIntensity",
+    "label": "Cursor intensity",
+    "value": 2,
+    "type": "slider",
+    "min": 0,
+    "max": 5,
+    "step": 0.01
+   },
+   {
+    "name": "isolateGlint",
+    "label": "Isolate glint highlight",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "glintColor",
+    "label": "Glint color",
+    "value": "#00FF66",
+    "type": "color"
+   },
+   {
+    "name": "glintIntensity",
+    "label": "Glint intensity",
+    "value": 2,
+    "type": "slider",
+    "min": 0,
+    "max": 5,
+    "step": 0.01
+   },
+   {
+    "name": "paletteStopCount",
+    "label": "Palette stops",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "2",
+      "value": 0
+     },
+     {
+      "label": "3",
+      "value": 1
+     },
+     {
+      "label": "4",
+      "value": 2
+     },
+     {
+      "label": "5",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "paletteStop1Color",
+    "label": "Palette stop 1 color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "paletteStop1At",
+    "label": "Palette stop 1 position",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "paletteStop2Color",
+    "label": "Palette stop 2 color",
+    "value": "#216103",
+    "type": "color"
+   },
+   {
+    "name": "paletteStop2At",
+    "label": "Palette stop 2 position",
+    "value": 0.2,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "paletteStop3Color",
+    "label": "Palette stop 3 color",
+    "value": "#87F76E",
+    "type": "color"
+   },
+   {
+    "name": "paletteStop3At",
+    "label": "Palette stop 3 position",
+    "value": 0.7,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "paletteStop4Color",
+    "label": "Palette stop 4 color",
+    "value": "#B9FFAD",
+    "type": "color"
+   },
+   {
+    "name": "paletteStop4At",
+    "label": "Palette stop 4 position",
+    "value": 0.8,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "paletteStop5Color",
+    "label": "Palette stop 5 color",
+    "value": "#FFFFFF",
+    "type": "color"
+   },
+   {
+    "name": "paletteStop5At",
+    "label": "Palette stop 5 position",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "font",
+    "label": "Glyph font",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Matrix Code",
+      "value": 0
+     },
+     {
+      "label": "Resurrections",
+      "value": 1
+     },
+     {
+      "label": "Megacity",
+      "value": 2
+     },
+     {
+      "label": "Neomatrixology",
+      "value": 3
+     },
+     {
+      "label": "Coptic",
+      "value": 4
+     },
+     {
+      "label": "Gothic",
+      "value": 5
+     },
+     {
+      "label": "Huberfish A",
+      "value": 6
+     },
+     {
+      "label": "Huberfish D",
+      "value": 7
+     },
+     {
+      "label": "Tenretniolleh",
+      "value": 8
+     },
+     {
+      "label": "Alien Text",
+      "value": 9
+     }
+    ]
+   },
+   {
+    "name": "volumetric",
+    "label": "Volumetric 3D mode",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "isometric",
+    "label": "Isometric 3D camera",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "isPolar",
+    "label": "Polar circular layout",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "numColumns",
+    "label": "Columns / grid size",
+    "value": 60,
+    "type": "slider",
+    "min": 20,
+    "max": 140,
+    "step": 1
+   },
+   {
+    "name": "density",
+    "label": "3D column density",
+    "value": 0.75,
+    "type": "slider",
+    "min": 0.25,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "animationSpeed",
+    "label": "Animation speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0.1,
+    "max": 3,
+    "step": 0.01
+   },
+   {
+    "name": "forwardSpeed",
+    "label": "3D forward speed",
+    "value": 0.1,
+    "type": "slider",
+    "min": 0,
+    "max": 1.5,
+    "step": 0.01
+   },
+   {
+    "name": "fallSpeed",
+    "label": "Fall speed",
+    "value": 0.3,
+    "type": "slider",
+    "min": 0.01,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "raindropLength",
+    "label": "Raindrop length",
+    "value": 0.4,
+    "type": "slider",
+    "min": 0.15,
+    "max": 2.5,
+    "step": 0.01
+   },
+   {
+    "name": "brightnessDecay",
+    "label": "Brightness decay",
+    "value": 1,
+    "type": "slider",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "cycleSpeed",
+    "label": "Glyph cycle speed",
+    "value": 0.015,
+    "type": "slider",
+    "min": 0,
+    "max": 0.5,
+    "step": 0.001
+   },
+   {
+    "name": "cycleFrameSkip",
+    "label": "Cycle frame skip",
+    "value": 1,
+    "type": "slider",
+    "min": 1,
+    "max": 16,
+    "step": 1
+   },
+   {
+    "name": "glyphHeightToWidth",
+    "label": "Glyph aspect (H/W)",
+    "value": 1,
+    "type": "slider",
+    "min": 0.6,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "glyphVerticalSpacing",
+    "label": "Glyph vertical spacing",
+    "value": 1,
+    "type": "slider",
+    "min": 0.5,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "glyphEdgeCrop",
+    "label": "Glyph edge crop",
+    "value": 0.1,
+    "type": "slider",
+    "min": 0,
+    "max": 0.4,
+    "step": 0.01
+   },
+   {
+    "name": "glyphFlip",
+    "label": "Mirror glyphs horizontally",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "glyphRotation",
+    "label": "Glyph rotation",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "0 degrees",
+      "value": 0
+     },
+     {
+      "label": "90 degrees",
+      "value": 1
+     },
+     {
+      "label": "180 degrees",
+      "value": 2
+     },
+     {
+      "label": "270 degrees",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "slant",
+    "label": "Slant angle (degrees)",
+    "value": 0,
+    "type": "slider",
+    "min": -45,
+    "max": 45,
+    "step": 1
+   },
+   {
+    "name": "skipIntro",
+    "label": "Skip intro cascade",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "effect",
+    "label": "Color/effect pass",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Palette",
+      "value": 0
+     },
+     {
+      "label": "Stripes",
+      "value": 1
+     },
+     {
+      "label": "Pride stripes",
+      "value": 2
+     },
+     {
+      "label": "Image",
+      "value": 3
+     },
+     {
+      "label": "Mirror",
+      "value": 4
+     },
+     {
+      "label": "None",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "name": "bloomStrength",
+    "label": "Bloom strength",
+    "value": 0.7,
+    "type": "slider",
+    "min": 0,
+    "max": 1.8,
+    "step": 0.01
+   },
+   {
+    "name": "bloomSize",
+    "label": "Bloom size",
+    "value": 0.4,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "highPassThreshold",
+    "label": "High-pass threshold",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "baseBrightness",
+    "label": "Base brightness",
+    "value": -0.3,
+    "type": "slider",
+    "min": -1.8,
+    "max": 0.5,
+    "step": 0.01
+   },
+   {
+    "name": "baseContrast",
+    "label": "Base contrast",
+    "value": 1.5,
+    "type": "slider",
+    "min": 0.2,
+    "max": 3,
+    "step": 0.01
+   },
+   {
+    "name": "glintBrightness",
+    "label": "Glint brightness",
+    "value": -1.5,
+    "type": "slider",
+    "min": -2,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "glintContrast",
+    "label": "Glint contrast",
+    "value": 3,
+    "type": "slider",
+    "min": 0.2,
+    "max": 4,
+    "step": 0.01
+   },
+   {
+    "name": "brightnessOverride",
+    "label": "Brightness override",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "brightnessThreshold",
+    "label": "Brightness threshold",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "ditherMagnitude",
+    "label": "Film grain / dither",
+    "value": 0.05,
+    "type": "slider",
+    "min": 0,
+    "max": 0.3,
+    "step": 0.001
+   },
+   {
+    "name": "hasThunder",
+    "label": "Lightning thunder flashes",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "rippleType",
+    "label": "Ambient ripple",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Off",
+      "value": 0
+     },
+     {
+      "label": "Box",
+      "value": 1
+     },
+     {
+      "label": "Circle",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "rippleScale",
+    "label": "Ripple scale",
+    "value": 30,
+    "type": "slider",
+    "min": 5,
+    "max": 60,
+    "step": 0.1
+   },
+   {
+    "name": "rippleSpeed",
+    "label": "Ripple speed",
+    "value": 0.2,
+    "type": "slider",
+    "min": 0.02,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "rippleThickness",
+    "label": "Ripple thickness",
+    "value": 0.2,
+    "type": "slider",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "baseTexture",
+    "label": "Base overlay texture",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "None",
+      "value": 0
+     },
+     {
+      "label": "Pixel grid",
+      "value": 1
+     },
+     {
+      "label": "Metal",
+      "value": 2
+     },
+     {
+      "label": "Mesh",
+      "value": 3
+     },
+     {
+      "label": "Sand",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "glintTexture",
+    "label": "Glint overlay texture",
+    "value": 3,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "None",
+      "value": 0
+     },
+     {
+      "label": "Pixel grid",
+      "value": 1
+     },
+     {
+      "label": "Metal",
+      "value": 2
+     },
+     {
+      "label": "Mesh",
+      "value": 3
+     },
+     {
+      "label": "Sand",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "camera",
+    "label": "Use camera background",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "loops",
+    "label": "Loop animation",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "once",
+    "label": "Render once",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "useHalfFloat",
+    "label": "Use half-float render targets",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "useHoloplay",
+    "label": "Use Looking Glass HoloPlay",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "renderer",
+    "label": "Graphics renderer",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "WebGL (regl)",
+      "value": 0
+     },
+     {
+      "label": "WebGPU",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "resolution",
+    "label": "Render scale",
+    "value": 0.75,
+    "type": "slider",
+    "min": 0.5,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "fps",
+    "label": "Frame rate",
+    "value": 60,
+    "type": "slider",
+    "min": 15,
+    "max": 120,
+    "step": 1
+   },
+   {
+    "name": "suppressWarnings",
+    "label": "Hide hardware-acceleration warning",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "ipdotsetaf-neomatrix",
+  "title": "NeoMatrix",
+  "author": "IPdotSetAF",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/IPdotSetAF/NeoMatrix",
+  "size": 291787,
+  "settings": []
+ },
+ {
+  "id": "eliteasian-matrix",
+  "title": "Falling Code",
+  "author": "EliteAsian",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/EliteAsian123/MatrixWallpaper/tree/b1dcbd3bc2f0460efc56dffa182223b44218b790/src",
+  "size": 3377,
+  "settings": []
+ },
+ {
+  "id": "meokisama-the-spirit",
+  "title": "The Spirit",
+  "author": "Edan Kwan",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/The%20Spirit",
+  "size": 1056603,
+  "settings": [
+   {
+    "name": "particleAmt",
+    "label": "Particle Amount",
+    "value": 3,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "4k",
+      "value": 0
+     },
+     {
+      "label": "8k",
+      "value": 1
+     },
+     {
+      "label": "16k",
+      "value": 2
+     },
+     {
+      "label": "32k",
+      "value": 3
+     },
+     {
+      "label": "65k",
+      "value": 4
+     },
+     {
+      "label": "131k",
+      "value": 5
+     },
+     {
+      "label": "252k",
+      "value": 6
+     },
+     {
+      "label": "524k",
+      "value": 7
+     },
+     {
+      "label": "1m",
+      "value": 8
+     },
+     {
+      "label": "2m",
+      "value": 9
+     },
+     {
+      "label": "3m",
+      "value": 10
+     },
+     {
+      "label": "4m",
+      "value": 11
+     }
+    ]
+   },
+   {
+    "name": "baseColor",
+    "label": "Base",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "fadeColor",
+    "label": "Fade",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "bgColor",
+    "label": "Background",
+    "value": "#202020",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 10,
+    "type": "slider",
+    "min": 0,
+    "max": 30,
+    "step": 1
+   },
+   {
+    "name": "dieSpeed",
+    "label": "dieSpeed",
+    "value": 15,
+    "type": "slider",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "radius",
+    "label": "Radius",
+    "value": 60,
+    "type": "slider",
+    "min": 20,
+    "max": 300,
+    "step": 1
+   },
+   {
+    "name": "curlSize",
+    "label": "Curl",
+    "value": 20,
+    "type": "slider",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "attraction",
+    "label": "Attraction",
+    "value": 100,
+    "type": "slider",
+    "min": -200,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "shadow",
+    "label": "Shadow",
+    "value": 45,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "newParticle",
+    "label": "New Particle",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "followMouse",
+    "label": "Mouse",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "orbit",
+    "label": "Click to Orbit",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "fxaa",
+    "label": "Anti-Aliasing",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "motionBlur",
+    "label": "Motion Blur",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "bloom",
+    "label": "Bloom",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "meokisama-medusae",
+  "title": "Medusae",
+  "author": "Jay Weeks",
+  "license": "Artistic-2.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Medusae",
+  "size": 597316,
+  "settings": []
+ },
+ {
+  "id": "meokisama-fluid-simulation",
+  "title": "Fluid Simulation",
+  "author": "George Corney",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Fluid%20Simulation",
+  "size": 421188,
+  "settings": []
+ },
+ {
+  "id": "meokisama-parallax",
+  "title": "Parallax",
+  "author": "Matthew Wagerfield",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Parallax",
+  "size": 1653821,
+  "settings": []
+ },
+ {
+  "id": "hiicl-neural-network",
+  "title": "Neural Sphere",
+  "author": "Tamino Martinius, packed by hiicl",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/hiicl/neural-network-Lively-Wallpaper",
+  "size": 305307,
+  "settings": [
+   {
+    "name": "iPerspective",
+    "label": "View",
+    "value": 346,
+    "type": "slider",
+    "min": 150,
+    "max": 1000,
+    "step": 1
+   },
+   {
+    "name": "fGrowDuration",
+    "label": "Grow Duration",
+    "value": 41,
+    "type": "slider",
+    "min": 10,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "fWaitDuration",
+    "label": "Wait Duration",
+    "value": 110,
+    "type": "slider",
+    "min": 10,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "iNewParticlePerFrame",
+    "label": "Particle/Frame",
+    "value": 2,
+    "type": "slider",
+    "min": 1,
+    "max": 5,
+    "step": 1
+   },
+   {
+    "name": "aColor",
+    "label": "Color",
+    "value": "#FFFF00",
+    "type": "color"
+   }
+  ]
+ },
+ {
+  "id": "chawapong-pipes",
+  "title": "Growing Pipes",
+  "author": "chawapong",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/chayapolsuriyajan-stack/CustomWallpaper",
+  "size": 2147558,
+  "settings": [
+   {
+    "name": "speed",
+    "label": "Growth speed",
+    "value": 12,
+    "type": "slider",
+    "min": 3,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "pipeCount",
+    "label": "Number of beams",
+    "value": 5,
+    "type": "slider",
+    "min": 1,
+    "max": 10,
+    "step": 1
+   },
+   {
+    "name": "trailLength",
+    "label": "Trail length",
+    "value": 1100,
+    "type": "slider",
+    "min": 200,
+    "max": 2500,
+    "step": 50
+   },
+   {
+    "name": "fov",
+    "label": "Field of view",
+    "value": 50,
+    "type": "slider",
+    "min": 25,
+    "max": 90,
+    "step": 1
+   },
+   {
+    "name": "beamThickness",
+    "label": "Beam thickness",
+    "value": 22,
+    "type": "slider",
+    "min": 8,
+    "max": 45,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "whhmmm-mandala",
+  "title": "Mandala",
+  "author": "whhmmm",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/whhmmm/mandala-wallpaper",
+  "size": 238563,
+  "settings": []
+ },
+ {
+  "id": "pro-beanz-bubbles",
+  "title": "Bubbles",
+  "author": "pro-beanz",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/pro-beanz/bubbles",
+  "size": 750567,
+  "settings": []
+ },
+ {
+  "id": "haxelcaribou-lines",
+  "title": "Color Lines",
+  "author": "haxelcaribou",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/haxelcaribou/Lines-Wallpaper",
+  "size": 131371,
+  "settings": []
+ },
+ {
+  "id": "vanta-birds",
+  "title": "Bird Flock",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 645286,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Sky",
+    "value": "#1c2348",
+    "type": "color"
+   },
+   {
+    "name": "color1",
+    "label": "First color",
+    "value": "#ff9a5c",
+    "type": "color"
+   },
+   {
+    "name": "color2",
+    "label": "Second color",
+    "value": "#ffe0b0",
+    "type": "color"
+   },
+   {
+    "name": "quantity",
+    "label": "Birds",
+    "value": 4,
+    "type": "slider",
+    "min": 1,
+    "max": 5,
+    "step": 1
+   },
+   {
+    "name": "birdSize",
+    "label": "Size",
+    "value": 1.2,
+    "type": "slider",
+    "min": 0.5,
+    "max": 3,
+    "step": 0.05
+   },
+   {
+    "name": "speedLimit",
+    "label": "Speed",
+    "value": 4,
+    "type": "slider",
+    "min": 1,
+    "max": 10,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "vanta-fog",
+  "title": "Colored Fog",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 629266,
+  "settings": [
+   {
+    "name": "highlightColor",
+    "label": "Highlight",
+    "value": "#ffb27a",
+    "type": "color"
+   },
+   {
+    "name": "midtoneColor",
+    "label": "Middle",
+    "value": "#c2477f",
+    "type": "color"
+   },
+   {
+    "name": "lowlightColor",
+    "label": "Shadow",
+    "value": "#3a1f78",
+    "type": "color"
+   },
+   {
+    "name": "baseColor",
+    "label": "Base",
+    "value": "#1a1740",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1.2,
+    "type": "slider",
+    "min": 0,
+    "max": 4,
+    "step": 0.05
+   },
+   {
+    "name": "zoom",
+    "label": "Zoom",
+    "value": 0.8,
+    "type": "slider",
+    "min": 0.3,
+    "max": 2,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "vanta-clouds",
+  "title": "Above the Clouds",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 631971,
+  "settings": [
+   {
+    "name": "skyColor",
+    "label": "Sky",
+    "value": "#5f7fc4",
+    "type": "color"
+   },
+   {
+    "name": "cloudColor",
+    "label": "Clouds",
+    "value": "#d9b8cc",
+    "type": "color"
+   },
+   {
+    "name": "cloudShadowColor",
+    "label": "Shadows",
+    "value": "#2a2a5c",
+    "type": "color"
+   },
+   {
+    "name": "sunColor",
+    "label": "Sun",
+    "value": "#ff9a4a",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 0.8,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "vanta-globe",
+  "title": "Wire Globe",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 631177,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#14152e",
+    "type": "color"
+   },
+   {
+    "name": "color",
+    "label": "Lines",
+    "value": "#ff8a5c",
+    "type": "color"
+   },
+   {
+    "name": "color2",
+    "label": "Dots",
+    "value": "#ffe3c4",
+    "type": "color"
+   },
+   {
+    "name": "size",
+    "label": "Size",
+    "value": 1,
+    "type": "slider",
+    "min": 0.5,
+    "max": 1.6,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "vanta-net",
+  "title": "Net",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 629887,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#12142b",
+    "type": "color"
+   },
+   {
+    "name": "color",
+    "label": "Lines",
+    "value": "#6fb7ff",
+    "type": "color"
+   },
+   {
+    "name": "points",
+    "label": "Points",
+    "value": 11,
+    "type": "slider",
+    "min": 5,
+    "max": 16,
+    "step": 1
+   },
+   {
+    "name": "maxDistance",
+    "label": "Reach",
+    "value": 22,
+    "type": "slider",
+    "min": 10,
+    "max": 30,
+    "step": 1
+   },
+   {
+    "name": "spacing",
+    "label": "Spacing",
+    "value": 16,
+    "type": "slider",
+    "min": 12,
+    "max": 24,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "vanta-cells",
+  "title": "Living Cells",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 628427,
+  "settings": [
+   {
+    "name": "color1",
+    "label": "First color",
+    "value": "#17355c",
+    "type": "color"
+   },
+   {
+    "name": "color2",
+    "label": "Second color",
+    "value": "#f0a06a",
+    "type": "color"
+   },
+   {
+    "name": "size",
+    "label": "Size",
+    "value": 1.8,
+    "type": "slider",
+    "min": 0.5,
+    "max": 4,
+    "step": 0.05
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 4,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "vanta-trunk",
+  "title": "Tree Rings",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 823355,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#1b1830",
+    "type": "color"
+   },
+   {
+    "name": "color",
+    "label": "Lines",
+    "value": "#ffb27a",
+    "type": "color"
+   },
+   {
+    "name": "spacing",
+    "label": "Spacing",
+    "value": 2,
+    "type": "slider",
+    "min": 0,
+    "max": 10,
+    "step": 1
+   },
+   {
+    "name": "chaos",
+    "label": "Wobble",
+    "value": 2,
+    "type": "slider",
+    "min": 0,
+    "max": 6,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "vanta-topology",
+  "title": "Flow Lines",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 824311,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#0f1430",
+    "type": "color"
+   },
+   {
+    "name": "color",
+    "label": "Lines",
+    "value": "#7fd1c7",
+    "type": "color"
+   }
+  ]
+ },
+ {
+  "id": "vanta-dots",
+  "title": "Dot Waves",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 627324,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#15162c",
+    "type": "color"
+   },
+   {
+    "name": "color",
+    "label": "Dots",
+    "value": "#ffa45c",
+    "type": "color"
+   },
+   {
+    "name": "color2",
+    "label": "Lines",
+    "value": "#6a5cd0",
+    "type": "color"
+   },
+   {
+    "name": "size",
+    "label": "Size",
+    "value": 3.2,
+    "type": "slider",
+    "min": 1,
+    "max": 8,
+    "step": 0.05
+   },
+   {
+    "name": "spacing",
+    "label": "Spacing",
+    "value": 34,
+    "type": "slider",
+    "min": 20,
+    "max": 60,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "vanta-rings",
+  "title": "Orbit Rings",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 628333,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#17172f",
+    "type": "color"
+   },
+   {
+    "name": "color",
+    "label": "Rings",
+    "value": "#ff9a5c",
+    "type": "color"
+   }
+  ]
+ },
+ {
+  "id": "vanta-halo",
+  "title": "Halo",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 637188,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#12102c",
+    "type": "color"
+   },
+   {
+    "name": "baseColor",
+    "label": "Glow",
+    "value": "#2a3f9c",
+    "type": "color"
+   },
+   {
+    "name": "amplitudeFactor",
+    "label": "Strength",
+    "value": 1.2,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   },
+   {
+    "name": "size",
+    "label": "Size",
+    "value": 1.2,
+    "type": "slider",
+    "min": 0.5,
+    "max": 2.5,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "vanta-ripple",
+  "title": "Ripple",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta",
+  "size": 628665,
+  "settings": [
+   {
+    "name": "color1",
+    "label": "First color",
+    "value": "#15204a",
+    "type": "color"
+   },
+   {
+    "name": "color2",
+    "label": "Second color",
+    "value": "#ff9d7a",
+    "type": "color"
+   },
+   {
+    "name": "ringFactor",
+    "label": "Rings",
+    "value": 5,
+    "type": "slider",
+    "min": 1,
+    "max": 14,
+    "step": 1
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 0.8,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
    }
   ]
  }

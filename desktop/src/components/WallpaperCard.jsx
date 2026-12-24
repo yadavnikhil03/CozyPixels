@@ -2,7 +2,7 @@ import React, { useRef, useState } from 'react';
 import { LuCheck, LuDownload, LuHeart, LuImageOff, LuMonitor, LuPlay, LuTrash2 } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
 import { useThumbnail } from '../hooks/useThumbnail.js';
-import { isLively } from '../lib/lively.js';
+import { isImported, isLively } from '../lib/lively.js';
 import { PixelLoader } from './Brand.jsx';
 
 export const WallpaperCard = React.memo(function WallpaperCard({
@@ -76,8 +76,8 @@ export const WallpaperCard = React.memo(function WallpaperCard({
               {title}
               {wallpaper.author && <small>by {wallpaper.author}</small>}
             </span>
-            {isLively(wallpaper) ? null : wallpaper.realPath ? (
-              <button className="card__btn" onClick={() => actions.remove(wallpaper)} aria-label={`Delete ${title}`} title="Delete file">
+            {isLively(wallpaper) && !isImported(wallpaper) ? null : wallpaper.realPath || isImported(wallpaper) ? (
+              <button className="card__btn" onClick={() => actions.remove(wallpaper)} aria-label={`Delete ${title}`} title={isImported(wallpaper) ? 'Remove' : 'Delete file'}>
                 <LuTrash2 size={15} />
               </button>
             ) : (

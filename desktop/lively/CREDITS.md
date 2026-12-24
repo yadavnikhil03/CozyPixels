@@ -1,8 +1,9 @@
-# Lively community wallpapers
+# Community wallpapers
 
-These wallpapers belong to their authors. The app downloads them from
-[Ringmast4r/Lively-Wallpapers](https://github.com/Ringmast4r/Lively-Wallpapers/tree/4ee9c24ac58de5c959c947bd80025e57c882bfb5/community),
-which keeps each one with its license. The pictures in `thumbs/` are screenshots of them.
+These wallpapers belong to their authors and keep their own licenses. The app downloads each one,
+unchanged, from the repository listed in `sources.json`. Many were found through
+[Ringmast4r/Lively-Wallpapers](https://github.com/Ringmast4r/Lively-Wallpapers).
+The pictures in `thumbs/` are screenshots of them.
 
 | Wallpaper | Author | License |
 | --- | --- | --- |
@@ -36,3 +37,61 @@ which keeps each one with its license. The pictures in `thumbs/` are screenshots
 | [Print Pattern](https://github.com/ottozumkeller/ten-print-wallpaper) | ottozumkeller | MIT |
 | [Lively Dots](https://github.com/RealCyGuy/lively-dots) | Cyrus Yip | MIT |
 | [Comets](https://github.com/Toughboli/Comets-LiveWallpaper) | Jayden Jayawardhena | MIT |
+| [Roadside Sunset](https://github.com/meokisama/Lively-Wallpaper/tree/master/Roadside%20Sunset) | Alex Trost | MIT |
+| [Attractive Particles](https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractive%20Particles) | George (gmihalios) | MIT |
+| [Particle Stream](https://github.com/meokisama/Lively-Wallpaper/tree/master/Particle%20Stream) | Szenia Zadvornykh | MIT |
+| [Fluids v2](https://github.com/meokisama/Lively-Wallpaper/tree/master/Fluids%20v2) | Pavel Dobryakov | MIT |
+| [Animated Clock](https://github.com/den4md/Animated-Clock-Wallpaper) | Denis Staritin | MIT |
+| [Clock of Clocks](https://github.com/Flufiku/Clock-of-Clocks) | Flufiku | AGPL-3.0 |
+| [Musifyze Visualizer](https://github.com/xephosbot/MusifyzeVisualizer) | xephosbot | MIT |
+| [Nagomi Koi Pond](https://github.com/limpbzkt5-cloud/wallpaper-koi-interactive) | Triet Pham | MIT |
+| [Lotus Pond](https://github.com/KR0817/lotus-pond-wallpaper) | KR0817, based on Rezaye Rabbi | MIT |
+| [Shallow Sea](https://github.com/Lego514/shallow-sea/tree/964904caab8db6497b628b32552184cc1e3969c2/shallow-sea) | Lego514 | MIT |
+| [Horizon](https://github.com/Lego514/shallow-sea/tree/964904caab8db6497b628b32552184cc1e3969c2/horizon) | Lego514 | MIT |
+| [Deep Forest](https://github.com/Pabilo8/forest-wallpaper) | Pabilo8 | GPL-3.0 |
+| [Star Trails](https://github.com/chayapolsuriyajan-stack/StarWallpaper) | chawapong | MIT |
+| [Garden Islands](https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_botanik_adalari) | Murti Uzun | MIT |
+| [Cloud Islands](https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_bulut_adalari) | Murti Uzun | MIT |
+| [Desert Islands](https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_col_adalari) | Murti Uzun | MIT |
+| [Maiden's Tower](https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_istanbul_kiz_kulesi) | Murti Uzun | MIT |
+| [Lava Islands](https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_lav_adalari) | Murti Uzun | MIT |
+| [Space Islands](https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_uzay_adalari) | Murti Uzun | MIT |
+| [Rotating Mars](https://github.com/fgourdeau/rotating-mars-wallpaper) | François Gourdeau | MIT |
+| [Interactive ASCII Black Hole](https://github.com/Arnav-sys-29/ASCII-BLACKHOLE-INTERACTIVE-WALLPAPER) | Arnav Srivastava | MIT |
+| [Amber Black Hole](https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/ascii_black_hole) | Ketpesh | MIT |
+| [Typed Black Hole](https://github.com/NemoKing1210/ascii-wallpapers/tree/032a54dc1a4447d4a281854ca92f81ad9d0d9dd6/wallpapers/blackhole) | NemoKing1210 | MIT |
+| [Typed Cosmos](https://github.com/NemoKing1210/ascii-wallpapers/tree/032a54dc1a4447d4a281854ca92f81ad9d0d9dd6/wallpapers/cosmos) | NemoKing1210 | MIT |
+| [Starburst](https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/starburst_wallpaper) | Ketpesh | MIT |
+| [Starfield](https://github.com/HaLo2FrEeEk/Starfield-wallpaper-for-Lively/tree/b8c6a3102caf86e22ea6436e50eb12e004a49dde/Starfield) | HaLo2FrEeEk | GPL-3.0 |
+| [Drifting Stars](https://github.com/Slubs/lively-wallpaper/tree/b1ac415048d5c18aeec395f742ae127d1d5e6181/Starfield) | Slubs | MIT |
+| [Star](https://github.com/Daem-t/star-wallpaper) | Daem-t | GPL-3.0 |
+| [ASCII Zoo](https://github.com/ascii-things/ascii-zoo/tree/43060e1074b80c9c093d20b5ba74868d29357f0e/app/assets) | Eric Cristelli and contributors | MIT |
+| [ASCII Eye](https://github.com/marscfy/ascii-eye-wallpaper/tree/2682c30103ded38dd7146d3031c0290c867eb7dd/web) | marscfy | MIT |
+| [Crimson Eye](https://github.com/Deathmetal-1/crimson-ascii-eye) | larp.archive | MIT |
+| [Taped Star](https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/taped_star_collage) | Ketpesh | MIT |
+| [Eight Trigrams Clock](https://github.com/demon-zhonglin/lively-collection/tree/70c800e4dce61d6a2e5e3e90e4e532ec33209f51/EightTrigramsClock) | demon_lin | MIT |
+| [Periodic Table](https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Periodic%20Table) | Mike Golus | MIT |
+| [Digital Rain](https://github.com/augustoicaro/Lively-Matrix-Rain) | Rezmason | MIT |
+| [NeoMatrix](https://github.com/IPdotSetAF/NeoMatrix) | IPdotSetAF | GPL-3.0 |
+| [Falling Code](https://github.com/EliteAsian123/MatrixWallpaper/tree/b1dcbd3bc2f0460efc56dffa182223b44218b790/src) | EliteAsian | MIT |
+| [The Spirit](https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/The%20Spirit) | Edan Kwan | MIT |
+| [Medusae](https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Medusae) | Jay Weeks | Artistic-2.0 |
+| [Fluid Simulation](https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Fluid%20Simulation) | George Corney | GPL-3.0 |
+| [Parallax](https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Parallax) | Matthew Wagerfield | MIT |
+| [Neural Sphere](https://github.com/hiicl/neural-network-Lively-Wallpaper) | Tamino Martinius, packed by hiicl | MIT |
+| [Growing Pipes](https://github.com/chayapolsuriyajan-stack/CustomWallpaper) | chawapong | MIT |
+| [Mandala](https://github.com/whhmmm/mandala-wallpaper) | whhmmm | MIT |
+| [Bubbles](https://github.com/pro-beanz/bubbles) | pro-beanz | GPL-3.0 |
+| [Color Lines](https://github.com/haxelcaribou/Lines-Wallpaper) | haxelcaribou | GPL-3.0 |
+| [Bird Flock](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Colored Fog](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Above the Clouds](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Wire Globe](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Net](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Living Cells](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Tree Rings](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Flow Lines](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Dot Waves](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Orbit Rings](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Halo](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
+| [Ripple](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |

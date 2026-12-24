@@ -167,8 +167,7 @@ async fn open_window(app: &AppHandle) -> Result<(), String> {
 pub async fn play(app: &AppHandle, source: &str) -> Result<(), String> {
     let (path, page, kind) = if lively::is_lively(source) {
         lively::install(app, source).await?;
-        let id = source.rsplit(':').next().unwrap_or_default();
-        (lively::folder(app)?.join(id), Some(lively::page_url(source)?), Kind::Web)
+        (lively::root_of(app, source)?, Some(lively::page_url(app, source)?), Kind::Web)
     } else {
         let path = media::ensure_local(app, source).await?;
         app.asset_protocol_scope().allow_file(&path).map_err(|e| e.to_string())?;
@@ -270,7 +269,8 @@ fn watch(app: &AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         loop {
-            tokio::time::sleep(Duration::from_secs(1)).await;
+            // Short, so the desktop is never blank for long when you come back to it.
+            tokio::time::sleep(Duration::from_millis(250)).await;
             let _guard = crate::WALLPAPER_LOCK.lock().await;
             let state = app.state::<LiveState>();
             let Some(mut playing) = state.playing.lock().unwrap().clone() else {

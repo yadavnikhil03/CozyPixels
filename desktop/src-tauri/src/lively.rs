@@ -1,11 +1,11 @@
-//! Web wallpapers from the Lively community.
+//! Live web wallpapers: our own, the Lively community's, and any the person imports.
 //!
 //! The list in `desktop/lively` is part of the app and pins every file to a commit and a
 //! checksum. Files are fetched on first use and served to a sandboxed frame through the
-//! `lively` protocol. The frame has no origin, so it cannot call the app, and its content
+//! `lively` protocol. Imported ones (`imported.rs`) are served the same way. The frame has no origin, so it cannot call the app, and its content
 //! policy keeps it off the network.
 
-use crate::media;
+use crate::{imported, media};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
@@ -16,29 +16,25 @@ use tauri::{AppHandle, Emitter, Manager};
 
 pub const SCHEME: &str = "lively";
 const PREFIX: &str = "lively:";
-const REPOSITORY: &str = "https://cdn.jsdelivr.net/gh/Ringmast4r/Lively-Wallpapers";
-const MIRROR: &str = "https://raw.githubusercontent.com/Ringmast4r/Lively-Wallpapers";
 const BRIDGE: &str = include_str!("../../lively/bridge.js");
 const DOWNLOADS: usize = 8;
 /// Largest piece sent for one range request.
 const MAX_RANGE: u64 = 4 << 20;
 
 #[cfg(any(windows, target_os = "android"))]
-const ORIGIN: &str = "http://lively.localhost";
+pub const ORIGIN: &str = "http://lively.localhost";
 #[cfg(not(any(windows, target_os = "android")))]
-const ORIGIN: &str = "lively://localhost";
+pub const ORIGIN: &str = "lively://localhost";
 
 /// Serialises installs, so a preview and "set as wallpaper" don't write the same files.
 static INSTALL_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 #[derive(Deserialize)]
-struct Manifest {
-    commit: String,
-    wallpapers: HashMap<String, Package>,
-}
-
-#[derive(Deserialize)]
 struct Package {
+    /// Changes whenever a file does.
+    version: String,
+    /// `owner/repo@commit/folder` on GitHub.
+    base: Option<String>,
     entry: String,
     files: Vec<File>,
 }
@@ -48,10 +44,14 @@ struct File {
     path: String,
     size: u64,
     sha256: String,
+    /// Fetched from this npm package instead of the repository.
+    npm: Option<String>,
+    /// Small pages of our own come with the app.
+    text: Option<String>,
 }
 
-fn manifest() -> &'static Manifest {
-    static MANIFEST: OnceLock<Manifest> = OnceLock::new();
+fn manifest() -> &'static HashMap<String, Package> {
+    static MANIFEST: OnceLock<HashMap<String, Package>> = OnceLock::new();
     MANIFEST.get_or_init(|| {
         serde_json::from_str(include_str!("../../lively/files.json")).expect("lively/files.json is valid")
     })
@@ -61,11 +61,13 @@ pub fn is_lively(source: &str) -> bool {
     source.starts_with(PREFIX)
 }
 
+fn id_of(source: &str) -> &str {
+    source.strip_prefix(PREFIX).unwrap_or(source)
+}
+
 fn package(source: &str) -> Result<(&'static str, &'static Package), String> {
-    let id = source.strip_prefix(PREFIX).unwrap_or(source);
     manifest()
-        .wallpapers
-        .get_key_value(id)
+        .get_key_value(id_of(source))
         .map(|(id, package)| (id.as_str(), package))
         .ok_or_else(|| "This community wallpaper is no longer available".into())
 }
@@ -75,15 +77,22 @@ pub fn folder(app: &AppHandle) -> Result<PathBuf, String> {
     Ok(cache.join("lively"))
 }
 
+/// Where one wallpaper's files are.
+pub fn root_of(app: &AppHandle, source: &str) -> Result<PathBuf, String> {
+    let id = id_of(source);
+    Ok(if imported::is_id(id) { imported::folder(app)? } else { folder(app)? }.join(id))
+}
+
 /// Address of the wallpaper's page inside the app.
-pub fn page_url(source: &str) -> Result<String, String> {
-    let (id, package) = package(source)?;
+pub fn page_url(app: &AppHandle, source: &str) -> Result<String, String> {
+    let id = id_of(source);
+    let entry = if imported::is_id(id) { imported::entry(app, id)? } else { package(source)?.1.entry.clone() };
     let mut url = url::Url::parse(ORIGIN).map_err(|e| e.to_string())?;
-    url.set_path(&format!("/{id}/{}", package.entry));
+    url.set_path(&format!("/{id}/{entry}"));
     Ok(url.into())
 }
 
-fn encoded(path: &str) -> String {
+pub(crate) fn encoded(path: &str) -> String {
     // A throwaway base; only the percent-encoded path is kept.
     let mut url = url::Url::parse("https://x").expect("valid");
     url.set_path(path);
@@ -94,12 +103,27 @@ fn matches(bytes: &[u8], file: &File) -> bool {
     bytes.len() as u64 == file.size && format!("{:x}", Sha256::digest(bytes)) == file.sha256
 }
 
-async fn fetch(id: &str, file: &File) -> Result<Vec<u8>, String> {
-    let commit = &manifest().commit;
-    let path = encoded(&format!("/community/{id}/{}", file.path));
+/// Every place a file can be had, best first. jsDelivr is fastest but refuses very large files.
+fn addresses(package: &Package, file: &File) -> Vec<String> {
+    if let Some(npm) = &file.npm {
+        let path = encoded(&format!("/{npm}"));
+        return vec![format!("https://cdn.jsdelivr.net/npm{path}"), format!("https://unpkg.com{path}")];
+    }
+    let Some(base) = &package.base else { return Vec::new() };
+    let path = encoded(&format!("/{base}/{}", file.path));
+    // raw.githubusercontent.com separates the commit with a slash.
+    vec![format!("https://cdn.jsdelivr.net/gh{path}"), format!("https://raw.githubusercontent.com{}", path.replacen('@', "/", 1))]
+}
+
+async fn fetch(package: &Package, file: &File) -> Result<Vec<u8>, String> {
+    if let Some(text) = &file.text {
+        return Ok(text.clone().into_bytes());
+    }
+    if file.size == 0 {
+        return Ok(Vec::new());
+    }
     let mut last = String::new();
-    // jsDelivr is fastest but refuses very large files.
-    for url in [format!("{REPOSITORY}@{commit}{path}"), format!("{MIRROR}/{commit}{path}")] {
+    for url in addresses(package, file) {
         match media::fetch(&url).await {
             Ok(bytes) if matches(&bytes, file) => return Ok(bytes),
             Ok(_) => last = "The download doesn't match the reviewed file".into(),
@@ -117,10 +141,13 @@ struct Progress<'a> {
 
 /// Makes sure every file is on disk, downloading what is missing.
 pub async fn install(app: &AppHandle, source: &str) -> Result<(), String> {
+    if imported::is_id(id_of(source)) {
+        return imported::entry(app, id_of(source)).map(|_| ());
+    }
     let (id, package) = package(source)?;
     let root = folder(app)?.join(id);
     let done = root.join(".complete");
-    let version = &manifest().commit;
+    let version = &package.version;
     let _guard = INSTALL_LOCK.lock().await;
     if tokio::fs::read_to_string(&done).await.is_ok_and(|v| &v == version) {
         return Ok(());
@@ -136,7 +163,7 @@ pub async fn install(app: &AppHandle, source: &str) -> Result<(), String> {
             let _slot = slots.acquire_owned().await;
             // Files from an interrupted download are kept if they are intact.
             if !tokio::fs::read(&dest).await.is_ok_and(|bytes| matches(&bytes, file)) {
-                let bytes = fetch(id, file).await?;
+                let bytes = fetch(package, file).await?;
                 media::write_file(&dest, &bytes).await?;
             }
             Ok::<u64, String>(file.size)
@@ -155,7 +182,7 @@ pub async fn install(app: &AppHandle, source: &str) -> Result<(), String> {
 #[tauri::command]
 pub async fn prepare_lively(app: AppHandle, source: String) -> Result<String, String> {
     install(&app, &source).await?;
-    page_url(&source)
+    page_url(&app, &source)
 }
 
 fn content_type(path: &Path) -> &'static str {
@@ -256,7 +283,8 @@ fn respond(root: &Path, request: &Request<Vec<u8>>) -> std::io::Result<Response<
 }
 
 pub fn serve(app: &AppHandle, request: Request<Vec<u8>>, responder: tauri::UriSchemeResponder) {
-    let root = folder(app);
+    let id = request.uri().path().trim_start_matches('/').split('/').next().unwrap_or_default();
+    let root = if imported::is_id(id) { imported::folder(app) } else { folder(app) };
     tauri::async_runtime::spawn_blocking(move || {
         let response = root.and_then(|root| respond(&root, &request).map_err(|e| e.to_string()));
         responder.respond(response.unwrap_or_else(|e| {
@@ -272,15 +300,30 @@ mod tests {
 
     #[test]
     fn the_manifest_only_lists_files_inside_each_wallpaper() {
-        assert!(!manifest().wallpapers.is_empty());
-        for (id, package) in &manifest().wallpapers {
+        assert!(manifest().len() > 90);
+        for (id, package) in manifest() {
+            assert!(!imported::is_id(id), "{id} looks like an imported one");
             assert!(package.files.iter().any(|f| f.path == package.entry), "{id} has no page");
             for file in &package.files {
                 let inside = Path::new(&file.path).components().all(|c| matches!(c, Component::Normal(_)));
                 assert!(inside && !file.path.contains(['\\', ':']), "{id}: {}", file.path);
-                assert_eq!(file.sha256.len(), 64);
+                match &file.text {
+                    Some(text) => assert!(matches(text.as_bytes(), file), "{id}: {}", file.path),
+                    None => assert!(!addresses(package, file).is_empty(), "{id}: {}", file.path),
+                }
             }
         }
+    }
+
+    #[test]
+    fn files_come_from_the_pinned_commit() {
+        let file = |npm: Option<&str>| File { path: "js/a b.js".into(), size: 1, sha256: String::new(), npm: npm.map(Into::into), text: None };
+        let package = Package { version: String::new(), base: Some("me/walls@abc/My Pond".into()), entry: String::new(), files: Vec::new() };
+        assert_eq!(
+            addresses(&package, &file(None)),
+            ["https://cdn.jsdelivr.net/gh/me/walls@abc/My%20Pond/js/a%20b.js", "https://raw.githubusercontent.com/me/walls/abc/My%20Pond/js/a%20b.js"],
+        );
+        assert_eq!(addresses(&package, &file(Some("three@1/three.js")))[1], "https://unpkg.com/three@1/three.js");
     }
 
     #[test]

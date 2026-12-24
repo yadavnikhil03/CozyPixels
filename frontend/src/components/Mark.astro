@@ -1,0 +1,18 @@
+---
+const { size = 32 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="40 40 944 944" aria-hidden="true">
+  <defs>
+    <linearGradient id="mark-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2350" /><stop offset=".42" stop-color="#5a5599" /><stop offset=".74" stop-color="#e58d80" /><stop offset="1" stop-color="#ffbe8c" />
+    </linearGradient>
+    <linearGradient id="mark-sun" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff1cf" /><stop offset="1" stop-color="#ffb072" /></linearGradient>
+    <clipPath id="mark-tile"><rect x="40" y="40" width="944" height="944" rx="216" /></clipPath>
+  </defs>
+  <g clip-path="url(#mark-tile)">
+    <rect width="1024" height="1024" fill="url(#mark-sky)" />
+    <circle cx="592" cy="520" r="200" fill="url(#mark-sun)" />
+    <path fill="#48468c" d="M0 1024V640h128v-64h64v-64h128v64h64v64h64v64h64v64h64v64h448v192z" />
+    <path fill="#181b38" d="M0 1024V832h384v-64h192v-64h128v-64h192v64h128v320z" />
+  </g>
+</svg>

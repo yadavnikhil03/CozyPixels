@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://cozypixels.eu.org/</loc>
+    <loc>https://cozy-pixels.vercel.app/</loc>
     <image:image><image:loc>https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public/Abstract/0163.webp</image:loc></image:image>
     <image:image><image:loc>https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public/Abstract/0172.webp</image:loc></image:image>
     <image:image><image:loc>https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public/Abstract/0202.jpg</image:loc></image:image>
@@ -1004,18 +1004,18 @@
     <image:image><image:loc>https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public/One%20Dark/Linux%20%26%20OS%20Logos/od_debain.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://cozypixels.eu.org/about</loc>
+    <loc>https://cozy-pixels.vercel.app/about</loc>
   </url>
   <url>
-    <loc>https://cozypixels.eu.org/faq</loc>
+    <loc>https://cozy-pixels.vercel.app/faq</loc>
   </url>
   <url>
-    <loc>https://cozypixels.eu.org/contact</loc>
+    <loc>https://cozy-pixels.vercel.app/contact</loc>
   </url>
   <url>
-    <loc>https://cozypixels.eu.org/privacy</loc>
+    <loc>https://cozy-pixels.vercel.app/privacy</loc>
   </url>
   <url>
-    <loc>https://cozypixels.eu.org/terms</loc>
+    <loc>https://cozy-pixels.vercel.app/terms</loc>
   </url>
 </urlset>

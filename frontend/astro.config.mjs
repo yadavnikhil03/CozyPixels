@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://cozypixels.eu.org',
+  site: 'https://cozy-pixels.vercel.app',
   integrations: [react(), sitemap()],
   vite: {
     resolve: {

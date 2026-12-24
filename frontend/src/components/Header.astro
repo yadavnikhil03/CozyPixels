@@ -1,0 +1,21 @@
+---
+import Mark from './Mark.astro';
+import { DOWNLOAD } from '../lib/site.js';
+const { over = false } = Astro.props;
+---
+<header class="header" data-over={over || undefined}>
+  <a class="header__home" href="/"><Mark size={34} /> CozyPixels</a>
+  <nav aria-label="Main">
+    <a href="/#live">Live wallpapers</a>
+    <a href="/#collection">Collection</a>
+    <a href="/#app">Desktop app</a>
+    <a href="/faq">Questions</a>
+  </nav>
+  <a class="button button--small" href={DOWNLOAD}>Get the app</a>
+</header>
+<script>
+  const header = document.querySelector<HTMLElement>('.header')!;
+  const mark = () => header.toggleAttribute('data-scrolled', scrollY > innerHeight * 0.75);
+  addEventListener('scroll', mark, { passive: true });
+  mark();
+</script>

@@ -6,6 +6,8 @@ const PUBLIC_DIR = path.join(__dirname, '..', 'frontend', 'public');
 const OUTPUTS = [path.join(__dirname, 'wallpapers.json'), path.join(PUBLIC_DIR, 'wallpapers.json')];
 // Images that belong to more than one collection: { collection: [path of the one file] }.
 const SHARED = require('./shared-wallpapers.json');
+// Folders in public/ that belong to the website itself, not to the collection.
+const SITE_FOLDERS = new Set(['live', 'shots']);
 const EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.webm']);
 
 // File systems list entries in different orders; sort so every machine
@@ -43,7 +45,7 @@ function markDuplicates(wallpapers) {
 function generateCatalog() {
   const collections = new Map(
     listEntries(PUBLIC_DIR)
-      .filter((entry) => entry.isDirectory())
+      .filter((entry) => entry.isDirectory() && !SITE_FOLDERS.has(entry.name))
       .map(({ name }) => [name, findWallpapers(path.join(PUBLIC_DIR, name), name)]),
   );
   const files = markDuplicates([...collections.values()].flat());

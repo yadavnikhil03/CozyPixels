@@ -1,9 +1,61 @@
 ---
+import fs from 'node:fs';
 import Layout from '../layouts/Layout.astro';
-import App from '../App.jsx';
-import '../index.css';
----
+import Collection from '../components/Collection.jsx';
+import Community from '../components/Community.astro';
+import Dawn from '../components/Dawn.jsx';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.jsx';
+import LiveStage from '../components/LiveStage.jsx';
+import Tour from '../components/Tour.jsx';
+import live from '../data/live.json';
+import { DOWNLOAD, GITHUB } from '../lib/site.js';
 
-<Layout>
-  <App client:load />
+const catalog = JSON.parse(fs.readFileSync('public/wallpapers.json', 'utf8'));
+const total = catalog.filter((w: { duplicateOf?: string }) => !w.duplicateOf).length.toLocaleString('en-US');
+---
+<Layout over>
+  <main>
+    <Hero client:load stills={total} lives={live.length} />
+    <LiveStage client:visible />
+    <Community />
+    <Collection client:load total={total} />
+
+    <section class="app" id="app">
+      <div class="wrap">
+        <h2>Then put one behind your icons</h2>
+        <p class="lede">The CozyPixels app is a small, free download. No account, no ads.</p>
+        <Tour client:visible />
+        <div class="app__get">
+          <a class="button" href={DOWNLOAD}>Get the app</a>
+          <a class="button button--quiet" href={GITHUB}>Read the code</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap tab">
+      <div>
+        <h2>And one in every new tab</h2>
+        <p class="lede">Cozy Engine is our browser extension. It gives new tabs a wallpaper, a clock, a focus timer and quiet sounds. It works in Chrome, Edge, Brave and Opera.</p>
+        <a class="button button--quiet" href="/cozy-engine.zip" download>Download the extension</a>
+      </div>
+      <ol>
+        <li>Unpack the zip file somewhere you'll keep it.</li>
+        <li>Open <code>chrome://extensions</code> and turn on Developer mode.</li>
+        <li>Press Load unpacked and choose the folder.</li>
+      </ol>
+    </section>
+
+    <section class="wrap questions">
+      <h2>Good questions</h2>
+      <Faq />
+    </section>
+
+    <Dawn client:visible>
+      <h2>Good morning. It's a nice view from here.</h2>
+      <a class="button" href={DOWNLOAD}>Get the app</a>
+    </Dawn>
+  </main>
+  <Footer />
 </Layout>

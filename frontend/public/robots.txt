@@ -36,4 +36,4 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-Sitemap: https://cozypixels.eu.org/sitemap.xml
+Sitemap: https://cozy-pixels.vercel.app/sitemap.xml

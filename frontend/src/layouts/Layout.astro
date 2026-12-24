@@ -1,15 +1,21 @@
 ---
+import Header from '../components/Header.astro';
+import '../styles/site.css';
+
 export interface Props {
 	title?: string;
 	description?: string;
+	/** The page starts with a full-screen scene that the header sits on. */
+	over?: boolean;
 }
 
 const { 
-  title = "CozyPixels | 4K Aesthetic Wallpapers for PC & Mobile",
-  description = "Download 1,200+ free minimalist 4K wallpapers for PC, Mac, iOS, and Android. Explore aesthetic backgrounds, Catppuccin themes, and dark mode wallpapers."
+  title = "CozyPixels | Free live wallpapers and 4K backgrounds",
+  description = "100 live wallpapers that react to your mouse and 1,280 still ones, free for Windows, macOS and Linux. Try them in your browser, then put one on your desktop.",
+  over = false,
 } = Astro.props;
 
-const siteOrigin = Astro.site?.origin ?? 'https://cozypixels.eu.org';
+const siteOrigin = Astro.site?.origin ?? 'https://cozy-pixels.vercel.app';
 const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 const structuredData = {
   "@context": "https://schema.org",
@@ -70,7 +76,7 @@ const structuredData = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <meta name="keywords" content="cozypixels, nikhil, nikhil cozy pixels, official cozypixels, cozy pixels app, free 4k wallpapers, minimalist wallpapers, catppuccin wallpaper, nord wallpaper, one dark wallpaper, desktop app, chrome extension" />
+    <meta name="keywords" content="cozypixels, live wallpaper, animated wallpaper windows 11, lively wallpaper, free 4k wallpapers, minimalist wallpapers, catppuccin wallpaper, nord wallpaper, desktop app" />
     <meta name="author" content="Nikhil Yadav (@yadavnikhil03)" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     
@@ -88,11 +94,16 @@ const structuredData = {
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <meta name="theme-color" content="#505b93" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Pixelify+Sans:wght@400..700&display=swap" />
+    <meta name="theme-color" content="#17173f" />
 
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')}></script>
   </head>
   <body>
-    <slot />
+    <a class="skip" href="#content">Skip to the page</a>
+    <Header over={over} />
+    <div id="content" tabindex="-1">
+      <slot />
+    </div>
   </body>
 </html>

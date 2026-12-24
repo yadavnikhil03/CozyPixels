@@ -1,25 +1,12 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import '../index.css';
+import Page from '../layouts/Page.astro';
 ---
-
-<Layout title="About Us - CozyPixels" description="Learn about the origins of CozyPixels, inspired by Nikhil, curating the best 4K aesthetic wallpapers.">
-  <main style="padding: 120px 24px 80px; min-height: 100vh; display: flex; flex-direction: column; align-items: center;">
-    <div style="max-width: 720px; width: 100%; text-align: left; line-height: 1.7;">
-      <h1 class="font-display" style="font-size: 3.5rem; color: #1e2444; margin-bottom: 2rem; font-weight: 850; letter-spacing: -0.04em;">About CozyPixels</h1>
-      
-      <p style="font-size: 1.15rem; color: #52607a; margin-bottom: 2rem;">CozyPixels was born out of a simple desire: to make digital spaces feel like home.</p>
-
-      <h2 class="font-display" style="font-size: 2rem; color: #2f365e; margin: 3rem 0 1.5rem; font-weight: 700;">Our Story</h2>
-      <p style="color: #626d86; margin-bottom: 1.5rem;">Heavily inspired by the serene aesthetic of Nikhil, CozyPixels began as a personal curation project. We realized that the wallpapers we look at every day—whether on our phones, browsers, or dual-monitor PC setups—profoundly impact our mood and productivity.</p>
-      
-      <p style="color: #626d86; margin-bottom: 1.5rem;">Instead of endless scrolling through generic wallpaper sites, we wanted to build a definitive collection of high-resolution, minimalist, and "cozy" wallpapers. Specifically, we focus on beautifully crafted color palettes like <strong style="color: #2f365e;">Catppuccin</strong>, <strong style="color: #2f365e;">Nord</strong>, and <strong style="color: #2f365e;">One Dark</strong>.</p>
-
-      <h2 class="font-display" style="font-size: 2rem; color: #2f365e; margin: 3rem 0 1.5rem; font-weight: 700;">More Than Just Wallpapers</h2>
-      <p style="color: #626d86; margin-bottom: 1.5rem;">What started as a simple gallery has evolved into a complete ecosystem. Today, CozyPixels offers a blazing-fast web experience, a native Windows Desktop Application for seamless local wallpaper management, and a Chrome Extension designed to boost productivity with integrated Pomodoro timers and lo-fi soundscapes.</p>
-
-      <h2 class="font-display" style="font-size: 2rem; color: #2f365e; margin: 3rem 0 1.5rem; font-weight: 700;">The Creator</h2>
-      <p style="color: #626d86; margin-bottom: 1.5rem;">CozyPixels is built and maintained by Nikhil Yadav (<a href="https://github.com/yadavnikhil03" target="_blank" rel="noopener" style="color: var(--color-primary); text-decoration: none; font-weight: 600;">@yadavnikhil03</a>). It is an open-source labor of love dedicated to the developer and design community.</p>
-    </div>
-  </main>
-</Layout>
+<Page heading="About CozyPixels" title="About CozyPixels" description="How CozyPixels started, what it is today and who makes it.">
+  <p>CozyPixels began as one person's folder of calm wallpapers. You look at your desktop every day, so it may as well be somewhere nice.</p>
+  <h2>What it is now</h2>
+  <p>A collection of still wallpapers, many of them made to match the Catppuccin, Nord and One Dark color themes. Live wallpapers of our own, and others by people in the Lively Wallpaper community. A desktop app that puts any of them behind your icons, and a browser extension for new tabs.</p>
+  <h2>Where the live ones come from</h2>
+  <p>We made twelve ourselves. The rest belong to their authors, who chose to share them under an open license. The app fetches each one from its author's repository and shows their name. The <a href="https://github.com/yadavnikhil03/CozyPixels/blob/main/desktop/lively/CREDITS.md">full list of credits</a> is on GitHub.</p>
+  <h2>Who makes it</h2>
+  <p>Nikhil Yadav, <a href="https://github.com/yadavnikhil03">@yadavnikhil03</a> on GitHub. The code is open source, and help is welcome.</p>
+</Page>

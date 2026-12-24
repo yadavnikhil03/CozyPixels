@@ -65,7 +65,7 @@ test('rejects repeated search parameters with an explicit client error', async (
 });
 
 test('allows the configured website and local Astro origins', async () => {
-  for (const origin of ['https://cozypixels.eu.org', 'http://localhost:4321']) {
+  for (const origin of ['https://cozy-pixels.vercel.app', 'http://localhost:4321']) {
     const response = await fetch(`${baseUrl}/api/categories`, { headers: { Origin: origin } });
     assert.equal(response.headers.get('access-control-allow-origin'), origin);
   }

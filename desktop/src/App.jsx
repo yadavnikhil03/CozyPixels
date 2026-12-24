@@ -2,7 +2,7 @@ import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } f
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { openUrl } from '@tauri-apps/plugin-opener';
-import { LuMousePointerClick, LuSearch, LuX } from 'react-icons/lu';
+import { LuFileArchive, LuFolderInput, LuMousePointerClick, LuSearch, LuX } from 'react-icons/lu';
 import './styles/app.css';
 import './styles/scenes.css';
 import './styles/doomsday.css';
@@ -20,6 +20,7 @@ import { WallpaperCard } from './components/WallpaperCard.jsx';
 import { useAnimations } from './hooks/useAnimations.js';
 import { useAutoRotate } from './hooks/useAutoRotate.js';
 import { useCatalog } from './hooks/useCatalog.js';
+import { useImported } from './hooks/useImported.js';
 import { useLocalFolders } from './hooks/useLocalFolders.js';
 import { useOfflineLibrary } from './hooks/useOfflineLibrary.js';
 import { useStoredState } from './hooks/useStoredState.js';
@@ -27,7 +28,7 @@ import { useTheme } from './hooks/useTheme.js';
 import { useToasts } from './hooks/useToasts.js';
 import { useUpdater } from './hooks/useUpdater.js';
 import { pickOfTheDay, searchWallpapers, sourceOf, titleOf, viewTitle, wallpapersInView } from './lib/catalog.js';
-import { LIVELY } from './lib/lively.js';
+import { IMPORTED, isImported, kindsIn, LIVELY } from './lib/lively.js';
 import { errorText, invoke, isTauri, subscribe } from './lib/tauri.js';
 import { ClickEffects } from './scenes/ClickEffects.jsx';
 import { hasScene, ThemeScene } from './scenes/ThemeScene.jsx';
@@ -55,12 +56,14 @@ export default function App() {
   const [scene, setScene] = useState(() => (hasScene(theme) ? { kind: theme, startup: true } : null));
   const { catalog, status: catalogStatus, retry } = useCatalog();
   const { folders, local, addFolder, removeFolder, deleteFiles } = useLocalFolders(notify);
+  const { imported, importZip, importFolder, remove: removeImported } = useImported(notify);
   const [favoriteList, setFavorites] = useStoredState('cozy_favorites', []);
   const [downloadFolder, setDownloadFolder] = useStoredState('cozy_download_path', '');
   const updater = useUpdater();
   const offline = useOfflineLibrary(catalog);
 
   const [view, setView] = useState('all');
+  const [kind, setKind] = useState(null); // narrows the live web wallpapers down
   const [search, setSearch] = useState('');
   const query = useDeferredValue(search);
   const [limit, setLimit] = useState(PAGE);
@@ -75,7 +78,9 @@ export default function App() {
   const searchInput = useRef(null);
 
   const favorites = useMemo(() => new Set(favoriteList), [favoriteList]);
-  const library = useMemo(() => ({ catalog, local, lively: LIVELY, favorites }), [catalog, local, favorites]);
+  const lively = useMemo(() => [...imported, ...LIVELY], [imported]);
+  const kinds = useMemo(() => kindsIn(lively), [lively]);
+  const library = useMemo(() => ({ catalog, local, lively, favorites }), [catalog, local, lively, favorites]);
   const rotate = useAutoRotate(library, notify);
 
   const categories = useMemo(() => [...new Set(catalog.map((w) => w.category))], [catalog]);
@@ -87,7 +92,10 @@ export default function App() {
     () => Object.fromEntries(views.map((v) => [v, wallpapersInView(v, library).length])),
     [views, library],
   );
-  const visible = useMemo(() => searchWallpapers(wallpapersInView(view, library), query), [view, library, query]);
+  const visible = useMemo(() => {
+    const list = searchWallpapers(wallpapersInView(view, library), query);
+    return view === 'lively' && kind ? list.filter((w) => w.category === kind) : list;
+  }, [view, library, query, kind]);
   const pick = useMemo(() => pickOfTheDay(catalog), [catalog]);
 
   useEffect(() => {
@@ -106,6 +114,7 @@ export default function App() {
   const openView = useCallback((next) => {
     setView(next);
     setSearch('');
+    setKind(null);
     setSelection(null);
     setLimit(PAGE);
     scroller.current?.scrollTo({ top: 0 });
@@ -201,6 +210,29 @@ export default function App() {
     [deleteFiles, notify, setFavorites],
   );
 
+  const confirmRemoval = useCallback(
+    (wallpaper) =>
+      setConfirm({
+        title: `Remove ${titleOf(wallpaper)}?`,
+        message: 'This deletes the copy CozyPixels made. The original you imported stays where it is.',
+        confirmLabel: 'Remove',
+        onConfirm: async () => {
+          setConfirm(null);
+          try {
+            if (live === wallpaper.path) await invoke('stop_live_wallpaper');
+            await removeImported(wallpaper);
+            setFavorites((all) => all.filter((p) => p !== wallpaper.path));
+            setPreview(null);
+            setKind(null);
+            notify('Wallpaper removed');
+          } catch (err) {
+            notify(errorText(err), 'error');
+          }
+        },
+      }),
+    [live, removeImported, setFavorites, notify],
+  );
+
   const actions = useMemo(
     () => ({
       set: setWallpaper,
@@ -208,7 +240,7 @@ export default function App() {
       preview: setPreview,
       download,
       openSource: (w) => openUrl(w.source).catch((err) => notify(errorText(err), 'error')),
-      remove: (w) => confirmDelete([w]),
+      remove: (w) => (isImported(w) ? confirmRemoval(w) : confirmDelete([w])),
       favorite: (w) =>
         setFavorites((all) => (all.includes(w.path) ? all.filter((p) => p !== w.path) : [...all, w.path])),
       select: (w) =>
@@ -218,7 +250,7 @@ export default function App() {
           return next;
         }),
     }),
-    [setWallpaper, run, download, confirmDelete, setFavorites, notify],
+    [setWallpaper, run, download, confirmDelete, confirmRemoval, setFavorites, notify],
   );
 
   const pickFolder = async (onPick) => {
@@ -328,10 +360,35 @@ export default function App() {
               <Hero key={pick.path} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
             )}
             {view === 'lively' && (
-              <p className="note">
-                Interactive wallpapers shared by the Lively Wallpaper community. Each belongs to its author, downloads when you
-                first open it, and runs without access to your files or the internet.
-              </p>
+              <div className="shelf">
+                <div className="shelf__kinds" role="group" aria-label="Kind">
+                  {[null, ...kinds].map((k) => (
+                    <button
+                      key={k ?? 'all'}
+                      className="chip"
+                      aria-pressed={kind === k}
+                      onClick={() => {
+                        setKind(k);
+                        setLimit(PAGE);
+                      }}
+                    >
+                      {k ?? 'Everything'}
+                    </button>
+                  ))}
+                </div>
+                <div className="shelf__import">
+                  <button className="btn btn--small" onClick={() => importFolder().then((ok) => ok && setKind(IMPORTED))}>
+                    <LuFolderInput size={14} /> Import from Lively
+                  </button>
+                  <button className="btn btn--small" onClick={() => importZip().then((ok) => ok && setKind(IMPORTED))}>
+                    <LuFileArchive size={14} /> Import a zip
+                  </button>
+                </div>
+                <p className="note">
+                  Community wallpapers belong to their authors and download when you first open them. None can reach your files or the
+                  internet.
+                </p>
+              </div>
             )}
             {catalogStatus === 'error' && view !== 'lively' && !view.startsWith('folder:') && visible.length > 0 && (
               <div className="notice" role="status">

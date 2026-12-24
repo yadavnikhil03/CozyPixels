@@ -15,7 +15,7 @@ releases unreliable:
 - The backend test script was a placeholder, so there was no repeatable API
   regression check.
 - SEO metadata used the Vercel hostname even though Astro and the sitemap name
-  `cozypixels.eu.org` as the canonical site.
+  `cozy-pixels.vercel.app` as the canonical site.
 - Setup documentation referred to the wrong Astro development port.
 - The repository held about 2.6 GB of public wallpaper assets. Many large PNG
   and JPEG files had no size cap, while production clients already loaded images

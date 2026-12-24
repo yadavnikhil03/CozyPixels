@@ -1,23 +1,16 @@
-# CozyPixels - Serene 4K Aesthetic Wallpapers
+# CozyPixels
 
-CozyPixels is a completely free, open-source library containing over 1,200 curated 4K wallpapers. It provides a highly curated collection of aesthetic wallpapers organized by color palettes such as Catppuccin, Nord, and One Dark.
+CozyPixels is a free, open-source collection of about 1,280 still wallpapers and 100 live ones. Many of the still ones match the Catppuccin, Nord and One Dark color themes.
 
-## Platforms
-- **Web App**: https://cozypixels.eu.org
-- **Desktop App**: A native app for Windows, macOS and Linux that sets, auto-rotates and plays live (GIF and video) wallpapers.
-- **Chrome Extension**: Transforms your new tab page into a cozy, aesthetic workspace.
+## Where to use it
+- **Website**: https://cozy-pixels.vercel.app. Try live wallpapers in the browser, browse and download the still ones.
+- **Desktop app**: for Windows, with experimental macOS and Linux versions. It sets still and live wallpapers (web pages, videos, GIFs), changes them on a timer and imports wallpapers from Lively Wallpaper.
+- **Browser extension**: a wallpaper, clock and focus timer on every new tab.
 
-## Key Features
-- High-resolution wallpapers, up to 4K
-- Zero telemetry, completely open source
-- Highly curated for developer and aesthetic communities
-
-## Official Links
+## Links
 - GitHub: https://github.com/yadavnikhil03/CozyPixels
-- Download Desktop App: https://github.com/yadavnikhil03/CozyPixels/releases
-- Chrome Extension: https://cozypixels.eu.org/cozy-engine.zip
-
-## Legal
-- Privacy Policy: https://cozypixels.eu.org/privacy
-- Terms & Conditions: https://cozypixels.eu.org/terms
-- Contact: hello@cozypixels.app
+- Desktop app: https://github.com/yadavnikhil03/CozyPixels/releases/latest
+- Browser extension: https://cozy-pixels.vercel.app/cozy-engine.zip
+- Privacy: https://cozy-pixels.vercel.app/privacy
+- Terms: https://cozy-pixels.vercel.app/terms
+- Contact: https://github.com/yadavnikhil03/CozyPixels/issues

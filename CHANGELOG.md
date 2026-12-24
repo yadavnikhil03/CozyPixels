@@ -1,10 +1,12 @@
 # Changelog
 
-## [1.8.0] - 2026-12-24
+## [1.8.0] - 2026-12-25
 
 ### Added
 
-- **Lively community** section with 30 interactive wallpapers from the Lively Wallpaper community. Search them, preview them running, change their settings and set them like any other wallpaper. Each one names its author and license, and runs without access to your files or the internet.
+- **Lively community** section with 100 interactive wallpapers: 88 openly licensed ones by the Lively Wallpaper community and other authors, and 12 made for CozyPixels. Browse them by kind, search them, preview them running, change their settings and set them like any other wallpaper. Each one names its author and license, and runs without access to your files or the internet.
+- **Import from Lively.** Bring in your Lively library, one wallpaper folder or a zip file. Web pages, videos, GIFs and pictures work.
+- New website where you can try the live wallpapers in your browser.
 - Live wallpapers follow your mouse if they support it, and pause while other windows cover every screen.
 - New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
 - New app icon, startup screen and loading animation.

@@ -28,7 +28,7 @@
         "script-src": "'self'",
         "style-src": "'self' 'unsafe-inline'",
         "font-src": "'self'",
-        "img-src": "'self' asset: http://asset.localhost data: https://cdn.jsdelivr.net",
+        "img-src": "'self' asset: http://asset.localhost lively: http://lively.localhost data: https://cdn.jsdelivr.net",
         "media-src": "'self' asset: http://asset.localhost https://cdn.jsdelivr.net",
         "frame-src": "http://lively.localhost lively:",
         "connect-src": "'self' ipc: http://ipc.localhost https://cdn.jsdelivr.net"

@@ -1,5 +1,6 @@
 mod library;
 mod live;
+mod imported;
 mod lively;
 mod media;
 mod rotation;
@@ -173,6 +174,10 @@ pub fn run() {
             live::live_failed,
             live::stop_live_wallpaper,
             lively::prepare_lively,
+            imported::import_lively,
+            imported::imported_lively,
+            imported::remove_imported_lively,
+            imported::lively_library,
             thumbs::thumbnail,
             rotation::start_auto_rotate,
             rotation::stop_auto_rotate,

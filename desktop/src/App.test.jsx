@@ -120,6 +120,44 @@ describe('App', () => {
     await waitFor(() => expect(calls('set_wallpaper')).toEqual([{ source: 'lively:rocksdanister-snow' }]));
   });
 
+  it('imports a Lively wallpaper, reads its settings and removes it', async () => {
+    let imported = [];
+    const pond = {
+      id: 'my-0123456789abcdef', title: 'Home Pond', author: 'Ann', license: null, entry: 'index.html', size: 10, thumb: null, files: [],
+      properties: '// ours\n{"depth":{"type":"slider","text":"Depth","value":3,"min":1,"max":9,"step":1},}',
+    };
+    invoke.mockImplementation(async (command) => {
+      if (command === 'imported_lively') return imported;
+      if (command === 'import_lively') return { added: (imported = [pond]), skipped: [] };
+      if (command === 'remove_imported_lively') imported = [];
+      return command === 'prepare_lively' ? 'http://lively.localhost/my-0123456789abcdef/index.html' : null;
+    });
+    open.mockResolvedValue('C:\\pond.zip');
+    render(<App />);
+    fireEvent.click(await screen.findByText('Lively community'));
+    fireEvent.click(await screen.findByText('Import a zip'));
+    await screen.findByText('Imported Home Pond');
+    expect(calls('import_lively')).toEqual([{ path: 'C:\\pond.zip' }]);
+    // Only the imported ones are left on screen.
+    await waitFor(() => expect(screen.queryByLabelText('Preview Northern Lights')).toBeNull());
+    fireEvent.click(screen.getByLabelText('Preview Home Pond'));
+    fireEvent.click(await screen.findByText('Customize'));
+    expect(screen.getByLabelText('Depth')).toHaveValue('3');
+
+    fireEvent.click(screen.getByLabelText('Remove this wallpaper'));
+    fireEvent.click(await screen.findByText('Remove'));
+    await waitFor(() => expect(calls('remove_imported_lively')).toEqual([{ id: pond.id }]));
+    expect(await screen.findByLabelText('Preview Northern Lights')).toBeInTheDocument();
+  });
+
+  it('narrows live wallpapers down by kind', async () => {
+    render(<App />);
+    fireEvent.click(await screen.findByText('Lively community'));
+    fireEvent.click(await screen.findByRole('button', { name: 'Clocks and dashboards' }));
+    expect(screen.getByLabelText('Preview Periodic Table')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Preview Northern Lights')).toBeNull();
+  });
+
   it('shows small copies in the gallery', async () => {
     invoke.mockImplementation(async (command) => (command === 'thumbnail' ? 'C:\\cache\\small.webp' : null));
     render(<App />);
