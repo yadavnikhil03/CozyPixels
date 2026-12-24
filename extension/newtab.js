@@ -1693,7 +1693,7 @@ function mvRenderRanking(items) {
     chip.innerHTML = `
       <span class="mv-favicon">${
         faviconUrl
-          ? `<img src="${faviconUrl}" alt="" width="16" height="16" onerror="mvFaviconFallback(this, '${initial}')">`
+          ? `<img src="${faviconUrl}" alt="" width="16" height="16">`
           : `<span class="mv-favicon-fallback">${initial}</span>`
       }</span>
       <span class="mv-name">${mvEscapeHtml(site.name)}</span>
@@ -1701,6 +1701,11 @@ function mvRenderRanking(items) {
         <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     `;
+
+    // Extension pages block inline handlers, so the fallback is attached here.
+    chip.querySelector('.mv-favicon img')?.addEventListener('error', (e) => {
+      mvFaviconFallback(e.currentTarget, (site.name || '?').charAt(0).toUpperCase());
+    });
 
     const openSite = (e) => {
       mvSpawnRipple(chip, e);
@@ -1734,9 +1739,7 @@ function mvRenderRanking(items) {
 }
 
 // Replaces a broken favicon <img> with a small letter-avatar instead of
-// leaving a blank/broken image icon behind. Called from the inline
-// onerror handler, so it must be a global function (newtab.js is a plain
-// script, not a module).
+// leaving a blank/broken image icon behind.
 function mvFaviconFallback(imgEl, letter) {
   const span = document.createElement('span');
   span.className = 'mv-favicon-fallback';

@@ -1,161 +1,102 @@
-import React, { useState, useMemo, useRef, useEffect } from 'react';
-import { LuImage, LuRefreshCw, LuMonitor, LuDownload, LuStar, LuTrash, LuPlay } from 'react-icons/lu';
-import { formatWallpaperName } from '../utils.js';
-import { useCachedImage } from '../useCachedImage.js';
-import { STATIC_URL } from '../constants.js';
+import React, { useRef, useState } from 'react';
+import { LuCheck, LuDownload, LuHeart, LuImageOff, LuMonitor, LuPlay, LuTrash2 } from 'react-icons/lu';
+import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
+import { useThumbnail } from '../hooks/useThumbnail.js';
+import { isImported, isLively } from '../lib/lively.js';
+import { PixelLoader } from './Brand.jsx';
 
-export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview, onDownload, setting, isFavorite, onToggleFavorite, onDelete, selectionMode, isSelected, onToggleSelect }) => {
-  const [loaded, setLoaded] = useState(false);
-  const [error, setError] = useState(false);
-  const [imageFallback, setImageFallback] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const videoRef = useRef(null);
-
-  const baseImageUrl = useMemo(() => 
-    wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://') 
-      ? wallpaper.path 
-      : `${STATIC_URL}${wallpaper.path}`,
-    [wallpaper.path]
-  );
-  
-  const cachedImageUrl = useCachedImage(baseImageUrl);
-  const imageUrl = imageFallback ? baseImageUrl : (cachedImageUrl || baseImageUrl);
-
-  const handleImageError = () => {
-    if (!imageFallback && cachedImageUrl !== baseImageUrl) {
-      setImageFallback(true);
-      setLoaded(false);
-    } else {
-      setError(true);
-    }
+export const WallpaperCard = React.memo(function WallpaperCard({
+  wallpaper, favorite, setting, selecting, selected, actions,
+}) {
+  const [state, setState] = useState('loading');
+  const [hovered, setHovered] = useState(false);
+  const video = useRef(null);
+  const thumb = useThumbnail(wallpaper);
+  // GIFs rest on a still until you point at them.
+  const playing = hovered && isLive(wallpaper) && !isLively(wallpaper) && !isVideo(wallpaper);
+  const src = playing ? imageUrl(wallpaper) : thumb;
+  const title = titleOf(wallpaper);
+  const media = {
+    className: 'card__media',
+    src: src ?? undefined,
+    onError: () => setState('error'),
   };
 
-  const displayName = useMemo(() => formatWallpaperName(wallpaper.name), [wallpaper.name]);
-
-  const isVideo = useMemo(() => {
-    const p = wallpaper.path.toLowerCase();
-
-    const isMp4 = p.endsWith('.mp4');
-    const isWebm = p.endsWith('.webm');
-
-    return isMp4 || isWebm;
-  }, [wallpaper.path]);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      if (isHovered) {
-        videoRef.current.play().catch(() => {});
-      } else {
-        videoRef.current.pause();
-      }
-    }
-  }, [isHovered]);
-
   return (
-    <div
-      className={`card fade-in ${selectionMode ? 'selection-mode' : ''} ${isSelected ? 'selected' : ''}`}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onClick={() => {
-        if (selectionMode) {
-          onToggleSelect(wallpaper);
-        } else if (loaded) {
-          onPreview(wallpaper);
-        }
+    <article
+      className="card"
+      data-state={state}
+      data-selected={selected || undefined}
+      onMouseEnter={() => {
+        setHovered(true);
+        video.current?.play().catch(() => {});
       }}
-      onDoubleClick={() => !selectionMode && loaded && onSetWallpaper(wallpaper)}
-      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loaded && onPreview(wallpaper); } }}
-      role="button"
-      tabIndex={0}
-      aria-label={`${displayName} — ${wallpaper.category}`}
+      onMouseLeave={() => {
+        setHovered(false);
+        video.current?.pause();
+      }}
     >
-      {selectionMode && (
-        <div className="card__checkbox">
-          <div className={`checkbox__inner ${isSelected ? 'checked' : ''}`}></div>
+      {state === 'error' ? (
+        <div className="card__error">
+          <LuImageOff size={20} />
+          Couldn't load
         </div>
-      )}
-      {!loaded && !error && <div className="card__skeleton" />}
-      {error ? (
-        <div className="card__error"><LuImage size={22} /><span>Failed to load</span></div>
-      ) : isVideo ? (
-        <video
-          ref={videoRef}
-          src={imageUrl}
-          className="card__img"
-          loop
-          muted
-          playsInline
-          onLoadedData={() => setLoaded(true)}
-          onError={handleImageError}
-        />
+      ) : isVideo(wallpaper) ? (
+        <video {...media} ref={video} loop muted playsInline preload="metadata" onLoadedData={() => setState('ready')} />
       ) : (
-        <img
-          src={imageUrl}
-          alt={displayName}
-          onLoad={() => setLoaded(true)}
-          onError={handleImageError}
-          className="card__img"
-          loading="lazy"
-          fetchPriority="low"
-          decoding="async"
-        />
+        <img {...media} alt="" loading="lazy" decoding="async" onLoad={() => setState('ready')} />
       )}
-      
-      {isVideo && (
-        <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(0,0,0,0.6)', padding: '4px 8px', borderRadius: '12px', zIndex: 5 }}>
-          <LuPlay size={14} color="#fff" />
-        </div>
+
+      <button
+        className="card__open"
+        onClick={() => (selecting ? actions.select(wallpaper) : actions.preview(wallpaper))}
+        aria-label={selecting ? `Select ${title}` : `Preview ${title}`}
+        aria-pressed={selecting ? selected : undefined}
+      />
+
+      {selecting && <span className="card__check">{selected && <LuCheck size={14} strokeWidth={3} />}</span>}
+      {isLive(wallpaper) && !selecting && (
+        <span className="card__live">
+          <LuPlay size={10} fill="currentColor" /> Live
+        </span>
       )}
-      {loaded && (
-        <div className="card__overlay">
-          <div className="card__meta">
-            <span className="card__cat">{wallpaper.category}</span>
-            <span className="card__name">{displayName}</span>
-          </div>
-          <div className="card__actions">
-            <button
-              className={`card__btn card__btn--set ${isFavorite ? 'active-star' : ''}`}
-              onClick={e => { e.stopPropagation(); onToggleFavorite(wallpaper); }}
-              title="Toggle Favorite"
-            >
-              <LuStar size={15} fill={isFavorite ? "currentColor" : "none"} />
-            </button>
-            <button
-              className={`card__btn card__btn--set ${setting ? 'loading' : ''}`}
-              onClick={e => { e.stopPropagation(); onSetWallpaper(wallpaper); }}
-              title="Set as Wallpaper (Double-click card)"
-              disabled={setting}
-            >
-              {setting ? <LuRefreshCw size={15} className="spin" /> : <LuMonitor size={15} />}
-            </button>
-            {wallpaper.category.startsWith('Local:') ? (
-              <button
-                className="card__btn card__btn--danger"
-                onClick={e => { e.stopPropagation(); onDelete && onDelete(wallpaper); }}
-                title="Delete local wallpaper"
-              >
-                <LuTrash size={15} />
-              </button>
-            ) : cachedImageUrl && cachedImageUrl.startsWith('asset://') ? (
-              <button
-                className="card__btn card__btn--danger"
-                onClick={e => { e.stopPropagation(); onDelete && onDelete(wallpaper, true); }}
-                title="Remove from Cache"
-              >
-                <LuTrash size={15} />
+
+      {!selecting && (
+        <>
+          <button
+            className="card__fav"
+            aria-pressed={favorite}
+            onClick={() => actions.favorite(wallpaper)}
+            aria-label={favorite ? `Remove ${title} from favorites` : `Add ${title} to favorites`}
+          >
+            <LuHeart size={16} fill={favorite ? 'currentColor' : 'none'} />
+          </button>
+          <div className="card__bar">
+            <span className="card__title">
+              {title}
+              {wallpaper.author && <small>by {wallpaper.author}</small>}
+            </span>
+            {isLively(wallpaper) && !isImported(wallpaper) ? null : wallpaper.realPath || isImported(wallpaper) ? (
+              <button className="card__btn" onClick={() => actions.remove(wallpaper)} aria-label={`Delete ${title}`} title={isImported(wallpaper) ? 'Remove' : 'Delete file'}>
+                <LuTrash2 size={15} />
               </button>
             ) : (
-              <button
-                className="card__btn"
-                onClick={e => { e.stopPropagation(); onDownload(wallpaper); }}
-                title="Download"
-              >
+              <button className="card__btn" onClick={() => actions.download(wallpaper)} aria-label={`Download ${title}`} title="Download">
                 <LuDownload size={15} />
               </button>
             )}
+            <button
+              className="card__btn card__btn--set"
+              onClick={() => actions.set(wallpaper)}
+              disabled={setting}
+              aria-label={`Set ${title} as wallpaper`}
+              title="Set as wallpaper"
+            >
+              {setting ? <PixelLoader /> : <LuMonitor size={15} />}
+            </button>
           </div>
-        </div>
+        </>
       )}
-    </div>
+    </article>
   );
 });

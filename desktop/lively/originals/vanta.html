@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>%TITLE%</title>
+<style>html,body,#scene{margin:0;width:100%;height:100%;overflow:hidden;background:#000}</style>
+</head>
+<body><div id="scene"></div>
+<script src="%LIBRARY%"></script><script src="vanta.min.js"></script>
+<script>
+// Shows one Vanta.js effect (MIT License, Teng Bao) with settings the app can change.
+const settings = %SETTINGS%;
+const options = () => Object.fromEntries(Object.entries(settings).map(([k, v]) => [k, typeof v === 'string' ? parseInt(v.slice(1), 16) : v]));
+let effect;
+let pending;
+function start() {
+  effect?.destroy();
+  effect = VANTA['%EFFECT%']({ el: '#scene', mouseControls: true, touchControls: false, gyroControls: false, ...options() });
+}
+start();
+window.livelyPropertyListener = (name, value) => {
+  if (!(name in settings) || settings[name] === value) return;
+  settings[name] = value;
+  clearTimeout(pending);
+  pending = setTimeout(start, 150);
+};
+</script></body></html>

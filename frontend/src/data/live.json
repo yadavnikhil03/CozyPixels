@@ -1,0 +1,802 @@
+[
+ {
+  "id": "cozy-aurora",
+  "title": "Northern Lights",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-contours",
+  "title": "Contour Map",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-fireflies",
+  "title": "Firefly Woods",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-hearth",
+  "title": "Fireplace",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-lagoon",
+  "title": "Sunlit Lagoon",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-nebula",
+  "title": "Deep Nebula",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-ocean",
+  "title": "Golden Hour Sea",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-pixel-town",
+  "title": "Pixel Town",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-rain",
+  "title": "Rainy Window",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-silk",
+  "title": "Silk",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-snowfall",
+  "title": "Winter Cabin",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-synthwave",
+  "title": "Night Drive",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "nerdless-between-planets",
+  "title": "Between Planets",
+  "author": "Zhang Lingkang",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Nerdless-ship-it/between-planets-solar"
+ },
+ {
+  "id": "bzvzn-universe",
+  "title": "Universe",
+  "author": "Bzvzn",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Bzvzn/universe-wallpaper/releases/tag/v1"
+ },
+ {
+  "id": "rocksdanister-snow",
+  "title": "Snow",
+  "author": "Rocksdanister",
+  "license": "CC BY-NC-SA 3.0",
+  "category": "Scenes and weather",
+  "source": "https://github.com/rocksdanister/snow"
+ },
+ {
+  "id": "rocksdanister-misty-ridges-depth",
+  "title": "Misty Ridges (AI depth)",
+  "author": "Rocksdanister (template), photo by cmonphotography",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/rocksdanister/depthmap-wallpaper"
+ },
+ {
+  "id": "rocksdanister-clouds",
+  "title": "Clouds",
+  "author": "Rocksdanister",
+  "license": "CC BY-NC-SA 3.0",
+  "category": "Scenes and weather",
+  "source": "https://github.com/rocksdanister/clouds"
+ },
+ {
+  "id": "mezum-anthrofox",
+  "title": "AnthroFox",
+  "author": "Kitsunesaki Mezumona",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/mezum/lively-anthro-fox-in-forest"
+ },
+ {
+  "id": "hamidtech-my-dear-panda",
+  "title": "My Dear Panda",
+  "author": "hamidtech",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/hamidtech/3d-wallpaper-panda"
+ },
+ {
+  "id": "sukundev-white-oak",
+  "title": "White Oak",
+  "author": "SukunDev",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/SukunDev/white-oak"
+ },
+ {
+  "id": "boris-sehovac-ribbon",
+  "title": "Ribbon",
+  "author": "Boris Šehovac",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/IXPLOUSEK/wallpapercopy"
+ },
+ {
+  "id": "vanta-waves",
+  "title": "Waves",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/JeffreyYAJ/Yabegami-gallery/tree/main/Waves"
+ },
+ {
+  "id": "meokisama-lantern",
+  "title": "Lantern",
+  "author": "Mahmoud",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Lantern"
+ },
+ {
+  "id": "meokisama-rocket-launch",
+  "title": "Rocket Launch",
+  "author": "Ashish Bardhan",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Rocket"
+ },
+ {
+  "id": "meokisama-sunset-birds",
+  "title": "Sunset Birds",
+  "author": "Yusuke Nakaya",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Sunset%20Bird"
+ },
+ {
+  "id": "meokisama-first-light",
+  "title": "First Light",
+  "author": "Adam Kuhn",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/First%20Light"
+ },
+ {
+  "id": "crisiswastaken-iris",
+  "title": "Iris",
+  "author": "Crisiswastaken",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/Crisiswastaken/iris/tree/master/lively-wallpaper"
+ },
+ {
+  "id": "mcshoothy-particles",
+  "title": "Particles",
+  "author": "McShoothy, particles.js by Vincent Garreau",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/McShoothy/Live-Particle-Wallpaper"
+ },
+ {
+  "id": "meokisama-attractor-dark",
+  "title": "Attractor [Dark]",
+  "author": "Marco Dell'Anna",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractor%20Dark"
+ },
+ {
+  "id": "meokisama-attractor",
+  "title": "Attractor",
+  "author": "Marco Dell'Anna",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractor%20Light"
+ },
+ {
+  "id": "meokisama-sparks",
+  "title": "Sparks",
+  "author": "Bennett Waisbren",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Fizzy%20Sparks"
+ },
+ {
+  "id": "meokisama-otter",
+  "title": "Otter",
+  "author": "Charity",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Otter"
+ },
+ {
+  "id": "meokisama-paranoid-birds",
+  "title": "Paranoid Birds",
+  "author": "Karim Maaloul",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Paranoid%20Birds"
+ },
+ {
+  "id": "meokisama-chill-the-lion",
+  "title": "Chill the Lion",
+  "author": "Karim Maaloul",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Chill%20The%20Lion"
+ },
+ {
+  "id": "meokisama-detour",
+  "title": "Detour",
+  "author": "Tiffany Rayside",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Detour"
+ },
+ {
+  "id": "meokisama-zombie-ball",
+  "title": "Zombie Ball",
+  "author": "Gerard Ferrandez",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Zombie%20Ball"
+ },
+ {
+  "id": "projectsoft-clock",
+  "title": "Clock (Часы)",
+  "author": "ProjectSoft",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/ProjectSoft-STUDIONIONS/clock-lively-wallpaper/releases/tag/1.0.4"
+ },
+ {
+  "id": "ob-julian-text-clock",
+  "title": "Text Clock",
+  "author": "ob-julian",
+  "license": "GPL-3.0",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/ob-julian/Clock/tree/main/src"
+ },
+ {
+  "id": "civermau-2b-or-not-2b",
+  "title": "2b | !2b",
+  "author": "Civermau",
+  "license": "CC BY-NC-SA 4.0",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/Civermau/Lively-Wallpapers/tree/master/2B-Or-Not2B/src"
+ },
+ {
+  "id": "ottozumkeller-10-print",
+  "title": "Print Pattern",
+  "author": "ottozumkeller",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/ottozumkeller/ten-print-wallpaper"
+ },
+ {
+  "id": "realcyguy-lively-dots",
+  "title": "Lively Dots",
+  "author": "Cyrus Yip",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/RealCyGuy/lively-dots"
+ },
+ {
+  "id": "toughboli-comets",
+  "title": "Comets",
+  "author": "Jayden Jayawardhena",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Toughboli/Comets-LiveWallpaper"
+ },
+ {
+  "id": "meokisama-roadside-sunset",
+  "title": "Roadside Sunset",
+  "author": "Alex Trost",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Roadside%20Sunset"
+ },
+ {
+  "id": "meokisama-attractive-particles",
+  "title": "Attractive Particles",
+  "author": "George (gmihalios)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractive%20Particles"
+ },
+ {
+  "id": "meokisama-particle-stream",
+  "title": "Particle Stream",
+  "author": "Szenia Zadvornykh",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Particle%20Stream"
+ },
+ {
+  "id": "meokisama-fluids-v2",
+  "title": "Fluids v2",
+  "author": "Pavel Dobryakov",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Fluids%20v2"
+ },
+ {
+  "id": "den4md-animated-clock",
+  "title": "Animated Clock",
+  "author": "Denis Staritin",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/den4md/Animated-Clock-Wallpaper"
+ },
+ {
+  "id": "flufiku-clock-of-clocks",
+  "title": "Clock of Clocks",
+  "author": "Flufiku",
+  "license": "AGPL-3.0",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/Flufiku/Clock-of-Clocks"
+ },
+ {
+  "id": "xephosbot-musifyze",
+  "title": "Musifyze Visualizer",
+  "author": "xephosbot",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/xephosbot/MusifyzeVisualizer"
+ },
+ {
+  "id": "limpbzkt5-koi-pond",
+  "title": "Nagomi Koi Pond",
+  "author": "Triet Pham",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/limpbzkt5-cloud/wallpaper-koi-interactive"
+ },
+ {
+  "id": "kr0817-lotus-pond",
+  "title": "Lotus Pond",
+  "author": "KR0817, based on Rezaye Rabbi",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/KR0817/lotus-pond-wallpaper"
+ },
+ {
+  "id": "lego514-shallow-sea",
+  "title": "Shallow Sea",
+  "author": "Lego514",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/Lego514/shallow-sea/tree/964904caab8db6497b628b32552184cc1e3969c2/shallow-sea"
+ },
+ {
+  "id": "lego514-horizon",
+  "title": "Horizon",
+  "author": "Lego514",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/Lego514/shallow-sea/tree/964904caab8db6497b628b32552184cc1e3969c2/horizon"
+ },
+ {
+  "id": "pabilo8-forest",
+  "title": "Deep Forest",
+  "author": "Pabilo8",
+  "license": "GPL-3.0",
+  "category": "Scenes and weather",
+  "source": "https://github.com/Pabilo8/forest-wallpaper"
+ },
+ {
+  "id": "chawapong-star-trails",
+  "title": "Star Trails",
+  "author": "chawapong",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/chayapolsuriyajan-stack/StarWallpaper"
+ },
+ {
+  "id": "murtiuzun-botanik-adalari",
+  "title": "Garden Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_botanik_adalari"
+ },
+ {
+  "id": "murtiuzun-bulut-adalari",
+  "title": "Cloud Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_bulut_adalari"
+ },
+ {
+  "id": "murtiuzun-col-adalari",
+  "title": "Desert Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_col_adalari"
+ },
+ {
+  "id": "murtiuzun-istanbul-kiz-kulesi",
+  "title": "Maiden's Tower",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_istanbul_kiz_kulesi"
+ },
+ {
+  "id": "murtiuzun-lav-adalari",
+  "title": "Lava Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_lav_adalari"
+ },
+ {
+  "id": "murtiuzun-uzay-adalari",
+  "title": "Space Islands",
+  "author": "Murti Uzun",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/murtiuzun/yuzen-adalar-wallpaper/tree/52e37d79c400f383c6d7284ec8ed16aed223e099/Temalar/murti_uzay_adalari"
+ },
+ {
+  "id": "fgourdeau-mars",
+  "title": "Rotating Mars",
+  "author": "François Gourdeau",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/fgourdeau/rotating-mars-wallpaper"
+ },
+ {
+  "id": "arnav-black-hole",
+  "title": "Interactive ASCII Black Hole",
+  "author": "Arnav Srivastava",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Arnav-sys-29/ASCII-BLACKHOLE-INTERACTIVE-WALLPAPER"
+ },
+ {
+  "id": "ketpesh-black-hole",
+  "title": "Amber Black Hole",
+  "author": "Ketpesh",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/ascii_black_hole"
+ },
+ {
+  "id": "nemoking-black-hole",
+  "title": "Typed Black Hole",
+  "author": "NemoKing1210",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/NemoKing1210/ascii-wallpapers/tree/032a54dc1a4447d4a281854ca92f81ad9d0d9dd6/wallpapers/blackhole"
+ },
+ {
+  "id": "nemoking-cosmos",
+  "title": "Typed Cosmos",
+  "author": "NemoKing1210",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/NemoKing1210/ascii-wallpapers/tree/032a54dc1a4447d4a281854ca92f81ad9d0d9dd6/wallpapers/cosmos"
+ },
+ {
+  "id": "ketpesh-starburst",
+  "title": "Starburst",
+  "author": "Ketpesh",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/starburst_wallpaper"
+ },
+ {
+  "id": "halo2freeek-starfield",
+  "title": "Starfield",
+  "author": "HaLo2FrEeEk",
+  "license": "GPL-3.0",
+  "category": "Space and globes",
+  "source": "https://github.com/HaLo2FrEeEk/Starfield-wallpaper-for-Lively/tree/b8c6a3102caf86e22ea6436e50eb12e004a49dde/Starfield"
+ },
+ {
+  "id": "slubs-starfield",
+  "title": "Drifting Stars",
+  "author": "Slubs",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Slubs/lively-wallpaper/tree/b1ac415048d5c18aeec395f742ae127d1d5e6181/Starfield"
+ },
+ {
+  "id": "daem-t-star",
+  "title": "Star",
+  "author": "Daem-t",
+  "license": "GPL-3.0",
+  "category": "Space and globes",
+  "source": "https://github.com/Daem-t/star-wallpaper"
+ },
+ {
+  "id": "ascii-zoo",
+  "title": "ASCII Zoo",
+  "author": "Eric Cristelli and contributors",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/ascii-things/ascii-zoo/tree/43060e1074b80c9c093d20b5ba74868d29357f0e/app/assets"
+ },
+ {
+  "id": "marscfy-ascii-eye",
+  "title": "ASCII Eye",
+  "author": "marscfy",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/marscfy/ascii-eye-wallpaper/tree/2682c30103ded38dd7146d3031c0290c867eb7dd/web"
+ },
+ {
+  "id": "larp-crimson-eye",
+  "title": "Crimson Eye",
+  "author": "larp.archive",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/Deathmetal-1/crimson-ascii-eye"
+ },
+ {
+  "id": "ketpesh-taped-star",
+  "title": "Taped Star",
+  "author": "Ketpesh",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/fenronoff-bit/By-Ketpesh/tree/aa269acb5f80b12be6b9be8f63ba10b32f4cfcd3/wallpapers/taped_star_collage"
+ },
+ {
+  "id": "demon-lin-trigrams",
+  "title": "Eight Trigrams Clock",
+  "author": "demon_lin",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/demon-zhonglin/lively-collection/tree/70c800e4dce61d6a2e5e3e90e4e532ec33209f51/EightTrigramsClock"
+ },
+ {
+  "id": "meokisama-periodic-table",
+  "title": "Periodic Table",
+  "author": "Mike Golus",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Periodic%20Table"
+ },
+ {
+  "id": "augustoicaro-matrix",
+  "title": "Digital Rain",
+  "author": "Rezmason",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/augustoicaro/Lively-Matrix-Rain"
+ },
+ {
+  "id": "ipdotsetaf-neomatrix",
+  "title": "NeoMatrix",
+  "author": "IPdotSetAF",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/IPdotSetAF/NeoMatrix"
+ },
+ {
+  "id": "eliteasian-matrix",
+  "title": "Falling Code",
+  "author": "EliteAsian",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/EliteAsian123/MatrixWallpaper/tree/b1dcbd3bc2f0460efc56dffa182223b44218b790/src"
+ },
+ {
+  "id": "meokisama-the-spirit",
+  "title": "The Spirit",
+  "author": "Edan Kwan",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/The%20Spirit"
+ },
+ {
+  "id": "meokisama-medusae",
+  "title": "Medusae",
+  "author": "Jay Weeks",
+  "license": "Artistic-2.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Medusae"
+ },
+ {
+  "id": "meokisama-fluid-simulation",
+  "title": "Fluid Simulation",
+  "author": "George Corney",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Fluid%20Simulation"
+ },
+ {
+  "id": "meokisama-parallax",
+  "title": "Parallax",
+  "author": "Matthew Wagerfield",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/c66f16b5d90a1966e1118bb3b8fad2fc6944396b/Parallax"
+ },
+ {
+  "id": "hiicl-neural-network",
+  "title": "Neural Sphere",
+  "author": "Tamino Martinius, packed by hiicl",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/hiicl/neural-network-Lively-Wallpaper"
+ },
+ {
+  "id": "chawapong-pipes",
+  "title": "Growing Pipes",
+  "author": "chawapong",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/chayapolsuriyajan-stack/CustomWallpaper"
+ },
+ {
+  "id": "whhmmm-mandala",
+  "title": "Mandala",
+  "author": "whhmmm",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/whhmmm/mandala-wallpaper"
+ },
+ {
+  "id": "pro-beanz-bubbles",
+  "title": "Bubbles",
+  "author": "pro-beanz",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/pro-beanz/bubbles"
+ },
+ {
+  "id": "haxelcaribou-lines",
+  "title": "Color Lines",
+  "author": "haxelcaribou",
+  "license": "GPL-3.0",
+  "category": "Patterns and effects",
+  "source": "https://github.com/haxelcaribou/Lines-Wallpaper"
+ },
+ {
+  "id": "vanta-birds",
+  "title": "Bird Flock",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-fog",
+  "title": "Colored Fog",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-clouds",
+  "title": "Above the Clouds",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-globe",
+  "title": "Wire Globe",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-net",
+  "title": "Net",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-cells",
+  "title": "Living Cells",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-trunk",
+  "title": "Tree Rings",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-topology",
+  "title": "Flow Lines",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-dots",
+  "title": "Dot Waves",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-rings",
+  "title": "Orbit Rings",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-halo",
+  "title": "Halo",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/tengbao/vanta"
+ },
+ {
+  "id": "vanta-ripple",
+  "title": "Ripple",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/tengbao/vanta"
+ }
+]

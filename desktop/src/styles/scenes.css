@@ -1,0 +1,62 @@
+/* Shared by the themes that come with a scene: Doomsday and Spider-Man */
+.scene { position: fixed; inset: 0; z-index: 100; color: #fff; }
+.scene canvas { display: block; width: 100%; height: 100%; }
+.scene .splash__title { bottom: 6%; font-size: 40px; text-shadow: 0 2px 18px rgb(0 0 0 / 0.9); transition: opacity 0.2s; }
+.scene[data-leaving='true'] .splash__title { opacity: 0; }
+.scene-warmup { position: fixed; inset: 0; opacity: 0.001; pointer-events: none; }
+.click-effects { position: fixed; inset: 0; z-index: 90; pointer-events: none; }
+
+/* Marks the selected item and travels to the next one */
+.nav { position: relative; }
+.nav__marker {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 22px;
+  height: 34px;
+  pointer-events: none;
+  transition: translate 0.55s cubic-bezier(0.3, 1.35, 0.5, 1);
+}
+
+/* Theme picker */
+.themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 6px 0 10px; }
+.theme { display: grid; gap: 6px; font-size: 12px; font-weight: 500; color: var(--muted); text-align: center; }
+.theme i {
+  display: block;
+  height: 58px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background-size: cover;
+  transition: transform 0.2s var(--ease);
+}
+.theme:hover i { transform: translateY(-2px); }
+.theme[aria-checked='true'] { color: var(--text); font-weight: 600; }
+.theme[aria-checked='true'] i { outline: 2px solid var(--accent); outline-offset: 2px; }
+.theme[data-theme-id='system'] i { background: linear-gradient(115deg, #f0eff7 50%, #10121f 50%); }
+.theme[data-theme-id='light'] i { background: radial-gradient(circle at 50% 120%, #48468c 42%, transparent 43%), #f0eff7; }
+.theme[data-theme-id='dark'] i { background: radial-gradient(circle at 50% 120%, #ffb784 42%, transparent 43%), #10121f; }
+.theme[data-theme-id='doomsday'] i {
+  background: url('../assets/glass.svg') center / 90px, radial-gradient(#e6f2b8, #5d8f3e 45%, #0d2212);
+}
+.theme[data-theme-id='spiderman'] i {
+  background: url('../assets/suit.svg') 50% 20% / 130px auto, linear-gradient(#c81525, #6e060e);
+}
+.theme[data-theme-id='ironman'] i {
+  background: url('../assets/reactor.svg') center / 38px no-repeat, radial-gradient(circle, #8fe8ff, transparent 42%),
+    linear-gradient(100deg, #5a090d, #c5272a 30%, #7a1013 50%, #d9a441 50%, #fbe3a2 66%, #96651d);
+}
+
+@keyframes shine { to { background-position: -120% 0, 0 0; } }
+@keyframes flicker { 0%, 91%, 95%, 100% { opacity: 1; } 93% { opacity: 0.15; } 97% { opacity: 0.55; } }
+@keyframes squint { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.35); } }
+.mark__eye { filter: drop-shadow(0 0 10px #35e04f); animation: flicker 2.4s 1s; }
+.mark__eye--arc { filter: drop-shadow(0 0 14px #58c8ff); }
+.mark__lens { transform-box: fill-box; transform-origin: center; animation: squint 2s 1s; }
+/* These redraw the whole mark, so they run when it appears and when you point at it */
+.brand:hover .mark__eye { animation: flicker 2.4s infinite; }
+.brand:hover .mark__lens { animation: squint 2s infinite; }
+
+[data-idle='true'] *, [data-idle='true'] *::before, [data-idle='true'] *::after { animation-play-state: paused !important; }
+[data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { transition-duration: 0.01ms !important; }
+[data-motion='off'] :is(.splash__sun, .splash__glow, .mark__eye, .mark__lens, .spider, .sidebar::before, .sidebar::after, .main::before, .hero::before, .nav__marker::after, .card__open::after) { animation: none !important; }

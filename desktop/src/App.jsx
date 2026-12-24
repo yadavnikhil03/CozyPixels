@@ -1,969 +1,491 @@
-import React, { useState, useEffect, useCallback, useRef, useDeferredValue, useMemo } from 'react';
-import { invoke as tauriInvoke, convertFileSrc } from '@tauri-apps/api/core';
-import { listen as tauriListen } from '@tauri-apps/api/event';
-import { enable, disable } from '@tauri-apps/plugin-autostart';
-import { check } from '@tauri-apps/plugin-updater';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, MotionConfig } from 'motion/react';
 import { open, save } from '@tauri-apps/plugin-dialog';
-import { relaunch } from '@tauri-apps/plugin-process';
-import { motion, AnimatePresence } from 'motion/react';
-import { useFocusTrap } from './useFocusTrap.js';
-import {
-  LuSearch, LuDownload, LuImage, LuLayoutGrid,
-  LuRefreshCw, LuX, LuTrash,
-  LuMonitor, LuSparkles, LuSun, LuMoon,
-  LuChevronDown, LuChevronUp, LuChevronLeft, LuChevronRight,
-  LuFolderPlus, LuTriangleAlert, LuStar, LuMousePointerClick
-} from 'react-icons/lu';
-import './App.css';
-import './premium.css';
-import { SplashScreen } from './components/SplashScreen.jsx';
+import { openUrl } from '@tauri-apps/plugin-opener';
+import { LuFileArchive, LuFolderInput, LuMousePointerClick, LuSearch, LuX } from 'react-icons/lu';
+import './styles/app.css';
+import './styles/scenes.css';
+import './styles/doomsday.css';
+import './styles/spiderman.css';
+import './styles/ironman.css';
+import { PixelLoader } from './components/Brand.jsx';
+import { ConfirmDialog, UpdateDialog } from './components/Dialog.jsx';
+import { Hero } from './components/Hero.jsx';
+import { Preview } from './components/Preview.jsx';
+import { Settings } from './components/Settings.jsx';
+import { Sidebar } from './components/Sidebar.jsx';
+import { Splash } from './components/Splash.jsx';
 import { Toast } from './components/Toast.jsx';
 import { WallpaperCard } from './components/WallpaperCard.jsx';
-import { Lightbox } from './components/Lightbox.jsx';
-import { UpdateModal } from './components/UpdateModal.jsx';
-import { ConfirmModal } from './components/ConfirmModal.jsx';
+import { useAnimations } from './hooks/useAnimations.js';
+import { useAutoRotate } from './hooks/useAutoRotate.js';
+import { useCatalog } from './hooks/useCatalog.js';
+import { useImported } from './hooks/useImported.js';
+import { useLocalFolders } from './hooks/useLocalFolders.js';
+import { useOfflineLibrary } from './hooks/useOfflineLibrary.js';
+import { useStoredState } from './hooks/useStoredState.js';
+import { useTheme } from './hooks/useTheme.js';
+import { useToasts } from './hooks/useToasts.js';
+import { useUpdater } from './hooks/useUpdater.js';
+import { pickOfTheDay, searchWallpapers, sourceOf, titleOf, viewTitle, wallpapersInView } from './lib/catalog.js';
+import { IMPORTED, isImported, kindsIn, LIVELY } from './lib/lively.js';
+import { errorText, invoke, isTauri, subscribe } from './lib/tauri.js';
+import { ClickEffects } from './scenes/ClickEffects.jsx';
+import { hasScene, ThemeScene } from './scenes/ThemeScene.jsx';
 
-import { getVersion } from '@tauri-apps/api/app';
-import { API_URL, STATIC_URL, MEDIA_EXTENSIONS } from './constants.js';
+const PAGE = 48;
+/** Long enough for the sunrise to read as an intro rather than a flicker. */
+const SPLASH_MS = 800;
 
-const isTauri = () => Boolean(window.__TAURI_INTERNALS__);
-const invoke = (...args) => isTauri()
-  ? tauriInvoke(...args)
-  : Promise.reject(new Error('Run this action in the CozyPixels desktop app'));
-const listen = (...args) => isTauri()
-  ? tauriListen(...args)
-  : Promise.resolve(() => {});
+const EMPTY_MESSAGES = {
+  favorites: ['No favorites yet', 'Press the heart on any wallpaper to keep it here.'],
+  live: ['No live wallpapers yet', 'Add a folder with GIF, MP4 or WebM files to play them on your desktop.'],
+  folder: ['This folder has no wallpapers', 'Images, GIFs, MP4 and WebM files show up here.'],
+};
+
+function emptyMessage(view, query) {
+  if (query.trim()) return [`Nothing matches "${query.trim()}"`, 'Try a different word or another collection.'];
+  return EMPTY_MESSAGES[view.split(':')[0]] ?? ['Nothing here yet', 'Pick another collection from the sidebar.'];
+}
 
 export default function App() {
+  const [toast, notify] = useToasts();
+  const [theme, setTheme] = useTheme();
+  const [animations, setAnimations] = useAnimations();
+  // Plays over the window at startup and while changing theme: { kind, startup } or { kind, next }.
+  const [scene, setScene] = useState(() => (hasScene(theme) ? { kind: theme, startup: true } : null));
+  const { catalog, status: catalogStatus, retry } = useCatalog();
+  const { folders, local, addFolder, removeFolder, deleteFiles } = useLocalFolders(notify);
+  const { imported, importZip, importFolder, remove: removeImported } = useImported(notify);
+  const [favoriteList, setFavorites] = useStoredState('cozy_favorites', []);
+  const [downloadFolder, setDownloadFolder] = useStoredState('cozy_download_path', '');
+  const updater = useUpdater();
+  const offline = useOfflineLibrary(catalog);
 
-  const [appVersion, setAppVersion] = useState('');
-  useEffect(() => {
-    if (isTauri()) getVersion().then(setAppVersion).catch(() => {});
-  }, []);
-  const updatesEnabled = !import.meta.env.DEV;
-  const [wallpapers, setWallpapers] = useState(() => {
-    try {
-      const cached = JSON.parse(localStorage.getItem('cozy_wallpapers_catalog') || '[]');
-      return Array.isArray(cached) ? cached : [];
-    } catch {
-      return [];
-    }
-  });
-  const [localFolders, setLocalFolders] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('cozy_localFolders') || '[]'); } catch { return []; }
-  });
-  const [customWallpapers, setCustomWallpapers] = useState([]);
-  const allWallpapers = useMemo(() => [...customWallpapers, ...wallpapers], [customWallpapers, wallpapers]);
-  const categories = useMemo(() => [...new Set(allWallpapers.map(w => w.category))], [allWallpapers]);
-  const [favorites, setFavorites] = useState(() => {
-    try { return JSON.parse(localStorage.getItem('cozy_favorites')) || []; } catch { return []; }
-  });
-
-  const categoryCounts = useMemo(() => {
-    const counts = { All: allWallpapers.length, Favorites: favorites.length };
-    allWallpapers.forEach(w => {
-      counts[w.category] = (counts[w.category] || 0) + 1;
-    });
-    return counts;
-  }, [allWallpapers, favorites]);
-  const [category, setCategory] = useState('All');
+  const [view, setView] = useState('all');
+  const [kind, setKind] = useState(null); // narrows the live web wallpapers down
   const [search, setSearch] = useState('');
-  const [fetching, setFetching] = useState(() => {
-    try {
-      const cached = JSON.parse(localStorage.getItem('cozy_wallpapers_catalog') || '[]');
-      return !Array.isArray(cached) || cached.length === 0;
-    } catch {
-      return true;
-    }
-  });
-  const [defaultDownloadPath, setDefaultDownloadPath] = useState(() => localStorage.getItem('cozy_download_path') || '');
-  const [showSplash, setShowSplash] = useState(true);
-  const fetchAbortRef = useRef(null);
-  const hasCachedCatalogRef = useRef(wallpapers.length > 0);
-  const deferredSearch = useDeferredValue(search);
-  const [displayCount, setDisplayCount] = useState(48);
+  const query = useDeferredValue(search);
+  const [limit, setLimit] = useState(PAGE);
   const [preview, setPreview] = useState(null);
-  const [settingWallpaper, setSettingWallpaper] = useState(null);
-  const [settingLockScreen, setSettingLockScreen] = useState(null);
-  const [selectionMode, setSelectionMode] = useState(false);
-  const [selectedWallpapers, setSelectedWallpapers] = useState([]);
-  const [confirmState, setConfirmState] = useState({ show: false, message: '', title: '', resolve: null });
-  const customConfirm = useCallback((message, options) => {
-    return new Promise(resolve => {
-      setConfirmState({ show: true, message, title: options?.title || 'Confirm', resolve });
-    });
-  }, []);
-  const [dark, setDark] = useState(() => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-  const [toast, setToast] = useState(null);
-  const toastQueue = useRef([]);
-  const toastTimer = useRef(null);
-  const toastIdCounter = useRef(0);
+  const [busy, setBusy] = useState(null); // { path, target: 'desktop' | 'lock' }
+  const [live, setLive] = useState(null);
+  const [selection, setSelection] = useState(null); // Set of paths while selecting
+  const [settingsOpen, setSettingsOpen] = useState(false);
+  const [confirm, setConfirm] = useState(null);
+  const [introDone, setIntroDone] = useState(false);
+  const scroller = useRef(null);
+  const searchInput = useRef(null);
 
-  const toastRef = useRef(null);
+  const favorites = useMemo(() => new Set(favoriteList), [favoriteList]);
+  const lively = useMemo(() => [...imported, ...LIVELY], [imported]);
+  const kinds = useMemo(() => kindsIn(lively), [lively]);
+  const library = useMemo(() => ({ catalog, local, lively, favorites }), [catalog, local, lively, favorites]);
+  const rotate = useAutoRotate(library, notify);
 
-  const showNextToast = useCallback(() => {
-    const next = toastQueue.current.shift();
-    if (next) {
-      toastRef.current = next;
-      setToast(next);
-      clearTimeout(toastTimer.current);
-      toastTimer.current = setTimeout(showNextToast, 3500);
-    } else {
-      toastRef.current = null;
-      toastTimer.current = null;
-      setToast(null);
-    }
-  }, []);
-
-  const addToast = useCallback((message, type = 'success') => {
-    if (toastRef.current && toastRef.current.message === message && toastRef.current.type === type) return;
-    if (toastQueue.current.some(t => t.message === message && t.type === type)) return;
-    toastIdCounter.current += 1;
-    toastQueue.current.push({ id: toastIdCounter.current, message, type });
-    if (!toastTimer.current) {
-      showNextToast();
-    }
-  }, [showNextToast]);
-
-  const intervals = useMemo(() => [
-    { label: '5m', value: 5 * 60 * 1000 },
-    { label: '15m', value: 15 * 60 * 1000 },
-    { label: '30m', value: 30 * 60 * 1000 },
-    { label: '1h', value: 60 * 60 * 1000 },
-  ], []);
-  const [autoRotate, setAutoRotate] = useState(() => localStorage.getItem('cozy_autoRotate') === 'true');
-  const [rotateInterval, setRotateInterval] = useState(() => parseInt(localStorage.getItem('cozy_rotateInterval')) || 15 * 60 * 1000);
-  const [rotateCategory, setRotateCategory] = useState(() => localStorage.getItem('cozy_rotateCategory') || 'All');
-  const [rotateExpanded, setRotateExpanded] = useState(false);
+  const categories = useMemo(() => [...new Set(catalog.map((w) => w.category))], [catalog]);
+  const views = useMemo(
+    () => ['all', 'favorites', 'live', 'lively', ...folders.map((f) => `folder:${f}`), ...categories.map((c) => `category:${c}`)],
+    [folders, categories],
+  );
+  const counts = useMemo(
+    () => Object.fromEntries(views.map((v) => [v, wallpapersInView(v, library).length])),
+    [views, library],
+  );
+  const visible = useMemo(() => {
+    const list = searchWallpapers(wallpapersInView(view, library), query);
+    return view === 'lively' && kind ? list.filter((w) => w.category === kind) : list;
+  }, [view, library, query, kind]);
+  const pick = useMemo(() => pickOfTheDay(catalog), [catalog]);
 
   useEffect(() => {
-    setDisplayCount(48);
-    galleryRef.current?.scrollTo?.({ top: 0, behavior: 'auto' });
-  }, [category, deferredSearch]);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
-    if (!mediaQuery) return;
-    const handleChange = (e) => setDark(e.matches);
-    mediaQuery.addEventListener('change', handleChange);
-    return () => mediaQuery.removeEventListener('change', handleChange);
+    const timer = setTimeout(() => setIntroDone(true), SPLASH_MS);
+    return () => clearTimeout(timer);
   }, []);
 
-  useEffect(() => { localStorage.setItem('cozy_autoRotate', autoRotate); }, [autoRotate]);
-  useEffect(() => { localStorage.setItem('cozy_rotateInterval', rotateInterval); }, [rotateInterval]);
-  useEffect(() => { localStorage.setItem('cozy_rotateCategory', rotateCategory); }, [rotateCategory]);
+  const changeTheme = (next) => {
+    if (next === theme || scene) return;
+    // The theme with a scene plays it, whether you are entering or leaving it.
+    const kind = [next, theme].find(hasScene);
+    if (kind && animations) setScene({ kind, next });
+    else setTheme(next);
+  };
 
-  const observerRef = useRef();
-  const galleryRef = useRef(null);
-  const loaderRef = useCallback(node => {
-    if (observerRef.current) observerRef.current.disconnect();
-    observerRef.current = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) setDisplayCount(c => c + 24);
-    }, { rootMargin: '300px' });
-    if (node) observerRef.current.observe(node);
+  const openView = useCallback((next) => {
+    setView(next);
+    setSearch('');
+    setKind(null);
+    setSelection(null);
+    setLimit(PAGE);
+    scroller.current?.scrollTo({ top: 0 });
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  }, [dark]);
-
-  useEffect(() => {
-    fetchAbortRef.current?.abort();
-    const controller = new AbortController();
-    fetchAbortRef.current = controller;
-    setFetching(!hasCachedCatalogRef.current);
-
-    fetch(API_URL, { signal: controller.signal })
-      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-      .then(d => { 
-        if (Array.isArray(d)) { 
-          setWallpapers(d); 
-          localStorage.setItem('cozy_wallpapers_catalog', JSON.stringify(d));
-          const urls = d.map(w => w.path.startsWith('http') ? w.path : `${STATIC_URL}${w.path}`);
-          if (urls.length > 0) {
-            invoke('sync_all_wallpapers', { urls }).catch(console.error);
-          }
-        } 
-      })
-      .catch(e => {
-        if (e.name !== 'AbortError') {
-          console.error('Failed to fetch wallpapers:', e);
-        }
-      })
-      .finally(() => setFetching(false));
-  }, []);
-
-  useEffect(() => {
-    if (!fetching) {
-      const timer = setTimeout(() => setShowSplash(false), 150);
-      return () => clearTimeout(timer);
-    }
-  }, [fetching]);
-
-  useEffect(() => {
-    if (defaultDownloadPath) {
-      localStorage.setItem('cozy_download_path', defaultDownloadPath);
-    } else {
-      localStorage.removeItem('cozy_download_path');
-    }
-  }, [defaultDownloadPath]);
-
-  useEffect(() => {
-    localStorage.setItem('cozy_localFolders', JSON.stringify(localFolders));
-    let cancelled = false;
-    async function scanLocal() {
-       try {
-         const results = await Promise.allSettled(
-           localFolders.map(folder => invoke('scan_local_directory', { path: folder }))
-         );
-         if (cancelled) return;
-         let arr = [];
-         results.forEach((res, i) => {
-           if (res.status === 'fulfilled') {
-             const folder = localFolders[i];
-             arr.push(...res.value.map(p => {
-               const pClean = p.replace(/\\/g, '/');
-               const localUrl = convertFileSrc(pClean);
-               return {
-                 name: pClean.split('/').pop(),
-                 path: localUrl,
-                 realPath: pClean,
-                 category: `Local: ${folder.split('\\').pop()?.split('/').pop()}`,
-                 downloadPath: localUrl
-               };
-             }));
-           } else {
-             console.error('Local scan error:', res.reason);
-           }
-         });
-         setCustomWallpapers(arr);
-       } catch (e) {
-         console.error('Parallel scan error:', e);
-       }
-    }
-    scanLocal();
-    return () => { cancelled = true; };
-  }, [localFolders]);
-  
-  const [updateModal, setUpdateModal] = useState({ show: false, state: 'checking', version: '', progress: 0, error: '' });
-  const pendingUpdateRef = useRef(null);
-
-  const showUpdateModal = useCallback((s) => setUpdateModal(prev => ({ ...prev, show: true, ...s })), []);
-  const closeUpdateModal = useCallback(() => setUpdateModal(prev => ({ ...prev, show: false })), []);
-
-  const performUpdate = useCallback(async (manual = false) => {
-    if (!updatesEnabled) {
-      if (manual) {
-        pendingUpdateRef.current = {
-          version: appVersion,
-          downloadAndInstall: async (onEvent) => {
-            onEvent?.({ event: 'Started', data: { contentLength: 100 } });
-            for (let i = 1; i <= 10; i++) {
-              await new Promise(r => setTimeout(r, 180));
-              onEvent?.({ event: 'Progress', data: { chunkLength: 10 } });
-            }
-            onEvent?.({ event: 'Finished' });
-          },
-        };
-        showUpdateModal({ state: 'available', version: appVersion });
+    const onKeyDown = (e) => {
+      const typing = e.target.closest?.('input, select');
+      if ((e.key === '/' && !typing) || (e.key === 'f' && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault();
+        searchInput.current?.focus();
       }
-      return;
-    }
-    if (manual) showUpdateModal({ state: 'checking', version: '', progress: 0, error: '' });
-    try {
-      const update = await check();
-      if (update) {
-        pendingUpdateRef.current = update;
-        showUpdateModal({ state: 'available', version: update.version });
-      } else if (manual) {
-        showUpdateModal({ state: 'uptodate', version: appVersion });
-      }
-    } catch (err) {
-      if (manual) {
-        showUpdateModal({ state: 'error', error: String(err) });
-      } else {
-        console.error('Update check failed:', err);
-      }
-    }
-  }, [showUpdateModal, updatesEnabled]);
-
-  const handleInstallUpdate = useCallback(async () => {
-    const update = pendingUpdateRef.current;
-    if (!update) return;
-    showUpdateModal({ state: 'downloading', version: update.version, progress: 0 });
-    try {
-      let downloaded = 0;
-      let contentLength = 0;
-      await update.downloadAndInstall((event) => {
-        if (event.event === 'Started' && event.data?.contentLength) {
-          contentLength = event.data.contentLength;
-        } else if (event.event === 'Progress' && event.data?.chunkLength) {
-          downloaded += event.data.chunkLength;
-          if (contentLength > 0) {
-            setUpdateModal(prev => ({ ...prev, progress: (downloaded / contentLength) * 100 }));
-          }
-        } else if (event.event === 'Finished') {
-          setUpdateModal(prev => ({ ...prev, progress: 100 }));
-        }
-      });
-      if (updatesEnabled) {
-        await relaunch();
-      } else {
-        showUpdateModal({ state: 'uptodate', version: appVersion });
-        setTimeout(() => closeUpdateModal(), 1200);
-      }
-    } catch (err) {
-      showUpdateModal({ state: 'error', error: String(err) });
-    }
-  }, [showUpdateModal, updatesEnabled, closeUpdateModal]);
-
-  useEffect(() => {
-    if (updatesEnabled) performUpdate(false);
-  }, [performUpdate, updatesEnabled]);
-
-  const handleManualUpdateCheck = useCallback(() => {
-    performUpdate(true);
-  }, [performUpdate]);
-
-
-  const rotatePool = useCallback(() => {
-    let pool = allWallpapers;
-    if (rotateCategory === 'Favorites') {
-      pool = pool.filter(w => favorites.includes(w.path));
-    } else if (rotateCategory !== 'All') {
-      pool = pool.filter(w => w.category === rotateCategory);
-    }
-    return pool.map(w => ({
-      name: w.name,
-      url: w.realPath || (w.path.startsWith('http') || w.path.startsWith('asset://') ? w.path : `${STATIC_URL}${w.path}`)
-    }));
-  }, [allWallpapers, rotateCategory, favorites]);
-
-  const rotateCfgRef = useRef(null);
-
-  useEffect(() => {
-    if (!autoRotate) {
-      rotateCfgRef.current = null;
-      invoke('stop_auto_rotate').catch(() => {});
-      return;
-    }
-
-    const pool = rotatePool();
-    if (!pool.length) {
-      rotateCfgRef.current = null;
-      invoke('stop_auto_rotate').catch(() => {});
-      return;
-    }
-
-    const signature = `${rotateCategory}|${pool.length}|${pool[0].name}`;
-    const running = rotateCfgRef.current !== null;
-
-    if (running && rotateCfgRef.current.signature === signature) {
-      if (rotateCfgRef.current.interval !== rotateInterval) {
-        invoke('update_rotate_interval', { newIntervalMs: rotateInterval }).catch(() => {});
-        rotateCfgRef.current.interval = rotateInterval;
-      }
-      return;
-    }
-
-    let startIndex = 0;
-    let initialDelayMs = rotateInterval;
-    if (!running) {
-      const lastName = localStorage.getItem('cozy_lastRotationName');
-      const lastTime = parseInt(localStorage.getItem('cozy_lastRotationTime'));
-      if (lastName) {
-        const idx = pool.findIndex(w => w.name === lastName);
-        if (idx !== -1) startIndex = idx;
-      }
-      if (lastTime) {
-        const elapsed = Date.now() - lastTime;
-        initialDelayMs = Math.max(0, rotateInterval - elapsed);
-      }
-    }
-
-    invoke('start_auto_rotate', { intervalMs: rotateInterval, wallpapers: pool, startIndex, initialDelayMs })
-      .then(() => {
-        rotateCfgRef.current = { signature, interval: rotateInterval };
-      })
-      .catch(err => {
-        console.error('Failed to start auto-rotate:', err);
-        setAutoRotate(false);
-        rotateCfgRef.current = null;
-      });
-  }, [autoRotate, rotateInterval, rotateCategory, rotatePool]);
-
-  useEffect(() => {
-    const u = listen('wallpaper-changed', e => {
-      localStorage.setItem('cozy_lastRotationName', e.payload);
-      localStorage.setItem('cozy_lastRotationTime', Date.now().toString());
-      addToast('Rotated to next wallpaper', 'rotate');
-    });
-    return () => { u.then(fn => fn()); };
-  }, [addToast]);
-
-  useEffect(() => {
-    const u = listen('video-wallpaper-status', e => {
-      addToast(String(e.payload), 'info');
-    });
-    return () => { u.then(fn => fn()); };
-  }, [addToast]);
-
-  const handleSetWallpaper = useCallback(async (wallpaper) => {
-    if (!wallpaper?.path) {
-      addToast('Wallpaper is unavailable', 'error');
-      return false;
-    }
-    const url = wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://') 
-       ? wallpaper.path 
-       : `${STATIC_URL}${wallpaper.path}`;
-       
-    const rustUrl = wallpaper.realPath || (url.startsWith('asset://localhost/') ? url.replace('asset://localhost/', '') : url);
-       
-    const isAnimatedDesktop = wallpaper.path.toLowerCase().endsWith('.mp4') || wallpaper.path.toLowerCase().endsWith('.webm') || wallpaper.path.toLowerCase().endsWith('.gif');
-       
-    setSettingWallpaper(wallpaper.path);
-    try {
-      if (isAnimatedDesktop) {
-        const playerUrl = rustUrl.startsWith('http://') || rustUrl.startsWith('https://')
-          ? rustUrl
-          : convertFileSrc(rustUrl);
-        await invoke('set_video_wallpaper', { url: rustUrl, playerUrl });
-      } else {
-        await invoke('set_wallpaper', { url: rustUrl });
-      }
-      addToast('Wallpaper set', 'wallpaper');
-      return true;
-    } catch (err) {
-      addToast(`${err}`, 'error');
-      return false;
-    } finally {
-      setSettingWallpaper(null);
-    }
-  }, [addToast]);
-
-  const handleSetLockScreen = useCallback(async (wallpaper) => {
-    if (!wallpaper?.path) {
-      addToast('Wallpaper is unavailable', 'error');
-      return false;
-    }
-    const url = wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://') 
-       ? wallpaper.path 
-       : `${STATIC_URL}${wallpaper.path}`;
-       
-    const rustUrl = wallpaper.realPath || (url.startsWith('asset://localhost/') ? url.replace('asset://localhost/', '') : url);
-
-    setSettingLockScreen(wallpaper.path);
-    try {
-      await invoke('set_lock_screen', { url: rustUrl });
-      addToast('Lock screen updated', 'success');
-      return true;
-    } catch (err) {
-      addToast(`${err}`, 'error');
-      return false;
-    } finally {
-      setSettingLockScreen(null);
-    }
-  }, [addToast]);
-
-  const handleDownload = useCallback(async (wallpaper) => {
-    if (!wallpaper?.path) {
-      addToast('Wallpaper is unavailable', 'error');
-      return;
-    }
-    const url = wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://') 
-      ? wallpaper.path 
-      : `${STATIC_URL}${wallpaper.path}`;
-    let filename = wallpaper.name || 'wallpaper';
-
-    let extension = wallpaper.path.split('.').pop()?.toLowerCase();
-    if (extension && extension.includes('?')) extension = extension.split('?')[0];
-    if (!MEDIA_EXTENSIONS.includes(extension)) {
-      extension = 'jpg';
-    }
-    
-    const filenameExt = filename.split('.').pop()?.toLowerCase();
-    if (!MEDIA_EXTENSIONS.includes(filenameExt)) {
-      filename = `${filename}.${extension}`;
-    }
-
-    try {
-        let filePath;
-        
-        if (defaultDownloadPath) {
-          const separator = defaultDownloadPath.includes('\\') ? '\\' : '/';
-          filePath = defaultDownloadPath.endsWith(separator) ? `${defaultDownloadPath}${filename}` : `${defaultDownloadPath}${separator}${filename}`;
-        } else {
-          filePath = await save({
-            defaultPath: filename,
-            filters: [{
-              name: 'Wallpaper',
-              extensions: [extension]
-            }]
-          });
-    
-          if (!filePath) return;
-    
-          if (!filePath.toLowerCase().endsWith('.' + extension)) {
-            filePath = filePath + '.' + extension;
-          }
-        }
-  
-      addToast('Downloading wallpaper...', 'info');
-
-      if (wallpaper.realPath) {
-        await invoke('copy_local_wallpaper', { source: wallpaper.realPath, dest: filePath });
-      } else {
-        await invoke('download_and_save_wallpaper', { url, path: filePath });
-      }
-      
-      addToast(`Saved ${filename}`, 'success');
-    } catch (err) {
-      console.error(err);
-      addToast(`Error: ${err.message || err}`, 'error');
-    }
-  }, [addToast, defaultDownloadPath]);
-
-  const handleToggleRotate = useCallback(async () => {
-    if (autoRotate) {
-      setAutoRotate(false);
-      addToast('Auto-rotate off', 'rotate');
-    } else {
-      const pool = rotatePool();
-      if (!pool.length) { addToast('No wallpapers in this category', 'error'); return; }
-      setAutoRotate(true);
-      addToast(`Auto-rotate on — every ${rotateInterval / 60000}min`, 'rotate');
-    }
-  }, [autoRotate, rotateInterval, rotatePool, addToast]);
-
-
-
-  const filtered = useMemo(() => {
-    let base = allWallpapers;
-    if (category === 'Favorites') {
-      base = allWallpapers.filter(w => favorites.includes(w.path));
-    } else if (category !== 'All') {
-      base = allWallpapers.filter(w => w.category === category);
-    }
-    return base
-      .filter(w => {
-        if (!deferredSearch.trim()) return true;
-        const q = deferredSearch.toLowerCase();
-        return w.name.toLowerCase().includes(q) || w.category.toLowerCase().includes(q);
-      });
-  }, [allWallpapers, category, deferredSearch, favorites]);
-
-  const toggleSelection = useCallback((wallpaper) => {
-    setSelectedWallpapers(prev => 
-      prev.includes(wallpaper.path) 
-        ? prev.filter(p => p !== wallpaper.path)
-        : [...prev, wallpaper.path]
-    );
-  }, []);
-
-  const handleBulkDelete = useCallback(async () => {
-    try {
-      const count = selectedWallpapers.length;
-      if (count === 0) return;
-      const confirmed = await customConfirm(`Are you sure you want to permanently delete ${count} selected wallpaper${count > 1 ? 's' : ''}?`, { title: 'Delete Wallpapers', kind: 'warning' });
-      if (confirmed) {
-        for (const p of selectedWallpapers) {
-          const w = customWallpapers.find(cw => cw.path === p);
-          if (w) {
-            const realPath = w.realPath || w.path;
-            await invoke('delete_local_wallpaper', { path: realPath, allowed_folders: localFolders });
-          }
-        }
-        setCustomWallpapers(prev => prev.filter(w => !selectedWallpapers.includes(w.path)));
-        setFavorites(prev => {
-          const newFavs = prev.filter(p => !selectedWallpapers.includes(p));
-          localStorage.setItem('cozy_favorites', JSON.stringify(newFavs));
-          return newFavs;
-        });
-        addToast(`Deleted ${count} wallpapers`, 'success');
-        setSelectionMode(false);
-        setSelectedWallpapers([]);
-      }
-    } catch (err) {
-      addToast(`Deletion failed: ${err}`, 'error');
-    }
-  }, [selectedWallpapers, customWallpapers, localFolders, addToast, customConfirm]);
-
-  const handleDeleteLocal = useCallback(async (wallpaper, isCache = false) => {
-    try {
-      const confirmed = await customConfirm(
-        isCache 
-          ? `Are you sure you want to remove "${wallpaper.name}" from local cache?`
-          : `Are you sure you want to permanently delete "${wallpaper.name}" from your computer?`, 
-        { title: isCache ? 'Clear Cache' : 'Delete Wallpaper', kind: 'warning' }
-      );
-      if (confirmed) {
-        if (isCache) {
-          const cacheUrl = wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://')
-            ? wallpaper.path
-            : `${STATIC_URL}${wallpaper.path}`;
-          await invoke('delete_cached_wallpaper', { url: cacheUrl });
-          window.dispatchEvent(new CustomEvent('cozy-cache-cleared', { detail: cacheUrl }));
-          addToast(`Removed ${wallpaper.name} from cache`, 'success');
-        } else {
-          const realPath = wallpaper.realPath || wallpaper.path;
-          await invoke('delete_local_wallpaper', { path: realPath, allowed_folders: localFolders });
-          setCustomWallpapers(prev => prev.filter(w => w.path !== wallpaper.path));
-          setFavorites(prev => {
-            const newFavs = prev.filter(p => p !== wallpaper.path);
-            localStorage.setItem('cozy_favorites', JSON.stringify(newFavs));
-            return newFavs;
-          });
-          addToast(`Deleted ${wallpaper.name}`, 'success');
-        }
-      }
-    } catch (err) {
-      console.error(err);
-      addToast(`Error: ${err}`, 'error');
-    }
-  }, [localFolders, addToast, customConfirm]);
-
-  const toggleFavorite = useCallback((wallpaper) => {
-    setFavorites(prev => {
-      const isFav = prev.includes(wallpaper.path);
-      const newFavs = isFav ? prev.filter(p => p !== wallpaper.path) : [...prev, wallpaper.path];
-      localStorage.setItem('cozy_favorites', JSON.stringify(newFavs));
-      return newFavs;
-    });
-  }, []);
-
-  useEffect(() => {
-    const uNext = listen('tray-next-wallpaper', () => {
-      if (filtered.length > 0) {
-        const randomWallpaper = filtered[Math.floor(Math.random() * filtered.length)];
-        handleSetWallpaper(randomWallpaper);
-      }
-    });
-    const uToggle = listen('tray-toggle-rotate', () => {
-      setAutoRotate(prev => !prev);
-    });
-    return () => { 
-      uNext.then(fn => fn()); 
-      uToggle.then(fn => fn()); 
     };
-  }, [filtered, autoRotate]);
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  // Grow the list as the end of it comes into view.
+  const observer = useRef(null);
+  const sentinel = useCallback((node) => {
+    observer.current?.disconnect();
+    if (!node) return;
+    observer.current = new IntersectionObserver(
+      ([entry]) => entry.isIntersecting && setLimit((n) => n + PAGE),
+      { root: scroller.current, rootMargin: '800px' },
+    );
+    observer.current.observe(node);
+  }, []);
 
   useEffect(() => {
-    document.title = `CozyPixels — ${filtered.length} Wallpaper${filtered.length !== 1 ? 's' : ''}`;
-  }, [filtered.length]);
+    invoke('live_playing').then((p) => setLive(p?.source ?? null)).catch(() => {});
+    return subscribe('live-wallpaper-status', setLive);
+  }, []);
 
-  const previewIdx = useMemo(() => preview ? filtered.findIndex(w => w.path === preview.path) : -1, [preview, filtered]);
-  const hasNext = previewIdx !== -1 && previewIdx < filtered.length - 1;
-  const hasPrev = previewIdx > 0;
-  const handleNext = useCallback(() => {
-    if (previewIdx !== -1 && previewIdx < filtered.length - 1) setPreview(filtered[previewIdx + 1]);
-  }, [filtered, previewIdx]);
-  const handlePrev = useCallback(() => {
-    if (previewIdx > 0) setPreview(filtered[previewIdx - 1]);
-  }, [filtered, previewIdx]);
+  const run = useCallback(
+    async (wallpaper, target, command, done) => {
+      setBusy({ path: wallpaper.path, target });
+      try {
+        await invoke(command, { source: sourceOf(wallpaper) });
+        notify(done);
+      } catch (err) {
+        notify(errorText(err), 'error');
+      } finally {
+        setBusy(null);
+      }
+    },
+    [notify],
+  );
 
-  const handlePreview = useCallback((w) => setPreview(w), []);
-  const displayedWallpapers = useMemo(() => filtered.slice(0, displayCount), [filtered, displayCount]);
+  const setWallpaper = useCallback((w) => run(w, 'desktop', 'set_wallpaper', 'Wallpaper set'), [run]);
+
+  const download = useCallback(
+    async (wallpaper) => {
+      try {
+        const dest = downloadFolder
+          ? `${downloadFolder}${downloadFolder.includes('\\') ? '\\' : '/'}${wallpaper.name}`
+          : await save({
+              defaultPath: wallpaper.name,
+              filters: [{ name: 'Wallpaper', extensions: [wallpaper.name.split('.').pop()] }],
+            });
+        if (!dest) return;
+        notify('Saving wallpaper', 'busy');
+        await invoke('save_wallpaper', { source: sourceOf(wallpaper), dest });
+        notify(`Saved ${wallpaper.name}`);
+      } catch (err) {
+        notify(errorText(err), 'error');
+      }
+    },
+    [downloadFolder, notify],
+  );
+
+  const confirmDelete = useCallback(
+    (wallpapers) => {
+      const many = wallpapers.length > 1;
+      setConfirm({
+        title: many ? `Delete ${wallpapers.length} wallpapers?` : `Delete ${titleOf(wallpapers[0])}?`,
+        message: `This permanently deletes the ${many ? 'files' : 'file'} from your computer.`,
+        confirmLabel: 'Delete',
+        onConfirm: async () => {
+          setConfirm(null);
+          try {
+            await deleteFiles(wallpapers);
+            const gone = new Set(wallpapers.map((w) => w.path));
+            setFavorites((all) => all.filter((p) => !gone.has(p)));
+            setSelection(null);
+            notify(many ? `Deleted ${wallpapers.length} wallpapers` : 'Wallpaper deleted');
+          } catch (err) {
+            notify(errorText(err), 'error');
+          }
+        },
+      });
+    },
+    [deleteFiles, notify, setFavorites],
+  );
+
+  const confirmRemoval = useCallback(
+    (wallpaper) =>
+      setConfirm({
+        title: `Remove ${titleOf(wallpaper)}?`,
+        message: 'This deletes the copy CozyPixels made. The original you imported stays where it is.',
+        confirmLabel: 'Remove',
+        onConfirm: async () => {
+          setConfirm(null);
+          try {
+            if (live === wallpaper.path) await invoke('stop_live_wallpaper');
+            await removeImported(wallpaper);
+            setFavorites((all) => all.filter((p) => p !== wallpaper.path));
+            setPreview(null);
+            setKind(null);
+            notify('Wallpaper removed');
+          } catch (err) {
+            notify(errorText(err), 'error');
+          }
+        },
+      }),
+    [live, removeImported, setFavorites, notify],
+  );
+
+  const actions = useMemo(
+    () => ({
+      set: setWallpaper,
+      setLockScreen: (w) => run(w, 'lock', 'set_lock_screen', 'Lock screen set'),
+      preview: setPreview,
+      download,
+      openSource: (w) => openUrl(w.source).catch((err) => notify(errorText(err), 'error')),
+      remove: (w) => (isImported(w) ? confirmRemoval(w) : confirmDelete([w])),
+      favorite: (w) =>
+        setFavorites((all) => (all.includes(w.path) ? all.filter((p) => p !== w.path) : [...all, w.path])),
+      select: (w) =>
+        setSelection((set) => {
+          const next = new Set(set);
+          if (!next.delete(w.path)) next.add(w.path);
+          return next;
+        }),
+    }),
+    [setWallpaper, run, download, confirmDelete, confirmRemoval, setFavorites, notify],
+  );
+
+  const pickFolder = async (onPick) => {
+    if (!isTauri()) return;
+    const folder = await open({ directory: true });
+    if (folder) onPick(folder);
+  };
+
+  const toggleRotate = rotate.toggle;
+  useEffect(() => {
+    const unsubscribe = [
+      subscribe('tray-next-wallpaper', () => {
+        if (visible.length) setWallpaper(visible[Math.floor(Math.random() * visible.length)]);
+      }),
+      subscribe('tray-toggle-rotate', toggleRotate),
+    ];
+    return () => unsubscribe.forEach((off) => off());
+  }, [visible, setWallpaper, toggleRotate]);
+
+  const previewIndex = preview ? visible.findIndex((w) => w.path === preview.path) : -1;
+  const step = (by) => {
+    const next = previewIndex === -1 ? null : visible[previewIndex + by];
+    return next ? () => setPreview(next) : undefined;
+  };
+
+  const loading = catalogStatus === 'loading' && !local.length;
+  const showHero = view === 'all' && !query.trim() && pick;
+  const [emptyTitle, emptyHint] = emptyMessage(view, query);
 
   return (
-    <div className="app">
-      <SplashScreen visible={showSplash} />
-      <aside className="sidebar">
-        <div className="logo">
-          {!showSplash && (
-            <>
-              <motion.div layoutId="app-logo-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <LuSparkles size={18} />
-              </motion.div>
-              <motion.span layoutId="app-logo-text">CozyPixels</motion.span>
-            </>
-          )}
-        </div>
+    <MotionConfig reducedMotion={animations ? 'never' : 'always'}>
+      <div className="app">
+        <Sidebar
+          theme={theme}
+          view={view}
+          onView={openView}
+          counts={counts}
+          categories={categories}
+          folders={folders}
+          onAddFolder={() =>
+            pickFolder((folder) => {
+              addFolder(folder);
+              openView(`folder:${folder}`);
+            })
+          }
+          onRemoveFolder={(folder) => {
+            removeFolder(folder);
+            if (view === `folder:${folder}`) openView('all');
+          }}
+          live={live}
+          onStopLive={() => invoke('stop_live_wallpaper').catch((err) => notify(errorText(err), 'error'))}
+          onSettings={() => setSettingsOpen(true)}
+          updateVersion={updater.waiting}
+          onUpdate={updater.show}
+        />
 
-        <nav className="nav">
-          <button 
-            className={`nav__item ${category === 'All' ? 'active' : ''}`} 
-            onClick={() => setCategory('All')}
-          >
-            <LuLayoutGrid size={15} />
-            <span>All Wallpapers</span>
-            <span className="nav__badge">{categoryCounts.All}</span>
-          </button>
-          <button 
-            className={`nav__item ${category === 'Favorites' ? 'active' : ''}`} 
-            onClick={() => setCategory('Favorites')}
-          >
-            <LuStar size={15} />
-            <span>Favorites</span>
-            <span className="nav__badge">{categoryCounts.Favorites}</span>
-          </button>
-          {categories.map(cat => {
-            const isCustom = cat.startsWith('Local:');
-            return (
-              <div key={cat} style={{ display: 'flex', alignItems: 'center', gap: '4px', marginBottom: '2px' }}>
-                <button 
-                  className={`nav__item ${category === cat ? 'active' : ''}`} 
-                  onClick={() => setCategory(cat)}
-                  style={{ flex: 1, overflow: 'hidden' }}
-                >
-                  <LuImage size={15} style={{ flexShrink: 0 }} />
-                  <span style={{ textOverflow: 'ellipsis', overflow: 'hidden', whiteSpace: 'nowrap' }}>{cat}</span>
-                  <span className="nav__badge">{(categoryCounts[cat] || 0)}</span>
-                </button>
-                {isCustom && (
-                    <button 
-                      className="nav__item"
-                      style={{ flex: '0 0 auto', padding: '8px', background: 'transparent', width: 'auto', minHeight: 'auto' }}
-                      title="Remove"
-                      aria-label={`Remove ${cat}`}
-                      onClick={(e) => {
-                      e.stopPropagation();
-                      if (cat.startsWith('Local:')) {
-                        const folderName = cat.replace('Local: ', '');
-                        setLocalFolders(fs => {
-                          const idx = fs.findIndex(f => {
-                            const base = f.replace(/\\/g, '/').split('/').filter(Boolean).pop();
-                            return base === folderName;
-                          });
-                          return idx === -1 ? fs : fs.filter((_, i) => i !== idx);
-                        });
-                      }
-                      if (category === cat) setCategory('All');
-                      addToast('Removed from library', 'success');
-                    }}
-                  >
-                    <LuTrash size={15} color="var(--md-sys-color-error)" />
+        <main className="main">
+          <header className="topbar">
+            <h1>{viewTitle(view)}</h1>
+            <span className="topbar__count">{visible.length.toLocaleString()}</span>
+            {view.startsWith('folder:') && visible.length > 0 && (
+              <div className="topbar__select">
+                {selection ? (
+                  <>
+                    <button className="btn btn--small" onClick={() => setSelection(null)}>
+                      Cancel
+                    </button>
+                    <button
+                      className="btn btn--small btn--danger"
+                      disabled={!selection.size}
+                      onClick={() => confirmDelete(visible.filter((w) => selection.has(w.path)))}
+                    >
+                      Delete {selection.size || ''}
+                    </button>
+                  </>
+                ) : (
+                  <button className="btn btn--small" onClick={() => setSelection(new Set())}>
+                    <LuMousePointerClick size={14} /> Select
                   </button>
                 )}
               </div>
-            );
-          })}
-        </nav>
-
-
-        <div style={{ padding: '0 12px', marginTop: '12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
-            <button className="nav__item" onClick={async () => {
-              const selected = await open({ directory: true, multiple: false });
-              if (selected) {
-                  if (!localFolders.includes(selected)) setLocalFolders([...localFolders, selected]);
-                  addToast('Folder added', 'success');
-              }
-            }}>
-              <LuFolderPlus size={15} />
-              <span>Add Local Folder</span>
-            </button>
-        </div>
-
-        <div className="sidebar__footer">
-          <div style={{ padding: '16px 0', borderTop: '1px solid var(--md-sys-color-outline-variant)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-            <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--md-sys-color-outline)', textTransform: 'uppercase', letterSpacing: '0.5px', paddingLeft: '8px' }}>Settings</span>
-            
-            <div className="panel-row" onClick={() => setDark(!dark)} style={{ cursor: 'pointer' }}>
-              <div className="panel-icon-wrap" style={{ width: '32px', height: '32px' }}>
-                {dark ? <LuMoon size={14} /> : <LuSun size={14} />}
-              </div>
-              <div className="panel-text">
-                <span className="panel-title">Theme</span>
-                <span className="panel-desc">{dark ? 'Dark mode' : 'Light mode'}</span>
-              </div>
-              <div className={`premium-toggle ${dark ? 'on' : ''}`} style={{ transform: 'scale(0.85)', transformOrigin: 'right', pointerEvents: 'none' }} role="switch" aria-checked={dark} aria-label="Toggle dark mode">
-                <div className="premium-toggle__thumb" />
-              </div>
-            </div>
-
-            <div className="panel-row" onClick={async () => {
-              const selected = await open({ directory: true, multiple: false });
-              if (selected) {
-                setDefaultDownloadPath(selected);
-                addToast('Download folder set', 'success');
-              }
-            }} style={{ cursor: 'pointer' }}>
-              <div className="panel-icon-wrap" style={{ width: '32px', height: '32px' }}>
-                <LuDownload size={14} />
-              </div>
-              <div className="panel-text">
-                <span className="panel-title">Download Folder</span>
-                <span className="panel-desc" style={{ whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '120px' }}>
-                  {defaultDownloadPath || 'Ask every time'}
-                </span>
-              </div>
-              {defaultDownloadPath && (
-                <button 
-                  onClick={(e) => { e.stopPropagation(); setDefaultDownloadPath(''); }}
-                  style={{ background: 'none', border: 'none', color: 'var(--md-sys-color-outline)', cursor: 'pointer', padding: '4px' }}
-                  title="Clear default folder"
-                >
+            )}
+            <div className="search">
+              <LuSearch size={16} />
+              <input
+                ref={searchInput}
+                type="text"
+                placeholder="Search"
+                aria-label="Search wallpapers"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setLimit(PAGE);
+                }}
+                onKeyDown={(e) => e.key === 'Escape' && setSearch('')}
+              />
+              {search && (
+                <button className="icon-btn" onClick={() => setSearch('')} aria-label="Clear search">
                   <LuX size={14} />
                 </button>
               )}
             </div>
+          </header>
 
-            <div className="panel-row" onClick={() => setRotateExpanded(!rotateExpanded)} style={{ cursor: 'pointer' }}>
-              <div className="panel-icon-wrap" style={{ width: '32px', height: '32px' }}><LuRefreshCw size={14} /></div>
-              <div className="panel-text">
-                <span className="panel-title" style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  Auto-rotate {rotateExpanded ? <LuChevronUp size={14} color="var(--md-sys-color-outline)" /> : <LuChevronDown size={14} color="var(--md-sys-color-outline)" />}
-                </span>
-                <span className="panel-desc">Change automatically</span>
-              </div>
-                <div className={`premium-toggle ${autoRotate ? 'on' : ''}`} onClick={(e) => { e.stopPropagation(); handleToggleRotate(); }} style={{ transform: 'scale(0.85)', transformOrigin: 'right' }} role="switch" aria-checked={autoRotate} aria-label="Toggle auto-rotate">
-                  <div className="premium-toggle__thumb" />
+          <div className="scroller" ref={scroller}>
+            {showHero && (
+              <Hero key={pick.path} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
+            )}
+            {view === 'lively' && (
+              <div className="shelf">
+                <div className="shelf__kinds" role="group" aria-label="Kind">
+                  {[null, ...kinds].map((k) => (
+                    <button
+                      key={k ?? 'all'}
+                      className="chip"
+                      aria-pressed={kind === k}
+                      onClick={() => {
+                        setKind(k);
+                        setLimit(PAGE);
+                      }}
+                    >
+                      {k ?? 'Everything'}
+                    </button>
+                  ))}
                 </div>
-            </div>
-            <AnimatePresence>
-              {rotateExpanded && (
-                <motion.div className="panel-expand"
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                >
-                  <div className="panel-grid">
-                    {intervals.map(iv => (
-                      <button key={iv.value}
-                        className={`panel-chip ${rotateInterval === iv.value ? 'active' : ''}`}
-                        onClick={() => setRotateInterval(iv.value)}>
-                        {iv.label}
-                      </button>
-                    ))}
-                  </div>
-                  <select className="premium-select" value={rotateCategory} onChange={e => setRotateCategory(e.target.value)}>
-                    <option value="All">All Collections</option>
-                    {categories.map(c => <option key={c} value={c}>{c}</option>)}
-                  </select>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          <button className="nav__item" onClick={handleManualUpdateCheck} title={updatesEnabled ? 'Check for updates' : 'Open a mock update flow for testing'} style={{ marginTop: '4px' }}>
-            <LuDownload size={15} />
-            <span>Check for updates</span>
-            <span className="nav__badge" style={{ fontSize: '10px', opacity: 0.5 }}>v{appVersion}</span>
-          </button>
-        </div>
-      </aside>
-
-      <main className="main">
-        <div className="topbar">
-          <div className="search">
-            <LuSearch size={16} className="search__icon" />
-            <input
-              type="text"
-              placeholder="Search wallpapers..."
-              className="search__input"
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              aria-label="Search wallpapers"
-            />
-            {search && (
-              <button className="search__clear" onClick={() => setSearch('')} aria-label="Clear search">
-                <LuX size={14} />
-              </button>
-            )}
-          </div>
-          <div className="topbar__right">
-            {category.startsWith('Local:') && (
-              selectionMode ? (
-                <>
-                  <button className="topbar__btn" onClick={() => { setSelectionMode(false); setSelectedWallpapers([]); }}>Cancel</button>
-                  <button className="topbar__btn topbar__btn--danger" onClick={handleBulkDelete} disabled={selectedWallpapers.length === 0}>
-                    <LuTrash size={15} /> Delete ({selectedWallpapers.length})
+                <div className="shelf__import">
+                  <button className="btn btn--small" onClick={() => importFolder().then((ok) => ok && setKind(IMPORTED))}>
+                    <LuFolderInput size={14} /> Import from Lively
                   </button>
-                </>
-              ) : (
-                <button className="topbar__btn" onClick={() => setSelectionMode(true)}>
-                  <LuMousePointerClick size={15} /> Select
-                </button>
-              )
+                  <button className="btn btn--small" onClick={() => importZip().then((ok) => ok && setKind(IMPORTED))}>
+                    <LuFileArchive size={14} /> Import a zip
+                  </button>
+                </div>
+                <p className="note">
+                  Community wallpapers belong to their authors and download when you first open them. None can reach your files or the
+                  internet.
+                </p>
+              </div>
             )}
-            <div className="topbar__count" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              {category !== 'All' && (
-                <>
-                  <span style={{ fontWeight: 600 }}>{category}</span>
-                  <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'currentColor', opacity: 0.4 }} />
-                </>
-              )}
-              <span style={{ opacity: 0.75 }}>{filtered.length} wallpaper{filtered.length !== 1 ? 's' : ''}</span>
-            </div>
+            {catalogStatus === 'error' && view !== 'lively' && !view.startsWith('folder:') && visible.length > 0 && (
+              <div className="notice" role="status">
+                <span>Couldn't reach the online collection. Check your internet connection.</span>
+                <button className="btn btn--small" onClick={retry}>
+                  Try again
+                </button>
+              </div>
+            )}
+            {visible.length > 0 ? (
+              <div className="grid">
+                {visible.slice(0, limit).map((w) => (
+                  <WallpaperCard
+                    key={w.path}
+                    wallpaper={w}
+                    favorite={favorites.has(w.path)}
+                    setting={busy?.path === w.path}
+                    selecting={selection !== null}
+                    selected={selection?.has(w.path) ?? false}
+                    actions={actions}
+                  />
+                ))}
+                {visible.length > limit && <div key={limit} ref={sentinel} className="grid__more" />}
+              </div>
+            ) : catalogStatus === 'error' && !view.startsWith('folder:') ? (
+              <div className="empty">
+                <h2>Couldn't reach the collection</h2>
+                <p>Check your internet connection, then try again. Your own folders still work offline.</p>
+                <button className="btn btn--primary" onClick={retry}>
+                  Try again
+                </button>
+              </div>
+            ) : loading ? (
+              <div className="empty">
+                <PixelLoader label="Loading wallpapers" />
+              </div>
+            ) : (
+              <div className="empty">
+                <h2>{emptyTitle}</h2>
+                <p>{emptyHint}</p>
+              </div>
+            )}
           </div>
-        </div>
+        </main>
 
-        <div ref={galleryRef} className="gallery" style={{ position: 'relative' }}>
-          {displayedWallpapers.map((w) => (
-            <WallpaperCard
-              key={w.realPath || w.path}
-              wallpaper={w}
-              onSetWallpaper={handleSetWallpaper}
-              onPreview={handlePreview}
-              onDownload={handleDownload}
-              setting={settingWallpaper === w.path}
-              selectionMode={selectionMode}
-              isSelected={selectedWallpapers.includes(w.path)}
-              onToggleSelect={toggleSelection}
-              onDelete={handleDeleteLocal}
-              isFavorite={favorites.includes(w.path)}
-              onToggleFavorite={toggleFavorite}
-            />
-          ))}
-          {filtered.length > displayCount && (
-            <div key={`${category}-${deferredSearch}`} ref={loaderRef} style={{ width: '100%', height: '40px', gridColumn: '1 / -1', contentVisibility: 'auto' }} />
-          )}
-        </div>
-        <AnimatePresence mode="wait">
+        <AnimatePresence>
           {preview && (
-            <Lightbox
+            <Preview
+              key="preview"
               wallpaper={preview}
+              favorite={favorites.has(preview.path)}
+              busy={busy?.path === preview.path ? busy.target : null}
               onClose={() => setPreview(null)}
-              onSetWallpaper={handleSetWallpaper}
-              onSetLockScreen={handleSetLockScreen}
-              onDownload={handleDownload}
-              setting={settingWallpaper === preview?.path}
-              settingLock={settingLockScreen === preview?.path}
-              onNext={handleNext}
-              onPrev={handlePrev}
-              hasNext={hasNext}
-              hasPrev={hasPrev}
+              onNext={step(1)}
+              onPrevious={step(-1)}
+              actions={actions}
             />
           )}
-        </AnimatePresence>
-      </main>
-
-      
-      
-      <ConfirmModal 
-        show={confirmState.show}
-        title={confirmState.title}
-        message={confirmState.message}
-        onConfirm={() => {
-          setConfirmState(s => ({ ...s, show: false }));
-          if (confirmState.resolve) confirmState.resolve(true);
-        }}
-        onCancel={() => {
-          setConfirmState(s => ({ ...s, show: false }));
-          if (confirmState.resolve) confirmState.resolve(false);
-        }}
-      />
-
-      <div className="toasts" aria-live="polite" aria-label="Notifications">
-        <AnimatePresence mode="wait">
-          {toast && (
-            <Toast key={toast.id} message={toast.message} type={toast.type} />
+          {settingsOpen && (
+            <Settings
+              key="settings"
+              theme={theme}
+              setTheme={changeTheme}
+              animations={animations}
+              setAnimations={setAnimations}
+              rotate={rotate}
+              rotateViews={views}
+              downloadFolder={downloadFolder}
+              onPickDownloadFolder={() => pickFolder(setDownloadFolder)}
+              onClearDownloadFolder={() => setDownloadFolder('')}
+              offline={offline}
+              onCheckUpdates={() => updater.checkNow()}
+              notify={notify}
+              onClose={() => setSettingsOpen(false)}
+            />
+          )}
+          {confirm && <ConfirmDialog key="confirm" {...confirm} onCancel={() => setConfirm(null)} />}
+          {updater.status.state !== 'idle' && (
+            <UpdateDialog key="update" status={updater.status} onInstall={updater.install} onClose={updater.dismiss} />
           )}
         </AnimatePresence>
-      </div>
 
-      <UpdateModal
-        show={updateModal.show}
-        state={updateModal.state}
-        version={updateModal.version}
-        progress={updateModal.progress}
-        errorMsg={updateModal.error}
-        onClose={closeUpdateModal}
-        onInstall={handleInstallUpdate}
-      />
-    </div>
+        <Toast toast={toast} />
+        <AnimatePresence>
+          {(loading || !introDone) && !hasScene(theme) && !scene && <Splash key="splash" />}
+        </AnimatePresence>
+        {animations && hasScene(theme) && <ClickEffects theme={theme} />}
+        {scene && (
+          <ThemeScene
+            {...scene}
+            waiting={scene.startup && loading}
+            animate={animations}
+            onCovered={() => scene.next && setTheme(scene.next)}
+            onDone={() => setScene(null)}
+          />
+        )}
+      </div>
+    </MotionConfig>
   );
 }
-
-
-
-

@@ -1,154 +1,142 @@
-<div align="center">
-  <img src="cozypixels-banner.png" width="100%" alt="CozyPixels Banner">
+<p align="center">
+  <img src="docs/images/banner.webp" alt="CozyPixels: still and living wallpapers for your desktop and browser" width="100%">
+</p>
 
-  <h1>CozyPixels</h1>
-  <p><strong>A curated collection of minimalist, serene, and high-resolution wallpapers.</strong></p>
-  
-  <p>
-    <a href="https://cozypixels.eu.org/"><strong>Visit the Website -></strong></a>
-  </p>
-</div>
+<p align="center">
+  <a href="https://github.com/yadavnikhil03/CozyPixels/releases/latest"><img src="https://img.shields.io/github/v/release/yadavnikhil03/CozyPixels?label=download&color=ffa45c" alt="Latest release"></a>
+  <a href="https://github.com/yadavnikhil03/CozyPixels/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/yadavnikhil03/CozyPixels/ci.yml?branch=main&label=checks" alt="Checks"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/yadavnikhil03/CozyPixels?color=8a7bd8" alt="License"></a>
+</p>
 
-<hr />
+<p align="center">
+  <a href="https://github.com/yadavnikhil03/CozyPixels/releases/latest"><b>Download the app</b></a>
+  &nbsp;·&nbsp; <a href="https://cozy-pixels.vercel.app/"><b>Browse the website</b></a>
+  &nbsp;·&nbsp; <a href="#browser-extension"><b>Get the extension</b></a>
+  &nbsp;·&nbsp; <a href="CHANGELOG.md"><b>What's new</b></a>
+</p>
 
-## About The Project
-CozyPixels started as a collection of beautiful wallpapers and turned into a dedicated website, a browser extension, and a native desktop app. The goal is to provide a clean, distraction-free environment for your workspace. 
+CozyPixels is a hand-picked collection of more than 1,300 wallpapers, and three free, open-source ways to enjoy them: a desktop app, a new-tab extension and a website.
 
-- **Focus Mode**: Open any wallpaper in full-screen to remove distractions.
-- **Wallpaper discovery**: Browse curated collections and preview wallpapers before downloading.
-- **Desktop and browser apps**: Keep a rotating wallpaper on your desktop or new-tab page.
-- **Sanctuary Mode**: Use a Pomodoro-style focus timer with optional ambient audio.
+## Desktop app
 
-## Desktop App & Browser Extension
-We built native desktop and browser apps to integrate these wallpapers directly into your daily workflow.
+<img src="docs/images/library.webp" alt="The CozyPixels library with today's pick and a grid of wallpapers" width="100%">
 
-### Desktop App (Windows, macOS, Linux)
-The standalone desktop app gives you a beautiful native experience to manage and set wallpapers on your computer across multiple platforms.
-- Add local folders or fetch ultra-high resolution images directly from the web.
-- Automatically changes your desktop wallpaper on a customizable timer.
-- Runs silently in the system tray.
+- **Search and set.** Find a wallpaper by name, collection or author, preview it full screen and set it with one click. On Windows you can set the lock screen too.
+- **Live wallpapers.** Play GIF, MP4, WebM and interactive web wallpapers behind your desktop icons.
+- **Your own folders.** Add folders from your computer and use them next to the collection.
+- **Fresh by itself.** Change the wallpaper on a timer, from all wallpapers or one collection.
+- **Five themes.** Light, Dark, Doomsday, Spider-Man and Iron Man.
+- **Stays out of the way.** It lives in the system tray, can start at login, and updates from inside the app.
 
-**[Download the App](https://github.com/yadavnikhil03/CozyPixels/releases/latest)**
+### Lively community wallpapers
 
-> **Note for Windows Users:** Because CozyPixels is a new indie app without a paid EV certificate, Windows SmartScreen might show a warning when you run the installer. Click **More info -> Run anyway** to safely install the app.
+<img src="docs/images/lively.webp" alt="The Lively community section with interactive wallpapers" width="100%">
 
-### Browser Extension (Cozy Engine)
-We also built a Chrome extension that replaces your new tab page with a rotating cozy wallpaper. 
-- Automatically changes wallpapers based on a timer you set.
-- Caches images offline so they load instantly without any network delay.
+The app includes 100 interactive wallpapers: 88 openly licensed ones by the [Lively Wallpaper](https://github.com/lively-community/lively) community and other authors, and 12 of our own. There are moving planets, falling snow, clocks and more. Many react to your mouse, and most can be customized.
 
-### Installation
-1. Go to [CozyPixels](https://cozypixels.eu.org/).
-2. Click **"Install Extension"** to download the extension package.
-3. Open `chrome://extensions` in your browser.
-4. Turn on **Developer mode**.
-5. Click **Load unpacked** and select the folder you extracted.
+<img src="docs/images/customize.webp" alt="Customizing the Snow wallpaper while it runs" width="100%">
 
-### Local Development
-The website is a static Astro app and serves its catalog from `frontend/public/wallpapers.json`; it does not require the API server to run.
+Already use Lively? Choose **Import from Lively** and pick your library or one wallpaper folder, or import a zip file.
+
+Each wallpaper downloads the first time you open it and is checked against the version we reviewed. It then runs in a sandbox, without access to your files or the internet. Wallpapers that need sound or system information aren't included. Every author and license is listed in the [credits](desktop/lively/CREDITS.md).
+
+### Install
+
+Get the file for your system from the [latest release](https://github.com/yadavnikhil03/CozyPixels/releases/latest).
+
+| System | File | Live wallpapers |
+| --- | --- | --- |
+| Windows 10 and 11 | `…-setup.exe` | Yes |
+| macOS | `…universal.dmg` | Experimental |
+| Linux | `.AppImage`, `.deb` or `.rpm` | Experimental |
+
+**Windows says it protected your PC?** The installer has no paid certificate yet, so SmartScreen doesn't know it. Choose **More info**, then **Run anyway**.
+
+## Browser extension
+
+Cozy Engine shows a wallpaper on every new tab, changes it on a timer and keeps images offline so tabs open instantly.
+
+1. On the [website](https://cozy-pixels.vercel.app/), choose **Download the extension** and unzip the download.
+2. Open `chrome://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the unzipped folder.
+
+## Website
+
+Try our own live wallpapers in your browser, and browse and download the whole collection, at [cozy-pixels.vercel.app](https://cozy-pixels.vercel.app/). The focus timer runs a 25-minute session over any of them, with optional rain.
+
+## Development
+
+You need [Node.js](https://nodejs.org/) 22 or newer. The desktop app also needs [Rust](https://rustup.rs/), and on Windows the Visual Studio Build Tools with **Desktop development with C++**. Reopen your terminal after installing them. If you see `program not found` for `cargo`, Rust is missing.
 
 ```bash
+# Desktop app
+cd desktop
+npm install
+npm run tauri dev
+
+# Website, at http://localhost:4321
 cd frontend
 npm install
 npm run dev
 ```
 
-Astro serves the site at `http://localhost:4321` by default. To rebuild the wallpaper catalog after adding or moving images:
+| Folder | What it holds |
+| --- | --- |
+| `desktop/` | Desktop app: React interface, Rust backend (Tauri) and the list of Lively wallpapers |
+| `frontend/` | Astro website, and the wallpapers in `public/` |
+| `thumbs/` | Small copies of the wallpapers for the app's gallery (generated) |
+| `extension/` | Cozy Engine, the new-tab extension |
+| `backend/` | Optional API, and the tools that build the catalog, thumbnails and artwork |
+| `scripts/` | Checks and release helpers |
+
+### Checks
+
+CI runs these on every pull request, with the Rust parts on Windows, macOS and Linux:
 
 ```bash
-node backend/generate.js
+node scripts/check-assets.mjs
+npm --prefix backend test
+npm --prefix frontend run lint && npm --prefix frontend run build
+npm --prefix desktop test && npm --prefix desktop run build
+cd desktop/src-tauri && cargo check    # or cargo test on macOS and Linux
 ```
 
-The optional API server runs separately on port `3001`:
+### Add wallpapers
 
-```bash
-cd backend
-npm install
-npm run dev
-```
+1. Put the image in the right folder in `frontend/public/`. To show one image in several collections, keep one file and list its path in `backend/shared-wallpapers.json`.
+2. Update the catalog, thumbnails and sitemap, then check the result:
 
-### Wallpaper storage and optimization
+   ```bash
+   npm --prefix backend install
+   npm --prefix backend run optimize:wallpapers    # optional: converts large images to WebP, up to 4K
+   npm --prefix backend run catalog
+   node scripts/check-assets.mjs
+   ```
 
-The original wallpaper collection is served through jsDelivr from this repository.
-Vercel excludes local wallpaper folders from its deployment; the app keeps the
-catalog and loads the images from the CDN. To prepare a high-quality, 4K-capped
-WebP conversion while preserving embedded attribution metadata:
+The apps load wallpapers through jsDelivr from the `main` branch, so new ones appear without an app update.
 
-```bash
-npm --prefix backend install
-npm --prefix backend run optimize:wallpapers -- --dry-run
-npm --prefix backend run optimize:wallpapers
-```
+To add a community wallpaper, list its repository, commit and folder in `desktop/lively/sources.json`. Our own are in `desktop/lively/originals/`. Then run `node backend/lively.js <folder for checkouts> [folder with <id>.png screenshots]`, which updates the app and the website. Only add wallpapers whose license allows sharing.
 
-The optimizer keeps animated GIFs and video files unchanged. It retains
-IPTC-tagged PNGs, images whose metadata cannot be preserved, and images that
-trigger decoder warnings without modifying them. Review those warnings before
-publishing. After converting the image collection, publish the changes before
-releasing a desktop-app update. Older desktop releases use a pinned catalog URL
-and will need to be updated after the asset-history migration.
+### Release the desktop app
 
-## Collections
-We feature wallpapers based on popular developer themes:
-- **Catppuccin**: Warm, latte-inspired pastels.
-- **Nord**: Arctic, cool north-bluish tones.
-- **One Dark**: The classic, comfortable dark theme.
+1. Set the new version with `npm version <version> --no-git-tag-version` in `desktop/`, and in `desktop/src-tauri/Cargo.toml`.
+2. Add a section for it to `CHANGELOG.md`. The app shows these notes in its update window.
+3. Merge to `main`, then push a tag such as `app-v1.8.0`.
 
----
+The release workflow runs all checks and builds for Windows, macOS and Linux. It publishes only when every build is complete and signed, so people never get half an update. It needs the repository secrets `TAURI_PRIVATE_KEY` and `TAURI_KEY_PASSWORD`.
 
-## Contributing 🚀
+## Contributing
 
-We welcome contributions of all kinds! Whether you are fixing a bug, adding new wallpapers, improving the desktop app, or making the extension cooler, your help is highly appreciated.
+Fixes, wallpapers and ideas are all welcome. Fork the repository, make your change on a branch, run the checks above and open a pull request to `main`. For anything large, [open an issue](https://github.com/yadavnikhil03/CozyPixels/issues) first so we can talk it through.
 
-### How to Contribute:
-1. **Fork the Repository**: Click the **Fork** button at the top right of this page.
-2. **Add Wallpapers**:
-   * Place your high-res wallpapers inside the correct subfolder in `frontend/public/` (e.g. `Catppuccin`, `Nord`, or `One Dark`).
-   * Run the indexer script to auto-generate the catalog:
-     ```bash
-     cd backend
-     node generate.js
-     node generate-sitemap.js
-     ```
-3. **Desktop & Extension Enhancements**:
-   * Navigate to `/desktop` or `/extension` folders.
-   * **Important for Desktop**: The desktop app uses a Tauri backend, which requires [Rust](https://rustup.rs/) to be installed. After installing Rust, make sure to restart your terminal.
-   * Run the desktop app locally:
-     ```bash
-     cd desktop
-     npm install
-     npm run tauri dev
-     ```
-   * Follow the existing coding style and test your changes locally.
-4. **Submit a Pull Request (PR)**: Create a branch, commit your changes, push to your fork, and submit a PR to `main`!
+## Credits
 
-Feel free to check out the open issues or create a new one to start discussing features!
+CozyPixels began with the wallpaper collection curated by **[SleepyCatHey](https://github.com/SleepyCatHey)** in [SleepyCatHey/CozyPixels](https://github.com/SleepyCatHey/CozyPixels). [Michael Scopic](https://github.com/michaelScopic/) collected and organized many of the other categories.
 
----
+- **Wallpapers:** [walls-catppuccin-mocha](https://github.com/orangci/walls-catppuccin-mocha) by orangci, [nordic-wallpapers](https://github.com/linuxdotexe/nordic-wallpapers) by linuxdotexe, [onedark-wallpapers](https://github.com/Narmis-E/onedark-wallpapers) by Narmis-E, [r/unixporn](https://www.reddit.com/r/unixporn), [r/wallpaper](https://www.reddit.com/r/wallpaper), and artists on X and Pinterest
+- **Color themes:** [Catppuccin](https://catppuccin.com), [Nord](https://www.nordtheme.com) and [One Dark](https://github.com/one-dark)
+- **Interactive wallpapers:** the [Lively Wallpaper](https://github.com/lively-community/lively) community, partly through [Lively-Wallpapers](https://github.com/Ringmast4r/Lively-Wallpapers), and [Vanta.js](https://www.vantajs.com). See the [full list of authors](desktop/lively/CREDITS.md).
 
-## Acknowledgements & Credits
+**Artists:** if your work is here without credit, contact [@yadavnikhil03](https://github.com/yadavnikhil03). We'll gladly credit you or remove it.
 
-This project was heavily inspired by and built around the incredible original wallpaper collection curated by **[SleepyCatHey](https://github.com/SleepyCatHey)**. 
-- Original Repository: **[SleepyCatHey/CozyPixels](https://github.com/SleepyCatHey/CozyPixels)**
-
-Big thanks to the communities that created these aesthetics:
-- [Catppuccin Community](https://catppuccin.com)
-- [Nord Theme](https://www.nordtheme.com)
-- [One Dark Theme](https://github.com/one-dark)
-
-And massive credit to the original wallpaper repositories and sources:
-- [Catppuccin wallpaper repo](https://github.com/orangci/walls-catppuccin-mocha) (by orangci)
-- [Nord wallpaper repo](https://github.com/linuxdotexe/nordic-wallpapers) (by linuxdotexe)
-- [One Dark wallpaper repo](https://github.com/Narmis-E/onedark-wallpapers) (by Narmis-E)
-- [r/unixporn](https://www.reddit.com/r/unixporn) and [r/wallpaper](https://www.reddit.com/r/wallpaper)
-- And all the talented artists on X and Pinterest.
-
-**Additional collection credit:** [Michael Scopic](https://github.com/michaelScopic/) collected and organized the additional wallpaper categories imported into CozyPixels.
-
-**Note to Artists:** If you recognize your artwork here and it isn't credited, please reach out to `@yadavnikhil03` or the original curator. We're happy to add your profile or remove the artwork upon request.
-
----
-
-<div align="center">
-  <p>Built by <a href="https://github.com/yadavnikhil03">@yadavnikhil03</a></p>
-  <p>(c) 2026 CozyPixels</p>
-</div>
+The code is available under the [license in this repository](LICENSE). Wallpapers belong to their creators. CozyPixels is not affiliated with Lively Wallpaper or Marvel.

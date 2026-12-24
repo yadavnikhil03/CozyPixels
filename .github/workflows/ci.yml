@@ -1,0 +1,76 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  # The release workflow runs the same checks before it builds anything.
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  web:
+    name: Website, API, catalog and extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Check catalog and referenced assets
+        run: node scripts/check-assets.mjs
+      - name: Check that versions and changelog agree
+        run: node scripts/release-notes.mjs
+      - name: Check extension syntax
+        run: for f in extension/*.js; do node --check "$f"; done
+      - name: Test API and scripts
+        run: npm --prefix backend ci && npm --prefix backend test && node --test scripts/*.test.mjs
+      - name: Lint and build website
+        working-directory: frontend
+        run: npm install && npm run lint && npm run build
+
+  interface:
+    name: Desktop interface
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Test and build
+        working-directory: desktop
+        run: npm ci && npm test && npm run build
+
+  backend:
+    name: Desktop backend (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # On Windows the test program lacks the app manifest and cannot start, so it is only checked.
+          - { os: windows-latest, command: check }
+          - { os: macos-latest, command: test }
+          - { os: ubuntu-22.04, command: test }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Compile and test
+        shell: bash
+        run: mkdir -p desktop/dist && cd desktop/src-tauri && cargo ${{ matrix.command }}

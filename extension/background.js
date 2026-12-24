@@ -88,6 +88,7 @@ async function rotateWallpaper() {
 
     try {
       const imgResponse = await fetch(wallpaperUrl);
+      if (!imgResponse.ok) throw new Error(`HTTP ${imgResponse.status}`);
       const blob = await imgResponse.blob();
       const buffer = await blob.arrayBuffer();
       const base64 = arrayBufferToBase64(buffer);
@@ -115,30 +116,9 @@ async function rotateWallpaper() {
   }
 }
 
-// Security: Restrict allowed messaging origins for runtime events
-const SECURE_ORIGINS = [
-  'https://cozy-pixels.vercel.app',
-  'https://cozy-pixels.eu.org',
-  'https://cdn.jsdelivr.net'
-];
-
 chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-  // Security validation: Verify message origin if sender is web page
-  if (sender.tab && sender.tab.url) {
-    try {
-      const tabUrl = new URL(sender.tab.url);
-      const origin = tabUrl.origin;
-      const isLocalhost = tabUrl.hostname === 'localhost' || tabUrl.hostname === '127.0.0.1';
-
-      if (!SECURE_ORIGINS.includes(origin) && !isLocalhost) {
-        console.warn('Blocked runtime message from untrusted origin:', origin);
-        return false;
-      }
-    } catch (e) {
-      console.error('Failed to parse sender URL:', e);
-      return false;
-    }
-  }
+  // Only the extension's own pages (new tab and popup) may control it.
+  if (sender.id !== chrome.runtime.id) return false;
 
   if (request.action === "triggerRotation") {
     rotateWallpaper().then(() => sendResponse({ success: true }));

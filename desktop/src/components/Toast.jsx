@@ -1,28 +1,31 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { LuCheck, LuX, LuMonitor, LuRefreshCw, LuInfo } from 'react-icons/lu';
+import { AnimatePresence, motion } from 'motion/react';
+import { LuCheck, LuTriangleAlert } from 'react-icons/lu';
+import { PixelLoader } from './Brand.jsx';
 
-export const Toast = ({ message, type }) => {
-  const iconMap = {
-    success: { icon: LuCheck, color: '#30D158' },
-    error: { icon: LuX, color: '#FF453A' },
-    info: { icon: LuInfo, color: '#0A84FF' },
-    wallpaper: { icon: LuMonitor, color: '#5E5CE6' },
-    rotate: { icon: LuRefreshCw, color: '#0A84FF' },
-  };
-  const { icon: Icon, color } = iconMap[type] || iconMap.success;
-  return (
-    <motion.div
-      className="toast"
-      initial={{ opacity: 0, y: 24, scale: 0.95 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      exit={{ opacity: 0, y: -8, scale: 0.95 }}
-      transition={{ type: 'spring', damping: 24, stiffness: 300, mass: 0.9 }}
-    >
-      <div className="toast__icon" style={{ background: color }}>
-        <Icon size={16} />
-      </div>
-      <span className="toast__msg">{message}</span>
-    </motion.div>
-  );
+const ICONS = {
+  success: <LuCheck size={16} />,
+  error: <LuTriangleAlert size={16} />,
+  busy: <PixelLoader />,
 };
+
+export function Toast({ toast }) {
+  return (
+    <div className="toasts" aria-live="polite">
+      <AnimatePresence mode="popLayout">
+        {toast && (
+          <motion.div
+            key={toast.id}
+            className={`toast toast--${toast.type}`}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 8 }}
+            transition={{ duration: 0.2 }}
+          >
+            {ICONS[toast.type]}
+            <span>{toast.message}</span>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

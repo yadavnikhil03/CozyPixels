@@ -17,7 +17,7 @@ app.use(helmet({
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https://cdn.jsdelivr.net", "https://raw.githubusercontent.com", "https://cozy-pixels.onrender.com"],
       mediaSrc: ["'self'", "https://cdn.jsdelivr.net", "https://raw.githubusercontent.com", "https://cozy-pixels.onrender.com"],
-      connectSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cozypixels.eu.org", "https://cozy-pixels.onrender.com"]
+      connectSrc: ["'self'", "https://cdn.jsdelivr.net", "https://cozy-pixels.vercel.app", "https://cozy-pixels.onrender.com"]
     }
   },
   crossOriginResourcePolicy: { policy: "cross-origin" }
@@ -40,7 +40,6 @@ app.use('/api/', apiLimiter);
 // Security: Restrict CORS to trusted origins only
 const allowedOrigins = [
   'https://cozy-pixels.vercel.app',
-  'https://cozypixels.eu.org',
   'http://localhost:3000',
   'http://localhost:4321',
   'http://localhost:5176',

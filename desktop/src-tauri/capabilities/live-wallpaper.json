@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "live-wallpaper",
+  "description": "The desktop player only needs to receive events",
+  "windows": ["live-wallpaper"],
+  "permissions": ["core:event:default"]
+}

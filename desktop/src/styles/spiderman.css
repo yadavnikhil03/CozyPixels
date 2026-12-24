@@ -1,0 +1,140 @@
+/*
+ * Spider-Man: the sidebar is the suit, red with raised black webbing. The rest is the city
+ * at night, in the suit's blue. White is kept for webs and the lenses.
+ */
+[data-theme='spiderman'] {
+  color-scheme: dark;
+  --bg: #060914;
+  --surface: #0d1426;
+  --raised: #182440;
+  --line: rgb(150 184 255 / 0.14);
+  --hover: rgb(150 184 255 / 0.09);
+  --text: #f2f5fd;
+  --muted: #9aa8c7;
+  --accent: #ea2a3a;
+  --on-accent: #ffffff;
+  --danger: #ff9d5c;
+  --on-danger: #2c1000;
+  --shadow: 0 24px 60px rgb(0 2 12 / 0.75);
+}
+
+[data-theme='spiderman'] :is(.brand span, .topbar h1, .hero h2, .sheet__header h2, .dialog h2, .empty h2), .scene[data-scene='spiderman'] .splash__title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;
+}
+[data-theme='spiderman'] .brand span { font-size: 26px; line-height: 1; }
+[data-theme='spiderman'] .topbar h1 { font-size: 32px; }
+[data-theme='spiderman'] .hero h2 { font-size: 48px; line-height: 0.98; }
+[data-theme='spiderman'] :is(.sheet__header h2, .dialog h2, .empty h2) { font-size: 29px; line-height: 1.15; }
+
+/* The suit */
+[data-theme='spiderman'] .sidebar {
+  position: relative;
+  isolation: isolate;
+  border-right: 0;
+  box-shadow: 1px 0 #000, 3px 0 #12375e;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 0.3), transparent 28% 70%, rgb(0 0 0 / 0.42)),
+    linear-gradient(#a10d1c, #6e060e 34%, #430409);
+}
+[data-theme='spiderman'] .sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/suit.svg') top / 248px auto no-repeat;
+  opacity: 0.52;
+}
+[data-theme='spiderman'] .nav { padding-left: 24px; }
+[data-theme='spiderman'] .nav__item { color: #ffe9e7; border-radius: 6px; }
+[data-theme='spiderman'] .nav__item:hover { background: rgb(0 0 0 / 0.26); color: #fff; }
+[data-theme='spiderman'] :is(.nav__heading, .nav__count) { color: #f6c6c3; }
+[data-theme='spiderman'] .nav__item[aria-current] { background: linear-gradient(#164a80, #0e3460); color: #fff; box-shadow: 0 1px 0 rgb(255 255 255 / 0.16) inset, 0 4px 12px rgb(0 0 0 / 0.35); }
+[data-theme='spiderman'] .nav__item[aria-current] :is(svg, .nav__count) { color: #fff; }
+[data-theme='spiderman'] .sidebar__footer { border-top-color: rgb(0 0 0 / 0.45); }
+[data-theme='spiderman'] .now { background: rgb(20 2 5 / 0.72); }
+[data-theme='spiderman'] .now__text > span { color: #f0bfbc; }
+[data-theme='spiderman'] .now__dot { background: #fff; border-radius: 50%; }
+
+/* The spider and its thread */
+[data-theme='spiderman'] .nav__marker::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  bottom: 24px;
+  width: 1px;
+  height: 1600px;
+  background: linear-gradient(transparent, #fff 1540px);
+}
+.spider { position: absolute; left: 1px; top: 7px; width: 21px; height: 20px; color: #fff; filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.8)); transform-origin: 50% -30px; animation: sway 3.4s ease-in-out infinite alternate; }
+@keyframes sway { from { rotate: -7deg; } to { rotate: 7deg; } }
+
+/* City glow */
+[data-theme='spiderman'] .main {
+  background:
+    radial-gradient(60% 40% at 85% -6%, rgb(28 92 158 / 0.42), transparent),
+    radial-gradient(40% 30% at 20% 104%, rgb(190 24 40 / 0.2), transparent),
+    var(--bg);
+}
+[data-theme='spiderman'] :is(.btn--primary, .btn--primary:hover:not(:disabled), .card__btn--set) {
+  color: #fff;
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.5) 50%, transparent 62%) 120% 0 / 220% 100% no-repeat,
+    linear-gradient(#e02435, #b80f20);
+}
+[data-theme='spiderman'] :is(.btn--primary, .card__btn--set):hover:not(:disabled) { animation: shine 0.6s var(--ease); }
+[data-theme='spiderman'] .btn:active:not(:disabled) { transform: scale(0.95); }
+[data-theme='spiderman'] :is(.btn--glass, .btn--glass:hover:not(:disabled), .preview__nav) { background: rgb(8 16 34 / 0.68); }
+[data-theme='spiderman'] .hero { border-radius: 14px; background: #0d1a30; }
+[data-theme='spiderman'] .hero::after { background: linear-gradient(75deg, rgb(4 8 20 / 0.9), rgb(4 8 20 / 0.3) 48%, transparent 72%); }
+
+/* A web is spun in the corner of the card you point at */
+[data-theme='spiderman'] .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: url('../assets/corner-web.svg') top right / 128px no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line);
+  clip-path: circle(0 at 100% 0);
+  transition: clip-path 0.28s ease-in;
+}
+[data-theme='spiderman'] .card:is(:hover, :focus-within)::after {
+  clip-path: circle(150% at 100% 0);
+  box-shadow: inset 0 0 0 2px var(--accent);
+  transition: clip-path 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-theme='spiderman'] .card__fav { z-index: 1; background: rgb(6 9 20 / 0.72); }
+[data-theme='spiderman'] .card__fav[aria-pressed='true'] { color: #ff5361; }
+
+[data-theme='spiderman'] .sheet { background: url('../assets/corner-web.svg') top right / 230px no-repeat, var(--surface); box-shadow: -3px 0 #b80f20, var(--shadow); }
+[data-theme='spiderman'] .sheet__header .icon-btn { background: var(--raised); color: #fff; }
+[data-theme='spiderman'] .scrim { background: rgb(2 4 12 / 0.68); }
+
+/* Switch: a lens that widens when on and narrows when off */
+[data-theme='spiderman'] .switch { background: #22304e; }
+[data-theme='spiderman'] .switch::after {
+  border-radius: 50% 12% 50% 50%;
+  background: linear-gradient(135deg, #fff, #c3d3e6);
+  box-shadow: 0 0 0 2px #0a0708;
+  scale: 1 0.55;
+  transition: transform 0.25s var(--ease), scale 0.25s 0.1s cubic-bezier(0.3, 1.8, 0.5, 1);
+}
+[data-theme='spiderman'] .switch[aria-checked='true'] { background: linear-gradient(#e02435, #b80f20); }
+[data-theme='spiderman'] .switch[aria-checked='true']::after { scale: 1; }
+
+/* Loader: three weights swinging on threads */
+:is([data-theme='spiderman'], [data-scene='spiderman']) .pixels { gap: 5px; height: 18px; align-items: flex-start; color: #fff; }
+:is([data-theme='spiderman'], [data-scene='spiderman']) .pixels i {
+  width: 5px;
+  height: 18px;
+  background: radial-gradient(circle at 50% 15px, currentColor 2.5px, transparent 3px), linear-gradient(currentColor, currentColor) 50% 0 / 1px 13px no-repeat;
+  transform-origin: 50% 0;
+  animation: swing 0.9s ease-in-out infinite alternate;
+}
+:is([data-theme='spiderman'], [data-scene='spiderman']) .pixels i:nth-child(1) { animation-delay: 0s; }
+:is([data-theme='spiderman'], [data-scene='spiderman']) .pixels i:nth-child(2) { animation-delay: -0.2s; }
+:is([data-theme='spiderman'], [data-scene='spiderman']) .pixels i:nth-child(3) { animation-delay: -0.4s; }
+@keyframes swing { from { rotate: -24deg; } to { rotate: 24deg; } }

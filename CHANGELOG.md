@@ -1,5 +1,37 @@
 # Changelog
 
+## [1.8.0] - 2026-12-25
+
+### Added
+
+- **Lively community** section with 100 interactive wallpapers: 88 openly licensed ones by the Lively Wallpaper community and other authors, and 12 made for CozyPixels. Browse them by kind, search them, preview them running, change their settings and set them like any other wallpaper. Each one names its author and license, and runs without access to your files or the internet.
+- **Import from Lively.** Bring in your Lively library, one wallpaper folder or a zip file. Web pages, videos, GIFs and pictures work.
+- New website where you can try the live wallpapers in your browser.
+- Live wallpapers follow your mouse if they support it, and pause while other windows cover every screen.
+- New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
+- New app icon, startup screen and loading animation.
+- **Doomsday**, **Spider-Man** and **Iron Man** themes, each with a full-window scene when you switch theme or start the app, plus its own click, hover and loading animations.
+- Animations switch in Settings. It is on by default, even when Windows has its own animation effects turned off.
+- **Live** section that collects every GIF and video wallpaper.
+- "Open at login" setting, which starts the app in the tray and restores your live wallpaper.
+
+### Changed
+
+- The gallery loads small copies of each wallpaper instead of the full 4K files, so scrolling is smooth and uses much less memory and data. GIFs in the gallery play when you point at them.
+- Theme effects do less work, and rest while you use another app.
+- A new version now shows a small button in the sidebar instead of a pop-up at startup. The app also looks for updates every six hours and shows what's new.
+- GIF and video wallpapers now share one renderer.
+- The app no longer downloads the whole library (about 700 MB) by itself. Turn on **Keep the library offline** in Settings if you want it.
+- Double-clicking a wallpaper no longer applies it. Use **Set as wallpaper**.
+- Identical images are stored once (94 MB less to download) and still appear in each of their collections.
+
+### Fixed
+
+- GIF wallpapers did not appear on Windows 11 24H2 and later.
+- Video wallpapers did not cover the full screen.
+- The macOS and Linux apps could not be built.
+- A file that cannot be played no longer removes the live wallpaper you already had.
+
 ## [1.6.1] - 2026-12-09
 
 ### Improved
@@ -11,6 +43,7 @@
 - **Video Wallpaper Borders:** Fixed the 16x9 border on video wallpapers by forcefully stripping `WS_CAPTION`, `WS_THICKFRAME`, and `WS_SYSMENU` from the inner `Chrome_WidgetWin` and outer WebView, and recalculating the window layout mathematically against the desktop dimensions.
 - **Renderer Cleanup Errors:** Upgraded generic Win32 `ERROR_ACCESS_DENIED` errors during wallpaper transitions (Video -> GIF, etc.). The native renderers now properly coordinate with the main thread event loop to cleanly dismantle themselves.
 - **Diagnostic Code:** Purged over 70 diagnostic lines, debugging Z-order overrides, `WS_POPUP` test surfaces, checksum validations, and GdiFlush dumps used during development, yielding a clean production renderer.
+
 ## [1.6.0] - 2026-09-11
 
 ### Improved

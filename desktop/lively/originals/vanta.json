@@ -1,0 +1,14 @@
+{
+ "birds": {"title": "Bird Flock", "category": "Scenes and weather", "settings": {"backgroundColor": ["Sky", "#1c2348"], "color1": ["First color", "#ff9a5c"], "color2": ["Second color", "#ffe0b0"], "quantity": ["Birds", 4, 1, 5], "birdSize": ["Size", 1.2, 0.5, 3], "speedLimit": ["Speed", 4, 1, 10]}},
+ "fog": {"title": "Colored Fog", "category": "Patterns and effects", "settings": {"highlightColor": ["Highlight", "#ffb27a"], "midtoneColor": ["Middle", "#c2477f"], "lowlightColor": ["Shadow", "#3a1f78"], "baseColor": ["Base", "#1a1740"], "speed": ["Speed", 1.2, 0, 4], "zoom": ["Zoom", 0.8, 0.3, 2]}},
+ "clouds": {"title": "Above the Clouds", "category": "Scenes and weather", "settings": {"skyColor": ["Sky", "#5f7fc4"], "cloudColor": ["Clouds", "#d9b8cc"], "cloudShadowColor": ["Shadows", "#2a2a5c"], "sunColor": ["Sun", "#ff9a4a"], "speed": ["Speed", 0.8, 0, 3]}},
+ "globe": {"title": "Wire Globe", "category": "Space and globes", "settings": {"backgroundColor": ["Background", "#14152e"], "color": ["Lines", "#ff8a5c"], "color2": ["Dots", "#ffe3c4"], "size": ["Size", 1, 0.5, 1.6]}},
+ "net": {"title": "Net", "category": "Patterns and effects", "settings": {"backgroundColor": ["Background", "#12142b"], "color": ["Lines", "#6fb7ff"], "points": ["Points", 11, 5, 16], "maxDistance": ["Reach", 22, 10, 30], "spacing": ["Spacing", 16, 12, 24]}},
+ "cells": {"title": "Living Cells", "category": "Patterns and effects", "settings": {"color1": ["First color", "#17355c"], "color2": ["Second color", "#f0a06a"], "size": ["Size", 1.8, 0.5, 4], "speed": ["Speed", 1, 0, 4]}},
+ "trunk": {"title": "Tree Rings", "category": "Patterns and effects", "library": "p5", "settings": {"backgroundColor": ["Background", "#1b1830"], "color": ["Lines", "#ffb27a"], "spacing": ["Spacing", 2, 0, 10], "chaos": ["Wobble", 2, 0, 6]}},
+ "topology": {"title": "Flow Lines", "category": "Patterns and effects", "library": "p5", "settings": {"backgroundColor": ["Background", "#0f1430"], "color": ["Lines", "#7fd1c7"]}},
+ "dots": {"title": "Dot Waves", "category": "Patterns and effects", "settings": {"backgroundColor": ["Background", "#15162c"], "color": ["Dots", "#ffa45c"], "color2": ["Lines", "#6a5cd0"], "size": ["Size", 3.2, 1, 8], "spacing": ["Spacing", 34, 20, 60]}},
+ "rings": {"title": "Orbit Rings", "category": "Patterns and effects", "settings": {"backgroundColor": ["Background", "#17172f"], "color": ["Rings", "#ff9a5c"]}},
+ "halo": {"title": "Halo", "category": "Space and globes", "settings": {"backgroundColor": ["Background", "#12102c"], "baseColor": ["Glow", "#2a3f9c"], "amplitudeFactor": ["Strength", 1.2, 0, 3], "size": ["Size", 1.2, 0.5, 2.5]}},
+ "ripple": {"title": "Ripple", "category": "Patterns and effects", "settings": {"color1": ["First color", "#15204a"], "color2": ["Second color", "#ff9d7a"], "ringFactor": ["Rings", 5, 1, 14], "speed": ["Speed", 0.8, 0, 3]}}
+}

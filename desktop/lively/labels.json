@@ -1,0 +1,17 @@
+{
+ "120 · 高刷": "120", "144 · 高刷": "144", "20 · 省电": "20, saves power", "30 · 平衡": "30, balanced", "60 · 流畅": "60, smooth", "90 · 高帧": "90",
+ "跟随屏幕": "Match the screen", "公转周期": "Orbit times", "太阳活动": "Solar activity", "帧率": "Pictures per second", "显示时钟": "Show clock",
+ "显示行星名称": "Show planet names", "显示轨道线": "Show orbits", "流星特效": "Meteors", "深空探测器 · 6 艘": "Space probes",
+ "真实比例：统一模拟时间": "True to life", "观赏：压缩周期差异": "Evened out", "行星卫星": "Moons", "运行速度": "Speed", "银河星野": "Milky Way",
+ "长尾彗星": "Comet", "黑洞吸积盘（艺术远景）": "Distant black hole", "鼠标交互": "React to the mouse",
+ "Альфа делений на циферблате": "Tick opacity", "Альфа стрелок на циферблате": "Hand opacity", "Альфа фона циферблата": "Dial opacity",
+ "Альфа цифр на циферблате": "Number opacity", "Внутренний радиус стрелок": "Inner radius of the hands", "Длина Минутной стрелки": "Minute hand length",
+ "Длина Минутных делений": "Minute tick length", "Длина Секундной стрелки": "Second hand length", "Длина Часовой стрелки": "Hour hand length",
+ "Длина Часовых делений": "Hour tick length", "Изображение для фона": "Background picture", "Масштаб циферблата": "Dial size",
+ "Отображать деления": "Show ticks", "Отображать цифры": "Show numbers", "Положение Цифр": "Number position", "Положение по X": "Horizontal position",
+ "Положение по Y": "Vertical position", "Размер шрифта": "Text size", "Скорость минутной стрелки": "Minute hand speed",
+ "Толщина Минутной стрелки": "Minute hand width", "Толщина Минутных делений": "Minute tick width", "Толщина Секундной стрелки": "Second hand width",
+ "Толщина Часовой стрелки": "Hour hand width", "Толщина Часовых делений": "Hour tick width", "Цвет Минутной стрелки": "Minute hand color",
+ "Цвет Секундной стрелки": "Second hand color", "Цвет Часовой стрелки": "Hour hand color", "Цвет делений на циферблате": "Tick color",
+ "Цвет циферблата": "Dial color", "Цвет цифр на циферблате": "Number color", "Шрифт": "Font"
+}

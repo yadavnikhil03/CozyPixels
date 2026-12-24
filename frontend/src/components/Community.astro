@@ -1,0 +1,29 @@
+---
+import { community } from '../lib/site.js';
+// The brightest, most different ones first in each row; every wallpaper appears once.
+const rows = [0, 1, 2, 3].map((row) => community.filter((_, i) => i % 4 === row));
+---
+<section class="wall" aria-labelledby="wall-title">
+  <div class="wrap wall__words">
+    <h2 id="wall-title">{community.length} more from people who share theirs</h2>
+    <p>Koi ponds, black holes, clocks and creatures by the Lively Wallpaper community. All openly licensed and credited. Pick one to see its author's page.</p>
+  </div>
+  <div class="wall__tilt">
+    {rows.map((row, r) => (
+      <div class="wall__row" style={`--n:${row.length};--way:${r % 2 ? 'reverse' : 'normal'}`}>
+        {[false, true].map((copy) => (
+          <ul aria-hidden={copy ? 'true' : undefined}>
+            {row.map((w) => (
+              <li>
+                <a href={w.source} tabindex={copy ? -1 : undefined}>
+                  <img src={`/live/${w.id}.webp`} alt="" loading="lazy" decoding="async" width="480" height="300" />
+                  <span><strong>{w.title}</strong> by {w.author}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    ))}
+  </div>
+</section>
