@@ -75,6 +75,13 @@ export const DiagnosticsModal = ({ show, data, loading, onClose, onRefresh, onRe
                       Win11 Raised Desktop ({data.host_window_class || 'Progman'})
                     </span>
                   )}
+                  {data.power_state && (
+                    <span style={{ fontSize: '11px', opacity: 0.78 }}>
+                      Power: {data.power_state.profile} · {data.power_state.ac_connected === false ? `Battery${data.power_state.battery_percent != null ? ` ${data.power_state.battery_percent}%` : ''}` : 'AC'}
+                      {data.power_state.fullscreen_active ? ' · Fullscreen' : ''}
+                      {data.power_state.effective_paused ? ` · Paused (${data.power_state.pause_reason || 'policy'})` : ''}
+                    </span>
+                  )}
                 </div>
               )}
 

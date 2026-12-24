@@ -5,8 +5,15 @@ use std::sync::atomic::AtomicU64;
 pub static WALLPAPER_GENERATION: AtomicU64 = AtomicU64::new(0);
 
 /// Must match `app.windows[0].additionalBrowserArgs` in `tauri.conf.json` so WebView2
-/// windows sharing a user data directory disable occlusion, background throttling, and
-/// fragile DirectComposition video overlays (hybrid-GPU MPO stalls inside WorkerW).
+/// windows sharing a single User Data Directory reuse one Chromium browser/GPU process
+/// without environment-flag collisions (`ERROR_INVALID_STATE`).
+///
+/// Architectural policy isolation:
+/// - Main UI (`main`) enforces visibility suspension in-app via `.app-hidden` CSS animation
+///   pausing, paused card hover video previews, and demand-driven diagnostics reporting —
+///   avoiding the ~100–250+ MB RAM overhead of a second Chromium browser/GPU process.
+/// - Wallpaper renderer (`video_bg`) stays alive when `main` is hidden and obeys
+///   `WallpaperPowerManager` events (sleep, fullscreen, battery profiles).
 pub const WALLPAPER_BROWSER_ARGS: &str = "--autoplay-policy=no-user-gesture-required --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding --disable-direct-composition-video-overlays --disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection,CalculateNativeWinOcclusion,IntensiveWakeUpThrottling";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
@@ -131,6 +138,7 @@ pub struct WallpaperDiagnostics {
     pub wallpaper_kind: String,
     pub monitors: Vec<MonitorInfo>,
     pub video_metrics: VideoMetrics,
+    pub power_state: Option<crate::power_manager::PowerState>,
     pub issues: Vec<String>,
     pub formatted_report: String,
 }
@@ -456,6 +464,21 @@ pub fn format_diagnostics_report(d: &WallpaperDiagnostics) -> String {
     } else {
         m.video_error.as_str()
     };
+    let power_summary = if let Some(p) = &d.power_state {
+        format!(
+            "Profile: {:?}\nAC connected: {:?}\nBattery percent: {:?}\nFullscreen active: {}\nMaximized active: {}\nEffective paused: {}\nEffective target FPS: {}\nPause reason: {}",
+            p.profile,
+            p.ac_connected,
+            p.battery_percent,
+            p.fullscreen_active,
+            p.maximized_active,
+            p.effective_paused,
+            p.effective_target_fps,
+            if p.pause_reason.is_empty() { "none" } else { p.pause_reason.as_str() }
+        )
+    } else {
+        "unavailable".to_string()
+    };
     format!(
         "[COZYPIXELS LIVE WALLPAPER DIAGNOSTICS]\n\n\
 WINDOW:\n\
@@ -495,6 +518,8 @@ Recovery attempts: {}\n\
 Video error: {}\n\
 Last playing event: {}\n\
 Last waiting event: {}\n\n\
+POWER:\n\
+{}\n\n\
 GPU:\n\
 Hardware acceleration status: {}\n\
 Decoder errors: {}\n\
@@ -547,6 +572,7 @@ Continuous playback: {}",
         err_str,
         last_play,
         last_wait,
+        power_summary,
         m.hw_accel_status,
         m.decoder_errors,
         d.rendering_status,
@@ -664,6 +690,7 @@ pub fn build_diagnostics_snapshot(
         wallpaper_kind,
         monitors,
         video_metrics,
+        power_state: Some(crate::power_manager::current_power_state()),
         issues,
         formatted_report: String::new(),
     };

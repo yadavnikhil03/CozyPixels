@@ -43,13 +43,17 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
   }, [wallpaper.path]);
 
   useEffect(() => {
-    if (videoRef.current) {
-      if (isHovered) {
+    const syncPlayback = () => {
+      if (!videoRef.current) return;
+      if (isHovered && !document.hidden) {
         videoRef.current.play().catch(() => {});
       } else {
         videoRef.current.pause();
       }
-    }
+    };
+    syncPlayback();
+    document.addEventListener('visibilitychange', syncPlayback);
+    return () => document.removeEventListener('visibilitychange', syncPlayback);
   }, [isHovered]);
 
   return (

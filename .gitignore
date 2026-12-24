@@ -34,6 +34,7 @@ desktop/src-tauri/gen/
 extension/md.mdr u n s . j s o n  
  
 .agents/
+research/
 
 # Ignore all Markdown files except README.md
 *.md

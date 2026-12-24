@@ -7,43 +7,30 @@ body {
 .sidebar {
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-}
-
-[data-theme="dark"] .sidebar {
-  background: rgba(17, 17, 27, 0.6) !important;
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-[data-theme="light"] .sidebar {
-  background: rgba(255, 255, 255, 0.55) !important;
-  border-right: 1px solid rgba(28, 34, 66, 0.08);
+  background: var(--cp-sidebar-bg) !important;
+  border-right: 1px solid var(--cp-topbar-border);
 }
 
 .nav__item {
   border-radius: 12px !important;
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  transition: transform 0.24s var(--cp-motion-ease), background 0.24s var(--cp-motion-ease), color 0.24s var(--cp-motion-ease) !important;
   margin-bottom: 2px;
 }
 
-[data-theme="dark"] .nav__item:hover {
-  background: rgba(255, 255, 255, 0.1) !important;
-  transform: translateX(4px);
-}
-
-[data-theme="light"] .nav__item:hover {
-  background: rgba(28, 34, 66, 0.07) !important;
+.nav__item:hover {
+  background: var(--cp-hover-tint) !important;
   transform: translateX(4px);
 }
 
 .nav__item.active {
   background: var(--md-sys-color-primary) !important;
   color: var(--md-sys-color-on-primary) !important;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--cp-shadow-2);
 }
 
 .nav__item.active .nav__badge {
-  background: rgba(255,255,255,0.2) !important;
-  color: white !important;
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
 }
 
 .gallery {
@@ -53,29 +40,17 @@ body {
 
 .card {
   border-radius: 20px !important;
-  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1) !important;
+  border: 1px solid var(--cp-card-border);
+  transition: transform 0.36s var(--cp-motion-ease-symbiote), box-shadow 0.36s var(--cp-motion-ease-symbiote) !important;
 }
 
-[data-theme="dark"] .card {
-  border: 1px solid rgba(255, 255, 255, 0.05);
-}
-
-[data-theme="light"] .card {
-  border: 1px solid rgba(28, 34, 66, 0.1);
-}
-
-[data-theme="dark"] .card:hover {
+.card:hover {
   transform: translateY(-8px) scale(1.02) !important;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3) !important;
-}
-
-[data-theme="light"] .card:hover {
-  transform: translateY(-8px) scale(1.02) !important;
-  box-shadow: 0 20px 40px rgba(23, 27, 50, 0.18) !important;
+  box-shadow: var(--cp-shadow-3) !important;
 }
 
 .card__overlay {
-  background: linear-gradient(to top, rgba(0,0,0, 0.9) 0%, rgba(0,0,0, 0.1) 60%, transparent 100%) !important;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.1) 60%, transparent 100%) !important;
 }
 
 .card__name {
@@ -88,51 +63,29 @@ body {
   border-radius: 16px !important;
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-}
-
-[data-theme="dark"] .search__input {
-  background: rgba(0, 0, 0, 0.2) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-[data-theme="light"] .search__input {
-  background: rgba(255, 255, 255, 0.65) !important;
-  border: 1px solid rgba(28, 34, 66, 0.12);
+  box-shadow: var(--cp-shadow-1);
+  background: var(--cp-input-bg) !important;
+  border: 1px solid var(--cp-input-border);
 }
 
 .search__input:focus {
   border-color: var(--md-sys-color-primary);
-}
-
-[data-theme="dark"] .search__input:focus {
-  background: rgba(0, 0, 0, 0.4) !important;
-}
-
-[data-theme="light"] .search__input:focus {
-  background: rgba(255, 255, 255, 0.9) !important;
+  background: var(--cp-input-focus-bg) !important;
 }
 
 .topbar {
   background: transparent !important;
   backdrop-filter: blur(15px);
   -webkit-backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--cp-topbar-border);
 }
 
-[data-theme="dark"] .topbar {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+.topbar__btn {
+  background: var(--cp-btn-bg);
 }
 
-[data-theme="light"] .topbar {
-  border-bottom: 1px solid rgba(28, 34, 66, 0.07);
-}
-
-[data-theme="light"] .topbar__btn {
-  background: rgba(28, 34, 66, 0.07);
-}
-
-[data-theme="light"] .topbar__btn:hover {
-  background: rgba(28, 34, 66, 0.12);
+.topbar__btn:hover {
+  background: var(--cp-btn-hover-bg);
 }
 
 .logo {

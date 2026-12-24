@@ -14,6 +14,7 @@ import {
   LuChevronDown, LuChevronUp, LuChevronLeft, LuChevronRight,
   LuFolderPlus, LuTriangleAlert, LuStar, LuMousePointerClick
 } from 'react-icons/lu';
+import './styles/themes.css';
 import './App.css';
 import './premium.css';
 import { SplashScreen } from './components/SplashScreen.jsx';
@@ -24,6 +25,7 @@ import { UpdateModal } from './components/UpdateModal.jsx';
 import { ConfirmModal } from './components/ConfirmModal.jsx';
 import { DiagnosticsModal } from './components/DiagnosticsModal.jsx';
 import { VideoBackgroundPlayer } from './components/VideoBackgroundPlayer.jsx';
+import { VenomThemeTransition } from './components/VenomThemeTransition.jsx';
 import { getVersion } from '@tauri-apps/api/app';
 import { API_URL, STATIC_URL, MEDIA_EXTENSIONS } from './constants.js';
 
@@ -47,22 +49,54 @@ export default function App() {
     }
   })();
 
+  // Sequential, cancellable fallback poller — never runs overlapping retry chains.
   useEffect(() => {
     if (!isVideoWindow || videoUrl) return;
     let cancelled = false;
+    let timerId = null;
+    let inFlight = false;
+    const MAX_ATTEMPTS = 25;
+    const RETRY_DELAY_MS = 300;
+
+    const scheduleNext = (attempt) => {
+      if (cancelled || attempt >= MAX_ATTEMPTS) {
+        if (!cancelled && attempt >= MAX_ATTEMPTS) {
+          console.error('Timed out waiting for video wallpaper URL after', MAX_ATTEMPTS, 'attempts');
+        }
+        return;
+      }
+      timerId = setTimeout(() => poll(attempt), RETRY_DELAY_MS);
+    };
+
     const poll = (attempt) => {
-      if (cancelled || attempt >= 25) return;
+      if (cancelled || inFlight || attempt >= MAX_ATTEMPTS) return;
+      inFlight = true;
       invoke('get_video_wallpaper_url')
         .then((u) => {
-          if (u && !cancelled) {
+          if (cancelled) return;
+          if (u) {
             setVideoUrl(u);
+          } else {
+            scheduleNext(attempt + 1);
           }
         })
-        .catch(() => setTimeout(() => poll(attempt + 1), 300));
+        .catch((err) => {
+          if (cancelled) return;
+          if (attempt === MAX_ATTEMPTS - 1) {
+            console.error('Failed to retrieve video wallpaper URL:', err);
+          }
+          scheduleNext(attempt + 1);
+        })
+        .finally(() => {
+          inFlight = false;
+        });
     };
+
     poll(0);
-    const id = setInterval(() => poll(0), 300);
-    return () => { cancelled = true; clearInterval(id); };
+    return () => {
+      cancelled = true;
+      if (timerId !== null) clearTimeout(timerId);
+    };
   }, [isVideoWindow, videoUrl]);
 
   if (videoUrl) {
@@ -130,7 +164,96 @@ export default function App() {
       setConfirmState({ show: true, message, title: options?.title || 'Confirm', resolve });
     });
   }, []);
-  const [dark, setDark] = useState(() => window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  const [theme, setTheme] = useState(() => {
+    try {
+      const saved = localStorage.getItem('cozy_theme');
+      if (saved === 'light' || saved === 'dark' || saved === 'venom') return saved;
+    } catch {}
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  });
+  const venomTransitionRef = useRef(null);
+  const currentThemeRef = useRef(theme);
+  useEffect(() => { currentThemeRef.current = theme; }, [theme]);
+  const [powerProfile, setPowerProfile] = useState(() => {
+    try {
+      const saved = localStorage.getItem('cozy_power_profile');
+      if (saved === 'high_performance' || saved === 'balanced' || saved === 'power_saver') return saved;
+    } catch {}
+    return 'balanced';
+  });
+
+  // One-shot glossy black symbiote tendril & silk-bridge sweep on theme switch.
+  // Zero App re-renders per frame; instant cancel & retarget on rapid switches.
+  const applyThemeWithTransition = useCallback((nextTheme, event) => {
+    if (nextTheme !== 'light' && nextTheme !== 'dark' && nextTheme !== 'venom') return;
+    try { localStorage.setItem('cozy_theme', nextTheme); } catch {}
+    if (nextTheme === currentThemeRef.current) {
+      venomTransitionRef.current?.cancel();
+      return;
+    }
+
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || document.hidden || !venomTransitionRef.current) {
+      venomTransitionRef.current?.cancel();
+      currentThemeRef.current = nextTheme;
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      setTheme(nextTheme);
+      return;
+    }
+
+    const origin = event?.clientX && event?.clientY
+      ? { x: event.clientX, y: event.clientY }
+      : { x: Math.round(window.innerWidth * 0.1), y: Math.round(window.innerHeight * 0.85) };
+
+    venomTransitionRef.current.trigger(
+      nextTheme,
+      origin,
+      () => {
+        // Pure CSS custom-property swap mid-sweep (0ms React work).
+        currentThemeRef.current = nextTheme;
+        document.documentElement.setAttribute('data-theme', nextTheme);
+      },
+      () => {
+        // Defer React commit onto a separate frame after backdrop-filter restores
+        // so the end of the animation NEVER freezes or hitches.
+        const next = currentThemeRef.current;
+        setTimeout(() => {
+          React.startTransition(() => setTheme(next));
+        }, 48);
+      },
+    );
+  }, []);
+
+  // Suspend non-essential CSS animations ONLY in the main UI window when hidden.
+  useEffect(() => {
+    const syncHiddenClass = (hidden) => {
+      document.documentElement.classList.toggle('app-hidden', Boolean(hidden));
+    };
+    const onVisibility = () => syncHiddenClass(document.hidden);
+    syncHiddenClass(document.hidden);
+    document.addEventListener('visibilitychange', onVisibility);
+
+    let disposed = false;
+    let unlisten = null;
+    listen('main-window-visibility', (e) => {
+      if (!disposed) syncHiddenClass(e?.payload === 'hidden');
+    }).then((fn) => {
+      if (disposed) fn();
+      else unlisten = fn;
+    }).catch(() => {});
+
+    return () => {
+      disposed = true;
+      document.removeEventListener('visibilitychange', onVisibility);
+      document.documentElement.classList.remove('app-hidden');
+      unlisten?.();
+    };
+  }, []);
+
+  useEffect(() => {
+    try { localStorage.setItem('cozy_power_profile', powerProfile); } catch {}
+    invoke('set_power_profile', { profile: powerProfile }).catch(() => {});
+  }, [powerProfile]);
   const [toast, setToast] = useState(null);
   const toastQueue = useRef([]);
   const toastTimer = useRef(null);
@@ -181,7 +304,11 @@ export default function App() {
   useEffect(() => {
     const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
     if (!mediaQuery) return;
-    const handleChange = (e) => setDark(e.matches);
+    const handleChange = (e) => {
+      let saved = null;
+      try { saved = localStorage.getItem('cozy_theme'); } catch {}
+      if (!saved) setTheme(e.matches ? 'dark' : 'light');
+    };
     mediaQuery.addEventListener('change', handleChange);
     return () => mediaQuery.removeEventListener('change', handleChange);
   }, []);
@@ -201,8 +328,8 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-  }, [dark]);
+    document.documentElement.setAttribute('data-theme', theme);
+  }, [theme]);
 
   useEffect(() => {
     fetchAbortRef.current?.abort();
@@ -231,8 +358,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
+    document.documentElement.classList.toggle('splash-active', showSplash);
+    return () => { document.documentElement.classList.remove('splash-active'); };
+  }, [showSplash]);
+
+  useEffect(() => {
     if (!fetching) {
-      const timer = setTimeout(() => setShowSplash(false), 150);
+      const timer = setTimeout(() => setShowSplash(false), 380);
       return () => clearTimeout(timer);
     }
   }, [fetching]);
@@ -311,9 +443,21 @@ export default function App() {
   const pendingUpdateRef = useRef(null);
   const [diagnosticsModal, setDiagnosticsModal] = useState({ show: false, data: null, loading: false });
 
+  // Demand-driven diagnostics streaming: video_bg only pushes periodic 3s metrics while modal is open.
+  useEffect(() => {
+    invoke('set_diagnostics_streaming', { active: Boolean(diagnosticsModal.show) }).catch(() => {});
+  }, [diagnosticsModal.show]);
+
+  useEffect(() => {
+    return () => {
+      invoke('set_diagnostics_streaming', { active: false }).catch(() => {});
+    };
+  }, []);
+
   const loadDiagnostics = useCallback(async () => {
     setDiagnosticsModal(prev => ({ ...prev, show: true, loading: true }));
     try {
+      await invoke('set_diagnostics_streaming', { active: true }).catch(() => {});
       const data = await invoke('get_wallpaper_diagnostics', { monitorName: null });
       setDiagnosticsModal({ show: true, data, loading: false });
     } catch (err) {
@@ -721,21 +865,41 @@ export default function App() {
     });
   }, []);
 
+  const filteredRef = useRef(filtered);
+  const handleSetWallpaperRef = useRef(handleSetWallpaper);
+  useEffect(() => { filteredRef.current = filtered; }, [filtered]);
+  useEffect(() => { handleSetWallpaperRef.current = handleSetWallpaper; }, [handleSetWallpaper]);
+
+  // Subscribe once to tray events to prevent listener churn on filter/search/rotate changes.
   useEffect(() => {
-    const uNext = listen('tray-next-wallpaper', () => {
-      if (filtered.length > 0) {
-        const randomWallpaper = filtered[Math.floor(Math.random() * filtered.length)];
-        handleSetWallpaper(randomWallpaper);
+    let disposed = false;
+    let unlistenNext = null;
+    let unlistenToggle = null;
+
+    listen('tray-next-wallpaper', () => {
+      const list = filteredRef.current;
+      if (list.length > 0) {
+        const randomWallpaper = list[Math.floor(Math.random() * list.length)];
+        handleSetWallpaperRef.current(randomWallpaper);
       }
-    });
-    const uToggle = listen('tray-toggle-rotate', () => {
+    }).then((fn) => {
+      if (disposed) fn();
+      else unlistenNext = fn;
+    }).catch(() => {});
+
+    listen('tray-toggle-rotate', () => {
       setAutoRotate(prev => !prev);
-    });
-    return () => { 
-      uNext.then(fn => fn()); 
-      uToggle.then(fn => fn()); 
+    }).then((fn) => {
+      if (disposed) fn();
+      else unlistenToggle = fn;
+    }).catch(() => {});
+
+    return () => {
+      disposed = true;
+      unlistenNext?.();
+      unlistenToggle?.();
     };
-  }, [filtered, autoRotate]);
+  }, []);
 
   useEffect(() => {
     document.title = `CozyPixels — ${filtered.length} Wallpaper${filtered.length !== 1 ? 's' : ''}`;
@@ -759,14 +923,10 @@ export default function App() {
       <SplashScreen visible={showSplash} />
       <aside className="sidebar">
         <div className="logo">
-          {!showSplash && (
-            <>
-              <motion.div layoutId="app-logo-icon" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                <LuSparkles size={18} />
-              </motion.div>
-              <motion.span layoutId="app-logo-text">CozyPixels</motion.span>
-            </>
-          )}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <LuSparkles size={18} />
+          </div>
+          <span>CozyPixels</span>
         </div>
 
         <nav className="nav">
@@ -847,17 +1007,58 @@ export default function App() {
           <div style={{ padding: '16px 0', borderTop: '1px solid var(--md-sys-color-outline-variant)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
             <span style={{ fontSize: '12px', fontWeight: 700, color: 'var(--md-sys-color-outline)', textTransform: 'uppercase', letterSpacing: '0.5px', paddingLeft: '8px' }}>Settings</span>
             
-            <div className="panel-row" onClick={() => setDark(!dark)} style={{ cursor: 'pointer' }}>
-              <div className="panel-icon-wrap" style={{ width: '32px', height: '32px' }}>
-                {dark ? <LuMoon size={14} /> : <LuSun size={14} />}
+            <div className="panel-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '8px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                <div className="panel-icon-wrap" style={{ width: '32px', height: '32px' }}>
+                  {theme === 'light' ? <LuSun size={14} /> : theme === 'venom' ? <LuSparkles size={14} /> : <LuMoon size={14} />}
+                </div>
+                <div className="panel-text">
+                  <span className="panel-title">Theme</span>
+                  <span className="panel-desc">{theme === 'venom' ? 'Venom Symbiote' : theme === 'dark' ? 'Dark mode' : 'Light mode'}</span>
+                </div>
               </div>
-              <div className="panel-text">
-                <span className="panel-title">Theme</span>
-                <span className="panel-desc">{dark ? 'Dark mode' : 'Light mode'}</span>
+              <div className="theme-pills" role="group" aria-label="Select theme">
+                <button
+                  type="button"
+                  className={`theme-pill ${theme === 'light' ? 'active' : ''}`}
+                  aria-pressed={theme === 'light'}
+                  onClick={(e) => applyThemeWithTransition('light', e)}
+                >
+                  Light
+                </button>
+                <button
+                  type="button"
+                  className={`theme-pill ${theme === 'dark' ? 'active' : ''}`}
+                  aria-pressed={theme === 'dark'}
+                  onClick={(e) => applyThemeWithTransition('dark', e)}
+                >
+                  Dark
+                </button>
+                <button
+                  type="button"
+                  className={`theme-pill theme-pill--venom ${theme === 'venom' ? 'active' : ''}`}
+                  aria-pressed={theme === 'venom'}
+                  onClick={(e) => applyThemeWithTransition('venom', e)}
+                >
+                  Venom
+                </button>
               </div>
-              <div className={`premium-toggle ${dark ? 'on' : ''}`} style={{ transform: 'scale(0.85)', transformOrigin: 'right', pointerEvents: 'none' }} role="switch" aria-checked={dark} aria-label="Toggle dark mode">
-                <div className="premium-toggle__thumb" />
+            </div>
+
+            <div className="panel-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '6px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingLeft: '2px' }}>
+                <span className="panel-title" style={{ fontSize: '12px' }}>Performance Profile</span>
               </div>
+              <select
+                className="power-select"
+                aria-label="Wallpaper performance profile"
+                value={powerProfile}
+                onChange={(e) => setPowerProfile(e.target.value)}
+              >
+                <option value="high_performance">High Performance</option>
+                <option value="balanced">Balanced (Smart Pause)</option>
+                <option value="power_saver">Power Saver (Battery)</option>
+              </select>
             </div>
 
             <div className="panel-row" onClick={async () => {
@@ -1065,6 +1266,8 @@ export default function App() {
         onReapply={handleReapplyGeometry}
         onCopy={handleCopyDiagnostics}
       />
+
+      <VenomThemeTransition ref={venomTransitionRef} />
     </div>
   );
 }

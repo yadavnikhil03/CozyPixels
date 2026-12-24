@@ -1,0 +1,470 @@
+/* ==========================================================================
+   CozyPixels Centralized Theme Token System
+   Supports: light | dark | venom
+   Maps semantic --cp-* tokens onto existing --md-sys-color-* variables
+   for zero-regression compatibility across all components.
+   ========================================================================== */
+
+:root {
+  --cp-font-sans: 'Outfit', 'Inter', 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --cp-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --cp-motion-ease: cubic-bezier(0.2, 0, 0, 1);
+  --cp-motion-ease-symbiote: cubic-bezier(0.22, 1, 0.36, 1);
+  --cp-motion-fast: 180ms;
+  --cp-motion-medium: 320ms;
+  --cp-motion-venom: 520ms;
+
+  /* Status tokens (defaults, tuned per theme below) */
+  --cp-success: #2ea043;
+  --cp-warning: #d29922;
+  --cp-error: #ba1a1a;
+  --cp-focus-ring: rgba(80, 91, 147, 0.45);
+}
+
+/* ---------- LIGHT THEME ---------- */
+:root,
+[data-theme="light"] {
+  --cp-bg: #fffae2;
+  --cp-surface: #f7f2d9;
+  --cp-surface-elevated: #ebe5cc;
+  --cp-surface-highest: #dfd9c0;
+  --cp-sidebar-bg: rgba(255, 255, 255, 0.58);
+  --cp-topbar-border: rgba(28, 34, 66, 0.08);
+  --cp-card-border: rgba(28, 34, 66, 0.10);
+  --cp-input-bg: rgba(255, 255, 255, 0.68);
+  --cp-input-focus-bg: rgba(255, 255, 255, 0.92);
+  --cp-input-border: rgba(28, 34, 66, 0.12);
+  --cp-hover-tint: rgba(28, 34, 66, 0.07);
+  --cp-btn-bg: rgba(28, 34, 66, 0.07);
+  --cp-btn-hover-bg: rgba(28, 34, 66, 0.12);
+
+  --cp-text: #1c1b16;
+  --cp-text-secondary: #46464f;
+  --cp-text-muted: #777680;
+  --cp-border: #c7c5d0;
+
+  --cp-accent: #505b93;
+  --cp-accent-on: #ffffff;
+  --cp-accent-container: #dee0ff;
+  --cp-accent-on-container: #0b154b;
+  --cp-accent-secondary: #5e5ce6;
+
+  --cp-success: #1f7a34;
+  --cp-warning: #9a6700;
+  --cp-error: #ba1a1a;
+  --cp-error-on: #ffffff;
+  --cp-focus-ring: rgba(80, 91, 147, 0.45);
+
+  --cp-shadow-1: 0px 1px 2px rgba(0, 0, 0, 0.18), 0px 1px 3px 1px rgba(0, 0, 0, 0.10);
+  --cp-shadow-2: 0px 2px 8px rgba(0, 0, 0, 0.16), 0px 1px 3px rgba(0, 0, 0, 0.12);
+  --cp-shadow-3: 0px 16px 32px rgba(23, 27, 50, 0.16), 0px 2px 8px rgba(0, 0, 0, 0.08);
+
+  --cp-venom-blob: #101018;
+  --cp-venom-edge: #505b93;
+  --cp-venom-sheen: rgba(186, 195, 255, 0.35);
+
+  /* Legacy M3 mappings */
+  --md-sys-color-primary: var(--cp-accent);
+  --md-sys-color-on-primary: var(--cp-accent-on);
+  --md-sys-color-primary-container: var(--cp-accent-container);
+  --md-sys-color-on-primary-container: var(--cp-accent-on-container);
+  --md-sys-color-secondary-container: #e1e2f4;
+  --md-sys-color-on-secondary-container: #181a28;
+  --md-sys-color-surface: var(--cp-bg);
+  --md-sys-color-surface-container-low: var(--cp-surface);
+  --md-sys-color-surface-container: #f1ebd2;
+  --md-sys-color-surface-container-high: var(--cp-surface-elevated);
+  --md-sys-color-surface-container-highest: var(--cp-surface-highest);
+  --md-sys-color-on-surface: var(--cp-text);
+  --md-sys-color-on-surface-variant: var(--cp-text-secondary);
+  --md-sys-color-outline: var(--cp-text-muted);
+  --md-sys-color-outline-variant: var(--cp-border);
+  --md-sys-color-error: var(--cp-error);
+  --md-sys-color-on-error: var(--cp-error-on);
+  --elevation-1: var(--cp-shadow-1);
+  --elevation-2: var(--cp-shadow-2);
+  --elevation-3: var(--cp-shadow-3);
+}
+
+/* ---------- DARK THEME ---------- */
+[data-theme="dark"] {
+  --cp-bg: #11111b;
+  --cp-surface: #181825;
+  --cp-surface-elevated: #27273a;
+  --cp-surface-highest: #303149;
+  --cp-sidebar-bg: rgba(17, 17, 27, 0.65);
+  --cp-topbar-border: rgba(255, 255, 255, 0.06);
+  --cp-card-border: rgba(255, 255, 255, 0.06);
+  --cp-input-bg: rgba(0, 0, 0, 0.24);
+  --cp-input-focus-bg: rgba(0, 0, 0, 0.42);
+  --cp-input-border: rgba(255, 255, 255, 0.10);
+  --cp-hover-tint: rgba(255, 255, 255, 0.10);
+  --cp-btn-bg: rgba(255, 255, 255, 0.08);
+  --cp-btn-hover-bg: rgba(255, 255, 255, 0.14);
+
+  --cp-text: #e5e2d9;
+  --cp-text-secondary: #c7c5d0;
+  --cp-text-muted: #918f9a;
+  --cp-border: #46464f;
+
+  --cp-accent: #bac3ff;
+  --cp-accent-on: #212c61;
+  --cp-accent-container: #384379;
+  --cp-accent-on-container: #dee0ff;
+  --cp-accent-secondary: #8b95f6;
+
+  --cp-success: #3fb950;
+  --cp-warning: #e3b341;
+  --cp-error: #ffb4ab;
+  --cp-error-on: #3b0003;
+  --cp-focus-ring: rgba(186, 195, 255, 0.50);
+
+  --cp-shadow-1: 0px 1px 2px rgba(0, 0, 0, 0.32), 0px 1px 3px 1px rgba(0, 0, 0, 0.18);
+  --cp-shadow-2: 0px 2px 6px rgba(0, 0, 0, 0.35), 0px 1px 3px rgba(0, 0, 0, 0.25);
+  --cp-shadow-3: 0px 18px 36px rgba(0, 0, 0, 0.42), 0px 2px 8px rgba(0, 0, 0, 0.32);
+
+  --cp-venom-blob: #07070c;
+  --cp-venom-edge: #6f78d8;
+  --cp-venom-sheen: rgba(186, 195, 255, 0.28);
+
+  --md-sys-color-primary: var(--cp-accent);
+  --md-sys-color-on-primary: var(--cp-accent-on);
+  --md-sys-color-primary-container: var(--cp-accent-container);
+  --md-sys-color-on-primary-container: var(--cp-accent-on-container);
+  --md-sys-color-secondary-container: #424354;
+  --md-sys-color-on-secondary-container: #e1e2f4;
+  --md-sys-color-surface: var(--cp-bg);
+  --md-sys-color-surface-container-low: var(--cp-surface);
+  --md-sys-color-surface-container: #1e1e2e;
+  --md-sys-color-surface-container-high: var(--cp-surface-elevated);
+  --md-sys-color-surface-container-highest: var(--cp-surface-highest);
+  --md-sys-color-on-surface: var(--cp-text);
+  --md-sys-color-on-surface-variant: var(--cp-text-secondary);
+  --md-sys-color-outline: var(--cp-text-muted);
+  --md-sys-color-outline-variant: var(--cp-border);
+  --md-sys-color-error: var(--cp-error);
+  --md-sys-color-on-error: var(--cp-error-on);
+  --elevation-1: var(--cp-shadow-1);
+  --elevation-2: var(--cp-shadow-2);
+  --elevation-3: var(--cp-shadow-3);
+}
+
+/* ---------- VENOM (SYMBIOTE) THEME ---------- */
+[data-theme="venom"] {
+  --cp-bg: #07070b;
+  --cp-surface: #0d0d14;
+  --cp-surface-elevated: #161622;
+  --cp-surface-highest: #202030;
+  --cp-sidebar-bg: rgba(7, 7, 11, 0.86);
+  --cp-topbar-border: rgba(255, 69, 96, 0.14);
+  --cp-card-border: rgba(226, 232, 240, 0.08);
+  --cp-input-bg: rgba(16, 16, 26, 0.80);
+  --cp-input-focus-bg: rgba(22, 22, 34, 0.96);
+  --cp-input-border: rgba(226, 232, 240, 0.14);
+  --cp-hover-tint: rgba(255, 69, 96, 0.12);
+  --cp-btn-bg: rgba(226, 232, 240, 0.08);
+  --cp-btn-hover-bg: rgba(255, 69, 96, 0.18);
+
+  --cp-text: #f1f5f9;
+  --cp-text-secondary: #cbd5e1;
+  --cp-text-muted: #8b95a8;
+  --cp-border: #2a2a3d;
+
+  --cp-accent: #e11d48;
+  --cp-accent-on: #ffffff;
+  --cp-accent-container: #3b0a1a;
+  --cp-accent-on-container: #ffe4e9;
+  --cp-accent-secondary: #cbd5e1;
+
+  --cp-success: #4ade80;
+  --cp-warning: #fbbf24;
+  --cp-error: #ff6b81;
+  --cp-error-on: #2a0009;
+  --cp-focus-ring: rgba(225, 29, 72, 0.55);
+
+  --cp-shadow-1: 0px 1px 3px rgba(0, 0, 0, 0.55), 0px 0px 0px 1px rgba(255, 255, 255, 0.03);
+  --cp-shadow-2: 0px 6px 18px rgba(0, 0, 0, 0.60), 0px 0px 12px rgba(225, 29, 72, 0.14);
+  --cp-shadow-3: 0px 22px 44px rgba(0, 0, 0, 0.72), 0px 0px 20px rgba(225, 29, 72, 0.18);
+
+  --cp-venom-blob: #030306;
+  --cp-venom-edge: #e11d48;
+  --cp-venom-sheen: rgba(241, 245, 249, 0.30);
+
+  --md-sys-color-primary: var(--cp-accent);
+  --md-sys-color-on-primary: var(--cp-accent-on);
+  --md-sys-color-primary-container: var(--cp-accent-container);
+  --md-sys-color-on-primary-container: var(--cp-accent-on-container);
+  --md-sys-color-secondary-container: #261822;
+  --md-sys-color-on-secondary-container: #f8fafc;
+  --md-sys-color-surface: var(--cp-bg);
+  --md-sys-color-surface-container-low: var(--cp-surface);
+  --md-sys-color-surface-container: #12121b;
+  --md-sys-color-surface-container-high: var(--cp-surface-elevated);
+  --md-sys-color-surface-container-highest: var(--cp-surface-highest);
+  --md-sys-color-on-surface: var(--cp-text);
+  --md-sys-color-on-surface-variant: var(--cp-text-secondary);
+  --md-sys-color-outline: var(--cp-text-muted);
+  --md-sys-color-outline-variant: var(--cp-border);
+  --md-sys-color-error: var(--cp-error);
+  --md-sys-color-on-error: var(--cp-error-on);
+  --elevation-1: var(--cp-shadow-1);
+  --elevation-2: var(--cp-shadow-2);
+  --elevation-3: var(--cp-shadow-3);
+}
+
+/* ---------- HIDDEN MAIN-WINDOW ANIMATION SUSPENSION ----------
+   Scoped exclusively to the main UI window when document.hidden or
+   Tauri main window hide event fires. Never applied to video_bg. */
+html.app-hidden .rotate-pill__dot,
+html.app-hidden .spin-slow,
+html.app-hidden .card__skeleton,
+html.app-hidden .spinner,
+html.app-hidden .spin,
+html.app-hidden .anim-progress,
+html.app-hidden .update-chip-spin,
+html.app-hidden .update-spinner,
+html.app-hidden .update-bounce,
+html.app-hidden .splash__bar-fill {
+  animation-play-state: paused !important;
+}
+
+/* Avoid expensive offscreen repaints on cards when scrolled away */
+.card {
+  contain: layout style paint;
+}
+
+/* ---------- VENOM SYMBIOTE THEME TRANSITION ----------
+   One-shot WebGL2 3D SDF tendril & silk-bridge sweep active strictly during
+   theme switches (~720ms). Hidden (0% idle CPU/GPU) at rest. */
+.venom-transition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 20000;
+  pointer-events: none;
+  display: none;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+.venom-transition-canvas.is-active {
+  display: block;
+}
+
+/* Suspend slow CSS transitions AND expensive backdrop-filter re-blurs strictly
+   during the ~580ms Venom sweep so WebView2 composites at locked 60-120fps. */
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching .sidebar,
+html.theme-switching .topbar,
+html.theme-switching .search__input,
+html.theme-switching .nav__item,
+html.theme-switching .card,
+html.theme-switching .theme-pill {
+  transition: none !important;
+}
+
+html.theme-switching .sidebar,
+html.theme-switching .topbar,
+html.theme-switching .search__input {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .venom-transition-canvas,
+  .venom-transition-canvas.is-active {
+    display: none !important;
+  }
+}
+
+/* Focus ring consistency */
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--cp-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Power profile & theme chips in sidebar */
+.theme-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--cp-input-bg);
+  border: 1px solid var(--cp-card-border);
+}
+
+.theme-pill {
+  border: none;
+  background: transparent;
+  color: var(--cp-text-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 4px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background var(--cp-motion-fast) var(--cp-motion-ease),
+    color var(--cp-motion-fast) var(--cp-motion-ease),
+    transform var(--cp-motion-fast) var(--cp-motion-ease);
+}
+
+.theme-pill:hover {
+  color: var(--cp-text);
+  background: var(--cp-hover-tint);
+}
+
+.theme-pill.active {
+  background: var(--cp-accent);
+  color: var(--cp-accent-on);
+}
+
+.theme-pill--venom.active {
+  background: linear-gradient(135deg, #0b0b12 0%, #9f1239 100%);
+  color: #f8fafc;
+  box-shadow: 0 2px 10px rgba(225, 29, 72, 0.35);
+}
+
+.power-select {
+  width: 100%;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-card-border);
+  background: var(--cp-input-bg);
+  color: var(--cp-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.power-select:focus {
+  border-color: var(--cp-accent);
+}
+
+/* ---------- SMOOTH ZERO-LAG APP-OPEN SPLASH SCREEN ----------
+   Strictly transform + opacity compositor layers. Zero conic-gradient masks,
+   zero giant drifting aura blurs, zero box-shadow scaling.
+   Selectors scoped under .splash--premium to beat App.css import order. */
+.splash.splash--premium {
+  z-index: 99999;
+  contain: strict;
+  will-change: opacity;
+}
+
+.splash--premium .splash__bg--clean {
+  background: radial-gradient(circle at 50% 42%, var(--cp-surface-elevated) 0%, var(--cp-bg) 68%);
+}
+
+.splash--premium .splash__content--premium {
+  gap: 20px;
+}
+
+.splash--premium .splash__emblem {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+}
+
+.splash--premium .splash__spinner-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: splashOrbitSpin 1.1s linear infinite;
+  will-change: transform;
+}
+
+.splash--premium .splash__core {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--cp-surface-elevated);
+  border: 1px solid var(--cp-card-border);
+  color: var(--cp-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.splash--premium .splash__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-align: center;
+}
+
+.splash--premium .splash__title--premium {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--cp-text);
+  margin: 0;
+}
+
+.splash--premium .splash__subtitle {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cp-text-muted);
+  margin: 0;
+}
+
+.splash--premium .splash__bar-track--premium {
+  width: 156px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--cp-surface-highest);
+  overflow: hidden;
+}
+
+.splash--premium .splash__bar-fill--premium {
+  width: 44%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--cp-accent);
+  animation: splashSweep 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform;
+}
+
+/* Suspend background shimmer & backdrop-filter blurs while splash covers the UI
+   so startup loading runs strictly on compositor layers with zero GPU stall. */
+html.splash-active .card__skeleton,
+html.splash-active .rotate-pill__dot,
+html.splash-active .spin-slow {
+  animation-play-state: paused !important;
+}
+
+html.splash-active .sidebar,
+html.splash-active .topbar,
+html.splash-active .search__input {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+@keyframes splashOrbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes splashSweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(340%); }
+}
+
+html.app-hidden .splash__spinner-svg,
+html.app-hidden .splash__bar-fill--premium {
+  animation-play-state: paused !important;
+}

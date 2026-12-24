@@ -22,3 +22,11 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local agent artifacts
+.agents/
+
+# Native video prototype build outputs & generated test videos
+src-tauri/native_video/build/
+
+

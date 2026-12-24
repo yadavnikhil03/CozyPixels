@@ -85,6 +85,13 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
     const el = mediaRef.current;
     let rvfcHandle = null;
     let unlistenResume = null;
+    let unlistenPower = null;
+    let unlistenDiagStream = null;
+    let unlistenMetricsReq = null;
+    let diagnosticsStreaming = false;
+    let powerPaused = false;
+    let powerReason = '';
+    let targetFps = 0;
     let disposed = false;
 
     const reportMetrics = (overrideError) => {
@@ -123,10 +130,10 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
 
       const framesProgressing = isGif
         ? (width > 0 && height > 0)
-        : (frameDelta > 0 || (stats.presentedFrames > 0 && recentProgress));
+        : (powerPaused || frameDelta > 0 || (stats.presentedFrames > 0 && recentProgress));
       const timeProgressing = isGif
         ? (width > 0 && height > 0)
-        : (timeDelta > 0.001 || (currentTime > 0 && recentProgress));
+        : (powerPaused || timeDelta > 0.001 || (currentTime > 0 && recentProgress));
 
       stats.lastPresentedFrames = stats.presentedFrames;
       stats.lastCurrentTime = currentTime;
@@ -165,13 +172,17 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
           offset_x: offsetX,
           offset_y: offsetY,
           decoder_errors: stats.decoderErrors,
-          hw_accel_status: isGif ? 'NATIVE_IMAGE_DECODE' : 'WEBVIEW2_D3D11_SWAPCHAIN',
+          hw_accel_status: isGif
+            ? 'NATIVE_IMAGE_DECODE'
+            : (powerPaused
+              ? `PAUSED_${(powerReason || 'POWER_POLICY').toUpperCase()}`
+              : (targetFps > 0 ? `WEBVIEW2_D3D11_SWAPCHAIN_${targetFps}FPS` : 'WEBVIEW2_D3D11_SWAPCHAIN')),
         },
       }).catch(() => {});
     };
 
     const attemptPlay = (reason) => {
-      if (!el || isGif || disposed) return;
+      if (!el || isGif || disposed || powerPaused) return;
       const p = el.play();
       if (p && typeof p.catch === 'function') {
         p.catch((err) => {
@@ -179,6 +190,24 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
           reportMetrics(stats.lastError);
         });
       }
+    };
+
+    const applyPowerState = (payload) => {
+      if (!payload || disposed) return;
+      const shouldPause = Boolean(payload.effective_paused);
+      targetFps = Number.isFinite(payload.effective_target_fps) ? payload.effective_target_fps : 0;
+      powerReason = payload.pause_reason || '';
+      if (shouldPause === powerPaused) return;
+      powerPaused = shouldPause;
+      if (!isGif && el) {
+        if (powerPaused) {
+          try { el.pause(); } catch {}
+        } else {
+          stats.lastProgressAt = Date.now();
+          attemptPlay('power-resume');
+        }
+      }
+      reportMetrics();
     };
 
     // Track real presented video frames with zero GPU-to-CPU canvas readbacks.
@@ -288,13 +317,42 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
         if (disposed) fn();
         else unlistenResume = fn;
       }).catch(() => {});
+
+      tauriListen('wallpaper-power-state', (event) => {
+        applyPowerState(event?.payload);
+      }).then((fn) => {
+        if (disposed) fn();
+        else unlistenPower = fn;
+      }).catch(() => {});
+
+      tauriListen('diagnostics-streaming-changed', (event) => {
+        diagnosticsStreaming = Boolean(event?.payload);
+        if (diagnosticsStreaming) reportMetrics();
+      }).then((fn) => {
+        if (disposed) fn();
+        else unlistenDiagStream = fn;
+      }).catch(() => {});
+
+      tauriListen('request-video-metrics', () => {
+        if (!disposed) reportMetrics();
+      }).then((fn) => {
+        if (disposed) fn();
+        else unlistenMetricsReq = fn;
+      }).catch(() => {});
+
+      // Sync initial power state on mount without polling.
+      tauriInvoke('get_power_state')
+        .then((ps) => applyPowerState(ps))
+        .catch(() => {});
     }
 
-    // Pure diagnostic + gentle soft-resume watchdog (NEVER calls el.load() or resets
-    // the decoded frame buffer — eliminates black-flash reloads permanently).
+    // Demand-driven diagnostics + gentle soft-resume watchdog.
+    // Skips periodic IPC pushes when Diagnostics modal is closed and never
+    // fights an intentional WallpaperPowerManager pause.
     const monitorId = setInterval(() => {
       if (disposed) return;
-      if (!isGif && el && !el.error) {
+      let stateChanged = false;
+      if (!isGif && el && !el.error && !powerPaused) {
         const now = Date.now();
         const stalledFor = now - stats.lastProgressAt;
         const needsResume = (el.paused || el.ended)
@@ -306,11 +364,15 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
           stats.recoveryAttempts += 1;
           stats.nextRecoveryAt = now + 3000 * Math.pow(2, stats.recoveryAttempts - 1);
           attemptPlay(`resume#${stats.recoveryAttempts}`);
+          stateChanged = true;
         } else if (stalledFor > STALL_TIMEOUT_MS && !stats.lastError) {
           stats.lastError = `Playback stalled for ${Math.round(stalledFor / 1000)}s`;
+          stateChanged = true;
         }
       }
-      reportMetrics();
+      if (diagnosticsStreaming || stateChanged) {
+        reportMetrics();
+      }
     }, MONITOR_INTERVAL_MS);
 
     reportMetrics();
@@ -343,6 +405,9 @@ export const VideoBackgroundPlayer = ({ initialUrl }) => {
       document.removeEventListener('visibilitychange', handleVisibility);
       observer?.disconnect();
       unlistenResume?.();
+      unlistenPower?.();
+      unlistenDiagStream?.();
+      unlistenMetricsReq?.();
     };
   }, [initialUrl, isGif]);
 

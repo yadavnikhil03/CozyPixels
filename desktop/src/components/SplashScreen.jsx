@@ -1,79 +1,65 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { LuSparkles } from 'react-icons/lu';
 
 export const SplashScreen = ({ visible }) => {
-  const circleRef = useRef(null);
-  const CIRCUMFERENCE = 2 * Math.PI * 44;
-
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div className="splash">
-          <motion.div 
-            className="splash__bg" 
-            initial={{ opacity: 1 }} 
-            exit={{ opacity: 0 }} 
-            transition={{ duration: 0.5 }} 
-          />
+        <motion.div
+          className="splash splash--premium"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <div className="splash__bg splash__bg--clean" aria-hidden="true" />
 
-          <div className="splash__content">
+          <div className="splash__content splash__content--premium">
             <motion.div
-              className="splash__logo-wrap"
-              initial={{ scale: 0.8, opacity: 0 }}
+              className="splash__emblem"
+              initial={{ scale: 0.86, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
             >
-              <motion.svg className="splash__ring" viewBox="0 0 96 96" fill="none" exit={{ opacity: 0, scale: 0.8, transition: { duration: 0.3 } }}>
+              <svg className="splash__spinner-svg" viewBox="0 0 88 88" fill="none" aria-hidden="true">
                 <circle
-                  ref={circleRef}
-                  cx="48" cy="48" r="44"
-                  stroke="url(#splash-grad)"
+                  cx="44"
+                  cy="44"
+                  r="40"
+                  stroke="var(--cp-surface-highest)"
+                  strokeWidth="2.5"
+                />
+                <circle
+                  cx="44"
+                  cy="44"
+                  r="40"
+                  stroke="var(--cp-accent)"
                   strokeWidth="2.5"
                   strokeLinecap="round"
-                  strokeDasharray={CIRCUMFERENCE}
-                  strokeDashoffset={CIRCUMFERENCE}
-                  className="splash__ring-path"
+                  strokeDasharray="68 184"
                 />
-                <defs>
-                  <linearGradient id="splash-grad" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="var(--md-sys-color-primary)" />
-                    <stop offset="100%" stopColor="#5E5CE6" />
-                  </linearGradient>
-                </defs>
-              </motion.svg>
-              <motion.div
-                className="splash__icon"
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                transition={{ delay: 0.25, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              >
-                <LuSparkles size={30} />
-              </motion.div>
+              </svg>
+              <div className="splash__core">
+                <LuSparkles size={26} />
+              </div>
             </motion.div>
-
-            <motion.h1
-className="splash__title"
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            >
-              CozyPixels
-            </motion.h1>
 
             <motion.div
-              className="splash__bar-track"
-              initial={{ opacity: 0, scaleX: 0.3 }}
-              animate={{ opacity: 1, scaleX: 1 }}
-              exit={{ opacity: 0, transition: { duration: 0.2 } }}
-              transition={{ delay: 0.6, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="splash__brand"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.08, duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="splash__bar-fill" />
+              <h1 className="splash__title splash__title--premium">CozyPixels</h1>
+              <p className="splash__subtitle">Curated Desktop Wallpapers</p>
             </motion.div>
+
+            <div className="splash__bar-track splash__bar-track--premium">
+              <div className="splash__bar-fill splash__bar-fill--premium" />
+            </div>
           </div>
         </motion.div>
       )}
     </AnimatePresence>
   );
 };
-

@@ -8,7 +8,10 @@ use sha2::{Digest, Sha256};
 
 #[cfg(target_os = "windows")]
 mod gif_wallpaper;
+mod power_manager;
 mod wallpaper_engine;
+
+static DIAGNOSTICS_STREAMING: AtomicBool = AtomicBool::new(false);
 
 const APP_USER_AGENT: &str = "CozyPixels-Desktop/1.0 (https://cozy-pixels.vercel.app)";
 
@@ -847,6 +850,32 @@ fn report_video_metrics(metrics: wallpaper_engine::VideoMetrics) -> Result<(), S
 }
 
 #[tauri::command]
+fn set_diagnostics_streaming(app: tauri::AppHandle, active: bool) -> Result<(), String> {
+    DIAGNOSTICS_STREAMING.store(active, std::sync::atomic::Ordering::SeqCst);
+    let _ = app.emit("diagnostics-streaming-changed", active);
+    if active {
+        let _ = app.emit("request-video-metrics", true);
+    }
+    Ok(())
+}
+
+#[tauri::command]
+fn get_power_state() -> Result<power_manager::PowerState, String> {
+    Ok(power_manager::current_power_state())
+}
+
+#[tauri::command]
+fn set_power_profile(
+    app: tauri::AppHandle,
+    profile: String,
+) -> Result<power_manager::PowerState, String> {
+    let parsed = power_manager::PowerProfile::from_str_lossy(&profile);
+    let state = power_manager::set_profile(parsed);
+    let _ = app.emit("wallpaper-power-state", &state);
+    Ok(state)
+}
+
+#[tauri::command]
 fn get_wallpaper_diagnostics(
     monitor_name: Option<String>,
 ) -> Result<wallpaper_engine::WallpaperDiagnostics, String> {
@@ -1010,6 +1039,7 @@ pub fn run() {
                         if let Some(window) = app.get_webview_window("main") {
                             let _ = window.show();
                             let _ = window.set_focus();
+                            let _ = app.emit_to("main", "main-window-visibility", "visible");
                         }
                     }
                     "next" => {
@@ -1027,6 +1057,7 @@ pub fn run() {
             if std::env::args().any(|arg| arg == "--autostart") {
                 if let Some(window) = app.get_webview_window("main") {
                     let _ = window.hide();
+                    let _ = app.emit_to("main", "main-window-visibility", "hidden");
                 }
             }
 
@@ -1036,14 +1067,26 @@ pub fn run() {
                 wallpaper_engine::win::start_display_change_watcher(move || {
                     reapply_geometry_internal(&app_handle);
                 });
+
+                let power_app = app.handle().clone();
+                power_manager::win::start_power_watcher(move |state| {
+                    let _ = power_app.emit("wallpaper-power-state", &state);
+                });
             }
             Ok(())
         })
         .on_window_event(|window, event| {
             if window.label() == "main" {
-                if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                    let _ = window.hide();
-                    api.prevent_close();
+                match event {
+                    tauri::WindowEvent::CloseRequested { api, .. } => {
+                        let _ = window.hide();
+                        let _ = window.emit("main-window-visibility", "hidden");
+                        api.prevent_close();
+                    }
+                    tauri::WindowEvent::Focused(true) => {
+                        let _ = window.emit("main-window-visibility", "visible");
+                    }
+                    _ => {}
                 }
             }
         })
@@ -1063,6 +1106,9 @@ pub fn run() {
             sync_all_wallpapers,
             get_video_wallpaper_url,
             report_video_metrics,
+            set_diagnostics_streaming,
+            get_power_state,
+            set_power_profile,
             get_wallpaper_diagnostics,
             reapply_wallpaper_geometry,
         ])
