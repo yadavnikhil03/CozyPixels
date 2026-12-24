@@ -1,0 +1,240 @@
+/*
+ * Unveil — Cinematic Wallpaper Transition System styles.
+ * Scoped exclusively to .unveil-stage and Settings/Preview components.
+ * Zero interference with VenomThemeTransition (.venom-transition-canvas).
+ */
+
+.unveil-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000000;
+  contain: strict;
+}
+
+.unveil-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity, clip-path;
+}
+
+.unveil-layer--base {
+  z-index: 1;
+  background: #000000;
+}
+
+.unveil-layer--reveal {
+  z-index: 2;
+  visibility: hidden;
+}
+
+.unveil-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #000000;
+  pointer-events: none;
+}
+
+.unveil-edge {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity, left, top;
+}
+
+.unveil-liquid-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  display: none;
+}
+
+.unveil-liquid-canvas.is-active {
+  display: block;
+}
+
+/* ---------- Wallpaper Transitions Settings Section ---------- */
+
+.unveil-settings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.unveil-settings__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 2px;
+  border-radius: 10px;
+  background: var(--cp-input-bg);
+  border: 1px solid var(--cp-card-border);
+}
+
+.unveil-settings__grid--styles {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.unveil-settings__grid--dirs {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.unveil-settings__label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--cp-text-muted);
+  padding-left: 2px;
+  margin-top: 2px;
+}
+
+.unveil-settings__desc {
+  font-size: 11px;
+  color: var(--cp-text-muted);
+  line-height: 1.35;
+  padding-left: 2px;
+}
+
+.unveil-settings__preview-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-card-border);
+  background: var(--cp-surface-elevated);
+  color: var(--cp-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--cp-motion-fast) var(--cp-motion-ease),
+    border-color var(--cp-motion-fast) var(--cp-motion-ease);
+}
+
+.unveil-settings__preview-btn:hover {
+  background: var(--cp-hover-tint);
+  border-color: var(--cp-accent);
+}
+
+/* ---------- Unveil Preview Modal ---------- */
+
+.unveil-preview-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 15000;
+  background: rgba(6, 7, 11, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.unveil-preview-modal {
+  width: min(760px, 92vw);
+  background: var(--cp-surface-elevated);
+  border: 1px solid var(--cp-card-border);
+  border-radius: 16px;
+  box-shadow: var(--cp-shadow-3);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.unveil-preview-modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--cp-border);
+}
+
+.unveil-preview-modal__title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cp-text);
+}
+
+.unveil-preview-modal__sub {
+  font-size: 11px;
+  color: var(--cp-text-muted);
+  margin-top: 2px;
+}
+
+.unveil-preview-modal__close {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--cp-card-border);
+  background: transparent;
+  color: var(--cp-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.unveil-preview-modal__close:hover {
+  background: var(--cp-hover-tint);
+  color: var(--cp-text);
+}
+
+.unveil-preview-modal__stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  overflow: hidden;
+}
+
+.unveil-preview-modal__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--cp-border);
+}
+
+.unveil-preview-modal__meta {
+  font-size: 12px;
+  color: var(--cp-text-muted);
+}
+
+.unveil-preview-modal__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: none;
+  background: var(--cp-accent);
+  color: var(--cp-accent-on);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.unveil-preview-modal__replay:hover {
+  filter: brightness(1.06);
+}

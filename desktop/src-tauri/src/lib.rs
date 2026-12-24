@@ -9,6 +9,7 @@ use sha2::{Digest, Sha256};
 #[cfg(target_os = "windows")]
 mod gif_wallpaper;
 mod power_manager;
+mod thumb_cache;
 mod wallpaper_engine;
 
 static DIAGNOSTICS_STREAMING: AtomicBool = AtomicBool::new(false);
@@ -31,6 +32,118 @@ static ROTATE_RUNNING: AtomicBool = AtomicBool::new(false);
 static ROTATE_INTERVAL: AtomicU64 = AtomicU64::new(900000);
 static ROTATE_GENERATION: AtomicU64 = AtomicU64::new(0);
 static VIDEO_WALLPAPER_URL: Mutex<Option<String>> = Mutex::new(None);
+static PENDING_UNVEIL_PAYLOAD: Mutex<Option<UnveilPayload>> = Mutex::new(None);
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+struct UnveilSettings {
+    enabled: bool,
+    style: String,
+    duration: String,
+    direction: String,
+    #[serde(rename = "performanceMode")]
+    performance_mode: String,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+struct UnveilPayload {
+    generation: u64,
+    kind: String, // "static" | "video"
+    old_path: Option<String>,
+    new_url: String,
+    local_path: Option<String>,
+    settings: UnveilSettings,
+}
+
+#[cfg(target_os = "windows")]
+fn get_current_static_wallpaper() -> Option<String> {
+    use std::ffi::OsString;
+    use std::os::windows::ffi::OsStringExt;
+
+    let mut buf = vec![0u16; 1024];
+    let ok = unsafe {
+        winapi::um::winuser::SystemParametersInfoW(
+            winapi::um::winuser::SPI_GETDESKWALLPAPER,
+            buf.len() as u32,
+            buf.as_mut_ptr() as *mut _,
+            0,
+        )
+    };
+    if ok == 0 {
+        return None;
+    }
+    let len = buf.iter().position(|&c| c == 0).unwrap_or(buf.len());
+    if len == 0 {
+        return None;
+    }
+    let path = OsString::from_wide(&buf[..len])
+        .to_string_lossy()
+        .to_string();
+    if path.is_empty() {
+        return None;
+    }
+    match std::fs::metadata(&path) {
+        Ok(meta) if meta.is_file() && meta.len() > 0 => Some(path),
+        _ => None,
+    }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn get_current_static_wallpaper() -> Option<String> {
+    None
+}
+
+async fn resolve_static_local_path(url: &str) -> Result<String, String> {
+    if !url.starts_with("http://") && !url.starts_with("https://") {
+        if !std::path::Path::new(url).exists() {
+            return Err(format!("Image file not found: {}", url));
+        }
+        return Ok(url.to_string());
+    }
+
+    let temp_dir = std::env::temp_dir();
+    let filename = url
+        .split('?')
+        .next()
+        .unwrap_or(url)
+        .split('/')
+        .last()
+        .unwrap_or("cozy-wallpaper.jpg")
+        .to_string();
+    let temp_path = temp_dir.join(format!("cozypixels_{}", filename));
+
+    let response = http_client()
+        .get(url)
+        .send()
+        .await
+        .map_err(|e| format!("Download failed: {}", e))?;
+    if !response.status().is_success() {
+        return Err(format!("Download failed: HTTP {}", response.status()));
+    }
+    let bytes = response
+        .bytes()
+        .await
+        .map_err(|e| format!("Read failed: {}", e))?;
+    tokio::fs::write(&temp_path, &bytes)
+        .await
+        .map_err(|e| format!("Write failed: {}", e))?;
+
+    // Clean up older temporary static downloads after writing the new one safely.
+    if let Ok(entries) = std::fs::read_dir(&temp_dir) {
+        let keep_name = format!("cozypixels_{}", filename);
+        for entry in entries.flatten() {
+            if let Some(name) = entry.file_name().to_str() {
+                if name.starts_with("cozypixels_") && name != keep_name.as_str() {
+                    let _ = std::fs::remove_file(entry.path());
+                }
+            }
+        }
+    }
+
+    temp_path
+        .to_str()
+        .ok_or_else(|| "Invalid temp path".to_string())
+        .map(|s| s.to_string())
+}
 
 #[derive(Debug, Serialize, Deserialize, Clone)]
 struct WallpaperInfo {
@@ -418,6 +531,56 @@ fn cache_file_path(cache_dir: &std::path::Path, url: &str) -> std::path::PathBuf
 }
 
 #[tauri::command]
+async fn get_thumbnail(
+    app: tauri::AppHandle,
+    url: String,
+    real_path: Option<String>,
+) -> Result<String, String> {
+    let lower = real_path
+        .as_deref()
+        .unwrap_or(&url)
+        .split('?')
+        .next()
+        .unwrap_or("")
+        .to_lowercase();
+    if lower.ends_with(".gif") || lower.ends_with(".mp4") || lower.ends_with(".webm") || lower.ends_with(".mkv") {
+        return Ok(String::new());
+    }
+
+    let thumbs_dir = thumb_cache::get_thumbs_dir(&app)?;
+
+    // Case 1: Local folder image — generate/serve 560x360 JPEG thumbnail from SSD cache.
+    if let Some(local) = real_path.filter(|p| !p.is_empty()) {
+        let thumb_path = thumb_cache::get_or_create_thumbnail(
+            thumbs_dir,
+            local.clone(),
+            format!("local:{}", local),
+        )
+        .await?;
+        return Ok(thumb_path.to_string_lossy().replace('\\', "/"));
+    }
+
+    // Case 2: Remote image already cached locally — generate/serve tiny JPEG thumbnail.
+    let cache_dir = get_cache_dir(&app)?;
+    let cached_full = cache_file_path(&cache_dir, &url);
+    if cached_full.exists() {
+        let full_str = cached_full.to_string_lossy().to_string();
+        if let Ok(thumb_path) = thumb_cache::get_or_create_thumbnail(
+            thumbs_dir,
+            full_str,
+            format!("remote:{}", url),
+        )
+        .await
+        {
+            return Ok(thumb_path.to_string_lossy().replace('\\', "/"));
+        }
+        return Ok(cached_full.to_string_lossy().replace('\\', "/"));
+    }
+
+    Ok(String::new())
+}
+
+#[tauri::command]
 async fn get_cached_image(app: tauri::AppHandle, url: String) -> Result<String, String> {
     let cache_dir = get_cache_dir(&app)?;
     let file_path = cache_file_path(&cache_dir, &url);
@@ -433,7 +596,7 @@ async fn get_cached_image(app: tauri::AppHandle, url: String) -> Result<String, 
 async fn sync_all_wallpapers(app: tauri::AppHandle, urls: Vec<String>) -> Result<(), String> {
     let cache_dir = get_cache_dir(&app)?;
     tauri::async_runtime::spawn(async move {
-        let semaphore = Arc::new(tokio::sync::Semaphore::new(8));
+        let semaphore = Arc::new(tokio::sync::Semaphore::new(2));
         let mut tasks = tokio::task::JoinSet::new();
 
         for url in urls {
@@ -844,6 +1007,331 @@ fn get_video_wallpaper_url() -> Result<Option<String>, String> {
 }
 
 #[tauri::command]
+fn get_pending_unveil_payload() -> Result<Option<UnveilPayload>, String> {
+    PENDING_UNVEIL_PAYLOAD.lock().map(|g| g.clone()).map_err(|e| e.to_string())
+}
+
+#[cfg(target_os = "windows")]
+async fn spawn_unveil_video_host(
+    app: &tauri::AppHandle,
+    initial_query: String,
+    kind_label: &str,
+    source_url: String,
+) -> Result<(), String> {
+    let (monitor_name, target_rect, dpi_scale) = wallpaper_engine::win::resolve_target_rect(None);
+    let (host_parent, host_insert, host_worker, host_progman, host_raised, host_class) = {
+        let host = wallpaper_engine::win::resolve_desktop_host()
+            .ok_or_else(|| "Could not find the Windows desktop host window".to_string())?;
+        let host_class = wallpaper_engine::win::window_class_name(host.parent);
+        (
+            host.parent as usize,
+            host.insert_after as usize,
+            host.worker_w as usize,
+            host.progman as usize,
+            host.is_raised_desktop,
+            host_class,
+        )
+    };
+
+    let window = tauri::WebviewWindowBuilder::new(
+        app,
+        "video_bg",
+        tauri::WebviewUrl::App(initial_query.parse().unwrap()),
+    )
+    .title("CozyPixels Video Wallpaper")
+    .decorations(false)
+    .shadow(false)
+    .transparent(false)
+    .background_color(tauri::window::Color(0, 0, 0, 255))
+    .additional_browser_args(wallpaper_engine::WALLPAPER_BROWSER_ARGS)
+    .resizable(false)
+    .skip_taskbar(true)
+    .visible(false)
+    .inner_size(
+        (target_rect.width.max(1) as f64 / dpi_scale).round().max(1.0),
+        (target_rect.height.max(1) as f64 / dpi_scale).round().max(1.0),
+    )
+    .position(
+        (target_rect.x as f64 / dpi_scale).round(),
+        (target_rect.y as f64 / dpi_scale).round(),
+    )
+    .build()
+    .map_err(|e| e.to_string())?;
+
+    let _ = window.set_ignore_cursor_events(true);
+
+    let hwnd = window.hwnd().map_err(|e| e.to_string())?;
+    let hwnd_id = hwnd.0 as usize;
+
+    let (tx, rx) = std::sync::mpsc::channel::<Result<wallpaper_engine::RectPx, String>>();
+    let app_for_main = app.clone();
+    dispatch_main(&app_for_main, move || {
+        let h = wallpaper_engine::win::DesktopHost {
+            parent: host_parent as winapi::shared::windef::HWND,
+            insert_after: host_insert as winapi::shared::windef::HWND,
+            worker_w: host_worker as winapi::shared::windef::HWND,
+            progman: host_progman as winapi::shared::windef::HWND,
+            is_raised_desktop: host_raised,
+        };
+        let res = unsafe {
+            wallpaper_engine::win::attach_and_position_hwnd_ex(
+                hwnd_id as winapi::shared::windef::HWND,
+                &h,
+                target_rect,
+                true,
+                false,
+            )
+        };
+        let _ = tx.send(res);
+    })?;
+    let _actual = rx
+        .recv_timeout(Duration::from_secs(5))
+        .map_err(|_| "Timed out attaching wallpaper window".to_string())??;
+
+    if let Ok(mut st) = wallpaper_engine::engine_state().lock() {
+        st.wallpaper_kind = kind_label.to_string();
+        st.active_hwnd = hwnd_id;
+        st.parent_hwnd = host_parent;
+        st.worker_w_hwnd = host_worker;
+        st.target_rect = target_rect;
+        st.expected_monitor_name = monitor_name;
+        st.is_raised_desktop = host_raised;
+        st.host_window_class = host_class;
+        st.video_metrics = wallpaper_engine::VideoMetrics {
+            source_url,
+            rendering_mode: "CENTER_CROP".to_string(),
+            hw_accel_status: "WEBVIEW2_CHROMIUM".to_string(),
+            ..Default::default()
+        };
+    }
+
+    Ok(())
+}
+
+#[tauri::command]
+async fn apply_wallpaper_with_unveil(
+    app: tauri::AppHandle,
+    kind: String,
+    url: String,
+    player_url: Option<String>,
+    settings: UnveilSettings,
+) -> Result<u64, String> {
+    let is_static = kind == "static";
+    let generation = wallpaper_engine::WALLPAPER_GENERATION
+        .fetch_add(1, std::sync::atomic::Ordering::SeqCst)
+        + 1;
+
+    // Resolve and validate the incoming asset BEFORE disturbing the active wallpaper.
+    // Always pass the already-downloaded local path to video_bg so it never re-downloads remotely.
+    let (resolved_new_url, local_path) = if is_static {
+        let local = resolve_static_local_path(&url).await?;
+        (local.clone(), Some(local))
+    } else {
+        (player_url.unwrap_or_else(|| url.clone()), None)
+    };
+
+    if wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) != generation {
+        return Ok(generation);
+    }
+
+    #[cfg(target_os = "windows")]
+    {
+        let existing_video_bg = app.get_webview_window("video_bg").is_some();
+        let existing_gif = gif_wallpaper::current_hwnd().is_some();
+
+        // Preserve current static desktop wallpaper path before attaching the overlay host.
+        let old_path = if !existing_video_bg {
+            get_current_static_wallpaper()
+        } else {
+            None
+        };
+
+        // If transitioning from native GDI GIF, fall back cleanly to direct swap.
+        if existing_gif || (!settings.enabled) {
+            if is_static {
+                cleanup_live_wallpapers(&app).await?;
+                wallpaper_engine::clear_engine_state();
+                if let Ok(mut guard) = VIDEO_WALLPAPER_URL.lock() {
+                    *guard = None;
+                }
+                if let Ok(mut p) = PENDING_UNVEIL_PAYLOAD.lock() {
+                    *p = None;
+                }
+                if let Some(local) = local_path.as_deref() {
+                    set_wallpaper_os(local)?;
+                }
+            } else {
+                set_video_wallpaper(app.clone(), url, Some(resolved_new_url)).await?;
+            }
+            return Ok(generation);
+        }
+
+        // Static -> Static without a readable current wallpaper falls back cleanly to direct OS swap.
+        if is_static && !existing_video_bg && old_path.is_none() {
+            if let Some(local) = local_path.as_deref() {
+                set_wallpaper_os(local)?;
+            }
+            return Ok(generation);
+        }
+
+        let payload = UnveilPayload {
+            generation,
+            kind: if is_static { "static".to_string() } else { "video".to_string() },
+            old_path,
+            new_url: resolved_new_url.clone(),
+            local_path: local_path.clone(),
+            settings,
+        };
+
+        if let Ok(mut p) = PENDING_UNVEIL_PAYLOAD.lock() {
+            *p = Some(payload.clone());
+        }
+        if !is_static {
+            if let Ok(mut guard) = VIDEO_WALLPAPER_URL.lock() {
+                *guard = Some(resolved_new_url.clone());
+            }
+        }
+
+        if existing_video_bg {
+            // Reuse existing video_bg WebView2 window — zero window teardown/rebuild!
+            if !is_static {
+                if let Ok(mut st) = wallpaper_engine::engine_state().lock() {
+                    st.wallpaper_kind = "video".to_string();
+                    st.video_metrics.source_url = resolved_new_url;
+                }
+            }
+            let _ = app.emit_to("video_bg", "unveil-apply", &payload);
+        } else {
+            let kind_label = if is_static { "static_transition" } else { "video" };
+            spawn_unveil_video_host(
+                &app,
+                "/?unveil=1".to_string(),
+                kind_label,
+                resolved_new_url,
+            )
+            .await?;
+        }
+        return Ok(generation);
+    }
+
+    #[cfg(not(target_os = "windows"))]
+    {
+        if is_static {
+            if let Some(local) = local_path.as_deref() {
+                cleanup_live_wallpapers_noop();
+                set_wallpaper_os(local)?;
+            }
+        } else {
+            set_video_wallpaper(app, url, Some(resolved_new_url)).await?;
+        }
+        Ok(generation)
+    }
+}
+
+#[cfg(not(target_os = "windows"))]
+fn cleanup_live_wallpapers_noop() {}
+
+#[tauri::command]
+async fn show_unveil_host(app: tauri::AppHandle, generation: u64) -> Result<(), String> {
+    if generation > 0
+        && wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) != generation
+    {
+        return Ok(());
+    }
+    #[cfg(target_os = "windows")]
+    {
+        let (tx, rx) = std::sync::mpsc::channel::<()>();
+        let app_for_main = app.clone();
+        dispatch_main(&app, move || {
+            if let Some(win) = app_for_main.get_webview_window("video_bg") {
+                if let Ok(hwnd) = win.hwnd() {
+                    unsafe {
+                        let raw: winapi::shared::windef::HWND = std::mem::transmute(hwnd);
+                        winapi::um::winuser::ShowWindow(raw, winapi::um::winuser::SW_SHOWNA);
+                        winapi::um::winuser::SetWindowPos(
+                            raw,
+                            std::ptr::null_mut(),
+                            0,
+                            0,
+                            0,
+                            0,
+                            winapi::um::winuser::SWP_NOMOVE
+                                | winapi::um::winuser::SWP_NOSIZE
+                                | winapi::um::winuser::SWP_NOZORDER
+                                | winapi::um::winuser::SWP_NOACTIVATE
+                                | winapi::um::winuser::SWP_SHOWWINDOW,
+                        );
+                        winapi::um::wingdi::GdiFlush();
+                    }
+                }
+            }
+            let _ = tx.send(());
+        })?;
+        let _ = rx.recv_timeout(Duration::from_millis(800));
+    }
+    #[cfg(not(target_os = "windows"))]
+    let _ = app;
+    Ok(())
+}
+
+#[tauri::command]
+async fn commit_unveil_static_wallpaper(
+    app: tauri::AppHandle,
+    generation: u64,
+    local_path: String,
+) -> Result<(), String> {
+    if wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) != generation {
+        return Ok(());
+    }
+
+    set_wallpaper_os(&local_path)?;
+
+    if let Ok(mut guard) = VIDEO_WALLPAPER_URL.lock() {
+        *guard = None;
+    }
+    if let Ok(mut p) = PENDING_UNVEIL_PAYLOAD.lock() {
+        if p.as_ref().map(|x| x.generation) == Some(generation) {
+            *p = None;
+        }
+    }
+
+    #[cfg(target_os = "windows")]
+    {
+        // Let Explorer finish painting the updated static wallpaper underneath before removing host.
+        tokio::time::sleep(Duration::from_millis(450)).await;
+        if wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) == generation {
+            cleanup_live_wallpapers(&app).await?;
+            wallpaper_engine::clear_engine_state();
+        }
+    }
+    #[cfg(not(target_os = "windows"))]
+    let _ = app;
+
+    Ok(())
+}
+
+#[tauri::command]
+async fn cancel_unveil_static_host(app: tauri::AppHandle, generation: u64) -> Result<(), String> {
+    if wallpaper_engine::WALLPAPER_GENERATION.load(std::sync::atomic::Ordering::SeqCst) != generation {
+        return Ok(());
+    }
+    let is_transient = wallpaper_engine::engine_state()
+        .lock()
+        .map(|st| st.wallpaper_kind == "static_transition")
+        .unwrap_or(false);
+    if is_transient {
+        #[cfg(target_os = "windows")]
+        {
+            cleanup_live_wallpapers(&app).await?;
+        }
+        #[cfg(not(target_os = "windows"))]
+        let _ = app;
+        wallpaper_engine::clear_engine_state();
+    }
+    Ok(())
+}
+
+#[tauri::command]
 fn report_video_metrics(metrics: wallpaper_engine::VideoMetrics) -> Result<(), String> {
     wallpaper_engine::update_video_metrics(metrics);
     Ok(())
@@ -1101,10 +1589,16 @@ pub fn run() {
             download_and_save_wallpaper,
             copy_local_wallpaper,
             get_cached_image,
+            get_thumbnail,
             delete_cached_wallpaper,
             set_video_wallpaper,
             sync_all_wallpapers,
             get_video_wallpaper_url,
+            get_pending_unveil_payload,
+            apply_wallpaper_with_unveil,
+            show_unveil_host,
+            commit_unveil_static_wallpaper,
+            cancel_unveil_static_host,
             report_video_metrics,
             set_diagnostics_streaming,
             get_power_state,

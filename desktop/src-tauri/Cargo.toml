@@ -22,6 +22,7 @@ tauri-plugin-dialog = "2"
 tauri-plugin-process = "2"
 url = "2"
 sha2 = "0.10"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "bmp"] }
 
 [target.'cfg(windows)'.dependencies]
 winapi = { version = "0.3", features = ["winuser", "windef", "wingdi", "libloaderapi", "errhandlingapi"] }

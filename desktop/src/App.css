@@ -510,6 +510,9 @@ body {
 .gallery {
   flex: 1;
   overflow-y: auto;
+  overflow-anchor: none;
+  overscroll-behavior: contain;
+  transform: translateZ(0);
   padding: 8px 24px 32px;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -538,9 +541,9 @@ body {
 
 .card {
   position: relative;
-  contain: layout paint;
+  contain: layout style paint;
   content-visibility: auto;
-  contain-intrinsic-size: 200px;
+  contain-intrinsic-size: auto 200px;
   border-radius: 16px;
   overflow: hidden;
   height: 200px;
@@ -560,12 +563,7 @@ body {
 .card__skeleton {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg,
-      var(--md-sys-color-surface-container) 25%,
-      var(--md-sys-color-surface-container-high) 50%,
-      var(--md-sys-color-surface-container) 75%);
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite linear;
+  background: var(--md-sys-color-surface-container-high);
 }
 
 .card__img {

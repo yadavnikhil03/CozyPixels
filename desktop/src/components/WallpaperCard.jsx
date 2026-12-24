@@ -9,20 +9,22 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
   const [error, setError] = useState(false);
   const [imageFallback, setImageFallback] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [inView, setInView] = useState(() => typeof IntersectionObserver === 'undefined');
+  const cardRef = useRef(null);
   const videoRef = useRef(null);
 
-  const baseImageUrl = useMemo(() => 
-    wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://') 
-      ? wallpaper.path 
+  const baseImageUrl = useMemo(() =>
+    wallpaper.path.startsWith('http') || wallpaper.path.startsWith('asset://')
+      ? wallpaper.path
       : `${STATIC_URL}${wallpaper.path}`,
     [wallpaper.path]
   );
-  
-  const cachedImageUrl = useCachedImage(baseImageUrl);
-  const imageUrl = imageFallback ? baseImageUrl : (cachedImageUrl || baseImageUrl);
+
+  const cachedImageUrl = useCachedImage(baseImageUrl, wallpaper.realPath || null);
+  const imageUrl = imageFallback ? baseImageUrl : cachedImageUrl;
 
   const handleImageError = () => {
-    if (!imageFallback && cachedImageUrl !== baseImageUrl) {
+    if (!imageFallback && cachedImageUrl && cachedImageUrl !== baseImageUrl) {
       setImageFallback(true);
       setLoaded(false);
     } else {
@@ -34,13 +36,38 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
 
   const isVideo = useMemo(() => {
     const p = wallpaper.path.toLowerCase();
-
-    const isMp4 = p.endsWith('.mp4');
-    const isWebm = p.endsWith('.webm');
-    const isMkv = p.endsWith('.mkv');
-
-    return isMp4 || isWebm || isMkv;
+    return p.endsWith('.mp4') || p.endsWith('.webm') || p.endsWith('.mkv');
   }, [wallpaper.path]);
+
+  // Append #t=0.1 media fragment so WebView2 decodes a crisp thumbnail frame instead of staying black.
+  const videoThumbUrl = useMemo(() => {
+    if (!isVideo || !imageUrl) return imageUrl;
+    if (imageUrl.includes('#')) return imageUrl;
+    return `${imageUrl}#t=0.1`;
+  }, [isVideo, imageUrl]);
+
+  // Gate video decoder creation to cards near the viewport to keep folders snappy.
+  useEffect(() => {
+    if (!isVideo || inView) return undefined;
+    const node = cardRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') {
+      setInView(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '250px' },
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, [isVideo, inView]);
+
+  const shouldMountVideo = inView || isHovered;
 
   useEffect(() => {
     const syncPlayback = () => {
@@ -54,22 +81,23 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
     syncPlayback();
     document.addEventListener('visibilitychange', syncPlayback);
     return () => document.removeEventListener('visibilitychange', syncPlayback);
-  }, [isHovered]);
+  }, [isHovered, shouldMountVideo]);
 
   return (
     <div
-      className={`card fade-in ${selectionMode ? 'selection-mode' : ''} ${isSelected ? 'selected' : ''}`}
+      ref={cardRef}
+      className={`card ${selectionMode ? 'selection-mode' : ''} ${isSelected ? 'selected' : ''}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onClick={() => {
         if (selectionMode) {
           onToggleSelect(wallpaper);
-        } else if (loaded) {
+        } else if (loaded || isVideo) {
           onPreview(wallpaper);
         }
       }}
-      onDoubleClick={() => !selectionMode && loaded && onSetWallpaper(wallpaper)}
-      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); loaded && onPreview(wallpaper); } }}
+      onDoubleClick={() => !selectionMode && (loaded || isVideo) && onSetWallpaper(wallpaper)}
+      onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); (loaded || isVideo) && onPreview(wallpaper); } }}
       role="button"
       tabIndex={0}
       aria-label={`${displayName} — ${wallpaper.category}`}
@@ -83,18 +111,21 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
       {error ? (
         <div className="card__error"><LuImage size={22} /><span>Failed to load</span></div>
       ) : isVideo ? (
-        <video
-          ref={videoRef}
-          src={imageUrl}
-          className="card__img"
-          loop
-          muted
-          playsInline
-          preload="metadata"
-          onLoadedData={() => setLoaded(true)}
-          onError={handleImageError}
-        />
-      ) : (
+        shouldMountVideo ? (
+          <video
+            ref={videoRef}
+            src={videoThumbUrl}
+            className="card__img"
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            onLoadedMetadata={() => setLoaded(true)}
+            onLoadedData={() => setLoaded(true)}
+            onError={handleImageError}
+          />
+        ) : null
+      ) : imageUrl ? (
         <img
           src={imageUrl}
           alt={displayName}
@@ -102,11 +133,10 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
           onError={handleImageError}
           className="card__img"
           loading="lazy"
-          fetchPriority="low"
           decoding="async"
         />
-      )}
-      
+      ) : null}
+
       {isVideo && (
         <div style={{ position: 'absolute', top: '10px', left: '10px', background: 'rgba(0,0,0,0.6)', padding: '4px 8px', borderRadius: '12px', zIndex: 5 }}>
           <LuPlay size={14} color="#fff" />
@@ -124,7 +154,7 @@ export const WallpaperCard = React.memo(({ wallpaper, onSetWallpaper, onPreview,
               onClick={e => { e.stopPropagation(); onToggleFavorite(wallpaper); }}
               title="Toggle Favorite"
             >
-              <LuStar size={15} fill={isFavorite ? "currentColor" : "none"} />
+              <LuStar size={15} fill={isFavorite ? 'currentColor' : 'none'} />
             </button>
             <button
               className={`card__btn card__btn--set ${setting ? 'loading' : ''}`}

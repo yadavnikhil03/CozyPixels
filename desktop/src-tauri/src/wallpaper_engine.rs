@@ -1285,6 +1285,16 @@ pub mod win {
         target_screen_rect: RectPx,
         is_webview_window: bool,
     ) -> Result<RectPx, String> {
+        attach_and_position_hwnd_ex(hwnd, host, target_screen_rect, is_webview_window, true)
+    }
+
+    pub unsafe fn attach_and_position_hwnd_ex(
+        hwnd: HWND,
+        host: &DesktopHost,
+        target_screen_rect: RectPx,
+        is_webview_window: bool,
+        show_window: bool,
+    ) -> Result<RectPx, String> {
         let _dpi = ThreadDpiScope::enter();
         if hwnd.is_null() || IsWindow(hwnd) == 0 {
             return Err("Target wallpaper HWND is invalid".to_string());
@@ -1340,6 +1350,12 @@ pub mod win {
                 (std::ptr::null_mut(), SWP_NOZORDER)
             };
 
+        let vis_flag = if show_window {
+            SWP_SHOWWINDOW
+        } else {
+            winapi::um::winuser::SWP_HIDEWINDOW
+        };
+
         SetWindowPos(
             hwnd,
             insert_after,
@@ -1347,7 +1363,7 @@ pub mod win {
             local_rect.y,
             local_rect.width,
             local_rect.height,
-            z_flags | SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_SHOWWINDOW,
+            z_flags | SWP_FRAMECHANGED | SWP_NOACTIVATE | vis_flag,
         );
 
         ensure_workerw_bottom(host);
@@ -1370,7 +1386,7 @@ pub mod win {
                 retry_local.y,
                 retry_local.width,
                 retry_local.height,
-                z_flags | SWP_FRAMECHANGED | SWP_NOACTIVATE | SWP_SHOWWINDOW,
+                z_flags | SWP_FRAMECHANGED | SWP_NOACTIVATE | vis_flag,
             );
             ensure_workerw_bottom(host);
             if is_webview_window {

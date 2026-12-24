@@ -26,6 +26,9 @@ import { ConfirmModal } from './components/ConfirmModal.jsx';
 import { DiagnosticsModal } from './components/DiagnosticsModal.jsx';
 import { VideoBackgroundPlayer } from './components/VideoBackgroundPlayer.jsx';
 import { VenomThemeTransition } from './components/VenomThemeTransition.jsx';
+import { WallpaperTransitionsSettings } from './components/WallpaperTransitionsSettings.jsx';
+import { UnveilPreviewModal } from './components/UnveilPreviewModal.jsx';
+import { loadUnveilSettings, saveUnveilSettings } from './unveil/unveilConfig.js';
 import { getVersion } from '@tauri-apps/api/app';
 import { API_URL, STATIC_URL, MEDIA_EXTENSIONS } from './constants.js';
 
@@ -40,6 +43,7 @@ const listen = (...args) => isTauri()
 export default function App() {
   const params = new URLSearchParams(window.location.search);
   const [videoUrl, setVideoUrl] = useState(params.get('videoUrl'));
+  const isUnveilHost = params.get('unveil') === '1';
 
   const isVideoWindow = (() => {
     try {
@@ -51,7 +55,7 @@ export default function App() {
 
   // Sequential, cancellable fallback poller — never runs overlapping retry chains.
   useEffect(() => {
-    if (!isVideoWindow || videoUrl) return;
+    if (!isVideoWindow || videoUrl || isUnveilHost) return;
     let cancelled = false;
     let timerId = null;
     let inFlight = false;
@@ -97,7 +101,11 @@ export default function App() {
       cancelled = true;
       if (timerId !== null) clearTimeout(timerId);
     };
-  }, [isVideoWindow, videoUrl]);
+  }, [isVideoWindow, videoUrl, isUnveilHost]);
+
+  if (isUnveilHost) {
+    return <VideoBackgroundPlayer unveilMode />;
+  }
 
   if (videoUrl) {
     return <VideoBackgroundPlayer initialUrl={videoUrl} />;
@@ -152,7 +160,7 @@ export default function App() {
   const fetchAbortRef = useRef(null);
   const hasCachedCatalogRef = useRef(wallpapers.length > 0);
   const deferredSearch = useDeferredValue(search);
-  const [displayCount, setDisplayCount] = useState(48);
+  const [displayCount, setDisplayCount] = useState(36);
   const [preview, setPreview] = useState(null);
   const [settingWallpaper, setSettingWallpaper] = useState(null);
   const [settingLockScreen, setSettingLockScreen] = useState(null);
@@ -181,6 +189,12 @@ export default function App() {
     } catch {}
     return 'balanced';
   });
+  const [unveilSettings, setUnveilSettings] = useState(() => loadUnveilSettings());
+  const [unveilExpanded, setUnveilExpanded] = useState(false);
+  const [unveilPreviewOpen, setUnveilPreviewOpen] = useState(false);
+  useEffect(() => {
+    saveUnveilSettings(unveilSettings);
+  }, [unveilSettings]);
 
   // One-shot glossy black symbiote tendril & silk-bridge sweep on theme switch.
   // Zero App re-renders per frame; instant cancel & retarget on rapid switches.
@@ -297,7 +311,7 @@ export default function App() {
   const [rotateExpanded, setRotateExpanded] = useState(false);
 
   useEffect(() => {
-    setDisplayCount(48);
+    setDisplayCount(36);
     galleryRef.current?.scrollTo?.({ top: 0, behavior: 'auto' });
   }, [category, deferredSearch]);
 
@@ -322,8 +336,10 @@ export default function App() {
   const loaderRef = useCallback(node => {
     if (observerRef.current) observerRef.current.disconnect();
     observerRef.current = new IntersectionObserver(entries => {
-      if (entries[0].isIntersecting) setDisplayCount(c => c + 24);
-    }, { rootMargin: '300px' });
+      if (entries[0].isIntersecting) {
+        React.startTransition(() => setDisplayCount(c => c + 24));
+      }
+    }, { rootMargin: '600px' });
     if (node) observerRef.current.observe(node);
   }, []);
 
@@ -345,7 +361,10 @@ export default function App() {
           localStorage.setItem('cozy_wallpapers_catalog', JSON.stringify(d));
           const urls = d.map(w => w.path.startsWith('http') ? w.path : `${STATIC_URL}${w.path}`);
           if (urls.length > 0) {
-            invoke('sync_all_wallpapers', { urls }).catch(console.error);
+            // Defer background catalog prefetch so visible thumbnails & local folders get full bandwidth first.
+            setTimeout(() => {
+              invoke('sync_all_wallpapers', { urls }).catch(console.error);
+            }, 3000);
           }
         } 
       })
@@ -379,61 +398,116 @@ export default function App() {
 
   useEffect(() => {
     localStorage.setItem('cozy_localFolders', JSON.stringify(localFolders));
+    if (localFolders.length === 0) {
+      setCustomWallpapers([]);
+      return undefined;
+    }
+
     let cancelled = false;
-    
+    const DURATION_CACHE_KEY = 'cozy_local_video_durations';
+    let durationCache = {};
+    try {
+      durationCache = JSON.parse(localStorage.getItem(DURATION_CACHE_KEY) || '{}') || {};
+    } catch {
+      durationCache = {};
+    }
+
+    const persistDurationCache = () => {
+      try {
+        localStorage.setItem(DURATION_CACHE_KEY, JSON.stringify(durationCache));
+      } catch {}
+    };
+
     const getVideoDuration = (url) => new Promise((resolve) => {
       const video = document.createElement('video');
       video.preload = 'metadata';
-      video.onloadedmetadata = () => {
-        resolve(video.duration);
-        video.src = '';
+      video.muted = true;
+      let settled = false;
+      const done = (val) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        video.onloadedmetadata = null;
+        video.onerror = null;
+        try {
+          video.removeAttribute('src');
+          video.load();
+        } catch {}
+        resolve(Number.isFinite(val) ? val : 0);
       };
-      video.onerror = () => resolve(0);
+      const timer = setTimeout(() => done(0), 2500);
+      video.onloadedmetadata = () => done(video.duration);
+      video.onerror = () => done(0);
       video.src = url;
-      setTimeout(() => resolve(0), 3000);
     });
 
     async function scanLocal() {
-       try {
-         const results = await Promise.allSettled(
-           localFolders.map(folder => invoke('scan_local_directory', { path: folder }))
-         );
-         if (cancelled) return;
-         let arr = [];
-         
-         for (let i = 0; i < results.length; i++) {
-           const res = results[i];
-           if (res.status === 'fulfilled') {
-             const folder = localFolders[i];
-             const processedPaths = await Promise.all(res.value.map(async (p) => {
-               if (cancelled) return null;
-               const pClean = p.replace(/\\/g, '/');
-               const localUrl = convertFileSrc(pClean);
-               
-               if (/\.(mp4|webm|mkv)$/i.test(pClean)) {
-                 const duration = await getVideoDuration(localUrl);
-                 if (duration > 60) return null;
-               }
-               
-               return {
-                 name: pClean.split('/').pop(),
-                 path: localUrl,
-                 realPath: pClean,
-                 category: `Local: ${folder.split('\\').pop()?.split('/').pop()}`,
-                 downloadPath: localUrl
-               };
-             }));
-             
-             arr.push(...processedPaths.filter(Boolean));
-           } else {
-             console.error('Local scan error:', res.reason);
-           }
-         }
-         
-         if (!cancelled) setCustomWallpapers(arr);
-       } catch (e) {
-         console.error('Parallel scan error:', e);
-       }
+      try {
+        const results = await Promise.allSettled(
+          localFolders.map(folder => invoke('scan_local_directory', { path: folder }))
+        );
+        if (cancelled) return;
+
+        const immediate = [];
+        const videosToProbe = [];
+
+        for (let i = 0; i < results.length; i++) {
+          const res = results[i];
+          if (res.status === 'fulfilled') {
+            const folder = localFolders[i];
+            const folderLabel = folder.split('\\').pop()?.split('/').pop();
+            for (const p of res.value) {
+              const pClean = p.replace(/\\/g, '/');
+              const isVid = /\.(mp4|webm|mkv)$/i.test(pClean);
+              if (isVid && typeof durationCache[pClean] === 'number' && durationCache[pClean] > 60) {
+                continue;
+              }
+              const localUrl = convertFileSrc(pClean);
+              immediate.push({
+                name: pClean.split('/').pop(),
+                path: localUrl,
+                realPath: pClean,
+                category: `Local: ${folderLabel}`,
+                downloadPath: localUrl,
+              });
+              if (isVid && typeof durationCache[pClean] !== 'number') {
+                videosToProbe.push({ pClean, localUrl });
+              }
+            }
+          } else {
+            console.error('Local scan error:', res.reason);
+          }
+        }
+
+        // Publish all local folders immediately without blocking on video metadata probes.
+        if (!cancelled) setCustomWallpapers(immediate);
+
+        // Lazily probe uncached video durations (max 2 concurrent) so Chromium media pool stays fast.
+        if (videosToProbe.length > 0 && !cancelled) {
+          const tooLong = new Set();
+          let cursor = 0;
+          const workerCount = Math.min(2, videosToProbe.length);
+          const worker = async () => {
+            while (!cancelled && cursor < videosToProbe.length) {
+              const item = videosToProbe[cursor++];
+              const duration = await getVideoDuration(item.localUrl);
+              if (duration > 0) {
+                durationCache[item.pClean] = duration;
+                if (duration > 60) tooLong.add(item.pClean);
+              }
+            }
+          };
+          await Promise.all(Array.from({ length: workerCount }, () => worker()));
+          if (!cancelled) {
+            persistDurationCache();
+            if (tooLong.size > 0) {
+              setCustomWallpapers(prev => prev.filter(w => !tooLong.has(w.realPath)));
+            }
+          }
+        }
+      } catch (e) {
+        console.error('Parallel scan error:', e);
+      }
     }
     scanLocal();
     return () => { cancelled = true; };
@@ -641,6 +715,16 @@ export default function App() {
     return () => { u.then(fn => fn()); };
   }, [addToast]);
 
+  useEffect(() => {
+    const u = listen('unveil-status', e => {
+      const payload = e?.payload;
+      if (payload && payload.ok === false && payload.error) {
+        addToast(`Transition failed: ${payload.error}`, 'error');
+      }
+    });
+    return () => { u.then(fn => fn()); };
+  }, [addToast]);
+
   const handleSetWallpaper = useCallback(async (wallpaper) => {
     if (!wallpaper?.path) {
       addToast('Wallpaper is unavailable', 'error');
@@ -651,19 +735,44 @@ export default function App() {
        : `${STATIC_URL}${wallpaper.path}`;
        
     const rustUrl = wallpaper.realPath || (url.startsWith('asset://localhost/') ? url.replace('asset://localhost/', '') : url);
-       
-    const isAnimatedDesktop = wallpaper.path.toLowerCase().endsWith('.mp4') || wallpaper.path.toLowerCase().endsWith('.webm') || wallpaper.path.toLowerCase().endsWith('.mkv') || wallpaper.path.toLowerCase().endsWith('.gif');
+    const lowerPath = wallpaper.path.toLowerCase();
+    const isGifDesktop = lowerPath.endsWith('.gif');
+    const isVideoDesktop = lowerPath.endsWith('.mp4') || lowerPath.endsWith('.webm') || lowerPath.endsWith('.mkv');
        
     setSettingWallpaper(wallpaper.path);
     try {
-      if (isAnimatedDesktop) {
+      if (isGifDesktop) {
         const playerUrl = rustUrl.startsWith('http://') || rustUrl.startsWith('https://')
           ? rustUrl
           : convertFileSrc(rustUrl);
         await invoke('set_video_wallpaper', { url: rustUrl, playerUrl });
         addToast('Live wallpaper set', 'wallpaper');
+      } else if (isVideoDesktop) {
+        const playerUrl = rustUrl.startsWith('http://') || rustUrl.startsWith('https://')
+          ? rustUrl
+          : convertFileSrc(rustUrl);
+        if (unveilSettings.enabled) {
+          await invoke('apply_wallpaper_with_unveil', {
+            kind: 'video',
+            url: rustUrl,
+            playerUrl,
+            settings: unveilSettings,
+          });
+        } else {
+          await invoke('set_video_wallpaper', { url: rustUrl, playerUrl });
+        }
+        addToast('Live wallpaper set', 'wallpaper');
       } else {
-        await invoke('set_wallpaper', { url: rustUrl });
+        if (unveilSettings.enabled) {
+          await invoke('apply_wallpaper_with_unveil', {
+            kind: 'static',
+            url: rustUrl,
+            playerUrl: null,
+            settings: unveilSettings,
+          });
+        } else {
+          await invoke('set_wallpaper', { url: rustUrl });
+        }
         addToast('Wallpaper set', 'wallpaper');
       }
       return true;
@@ -673,7 +782,7 @@ export default function App() {
     } finally {
       setSettingWallpaper(null);
     }
-  }, [addToast]);
+  }, [addToast, unveilSettings]);
 
   const handleSetLockScreen = useCallback(async (wallpaper) => {
     if (!wallpaper?.path) {
@@ -1045,6 +1154,14 @@ export default function App() {
               </div>
             </div>
 
+            <WallpaperTransitionsSettings
+              settings={unveilSettings}
+              onChange={setUnveilSettings}
+              expanded={unveilExpanded}
+              onToggleExpanded={() => setUnveilExpanded(v => !v)}
+              onOpenPreview={() => setUnveilPreviewOpen(true)}
+            />
+
             <div className="panel-row" style={{ flexDirection: 'column', alignItems: 'stretch', gap: '6px' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingLeft: '2px' }}>
                 <span className="panel-title" style={{ fontSize: '12px' }}>Performance Profile</span>
@@ -1265,6 +1382,13 @@ export default function App() {
         onRefresh={loadDiagnostics}
         onReapply={handleReapplyGeometry}
         onCopy={handleCopyDiagnostics}
+      />
+
+      <UnveilPreviewModal
+        show={unveilPreviewOpen}
+        onClose={() => setUnveilPreviewOpen(false)}
+        settings={unveilSettings}
+        wallpapers={allWallpapers}
       />
 
       <VenomThemeTransition ref={venomTransitionRef} />
