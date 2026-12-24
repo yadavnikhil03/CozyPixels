@@ -11,6 +11,11 @@ const problems = [];
 
 const { generateCatalog } = createRequire(import.meta.url)('../backend/generate.js');
 const expected = generateCatalog();
+for (const w of expected) {
+  if (w.duplicateOf && w.duplicateOf !== w.path) {
+    problems.push(`${w.path} is a copy of ${w.duplicateOf}. Delete it and list the original in backend/shared-wallpapers.json`);
+  }
+}
 for (const file of ['backend/wallpapers.json', 'frontend/public/wallpapers.json']) {
   if (!isDeepStrictEqual(JSON.parse(readFileSync(join(root, file), 'utf8')), expected)) {
     problems.push(`${file} is out of date. Run: node backend/generate.js`);

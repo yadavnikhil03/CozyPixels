@@ -4,6 +4,8 @@ const path = require('path');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'frontend', 'public');
 const OUTPUTS = [path.join(__dirname, 'wallpapers.json'), path.join(PUBLIC_DIR, 'wallpapers.json')];
+// Images that belong to more than one collection: { collection: [path of the one file] }.
+const SHARED = require('./shared-wallpapers.json');
 const EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.webm']);
 
 // File systems list entries in different orders; sort so every machine
@@ -38,12 +40,25 @@ function markDuplicates(wallpapers) {
   });
 }
 
-const generateCatalog = () =>
-  markDuplicates(
+function generateCatalog() {
+  const collections = new Map(
     listEntries(PUBLIC_DIR)
       .filter((entry) => entry.isDirectory())
-      .flatMap((entry) => findWallpapers(path.join(PUBLIC_DIR, entry.name), entry.name)),
+      .map(({ name }) => [name, findWallpapers(path.join(PUBLIC_DIR, name), name)]),
   );
+  const files = markDuplicates([...collections.values()].flat());
+  const byPath = new Map(files.map((w) => [w.path, w]));
+
+  const names = [...new Set([...collections.keys(), ...Object.keys(SHARED)])].map((name) => ({ name })).sort(byName);
+  return names.flatMap(({ name: category }) => [
+    ...files.filter((w) => w.category === category),
+    ...(SHARED[category] ?? []).map((shared) => {
+      const original = byPath.get(shared);
+      if (!original) throw new Error(`shared-wallpapers.json lists a missing file: ${shared}`);
+      return { ...original, category, duplicateOf: shared };
+    }),
+  ]);
+}
 
 if (require.main === module) {
   const catalog = generateCatalog();

@@ -62,7 +62,7 @@ export function wallpapersInView(view, { catalog, local, favorites }) {
     return local.filter((w) => w.folder === folder);
   }
   const all = [...local, ...catalog];
-  if (view === 'favorites') return all.filter((w) => favorites.has(w.path));
+  if (view === 'favorites') return withoutDuplicates(all.filter((w) => favorites.has(w.path)));
   if (view === 'live') return withoutDuplicates(all.filter(isLive));
   return withoutDuplicates(all);
 }
