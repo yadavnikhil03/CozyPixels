@@ -47,7 +47,7 @@ production-facing package has at least one reproducible validation command.
 - [x] Make catalog and sitemap generation deterministic and verify the
   catalog in CI.
 - [x] Add CI checks for frontend, backend, desktop, and extension changes.
-- [ ] Document versioning, signing/secrets ownership, and release smoke checks.
+- [x] Document versioning, signing secrets and the release steps in the README.
 
 **Exit criteria:** a pull request cannot publish a broken catalog or an
 unvalidated package; release steps are repeatable by a second maintainer.
