@@ -423,6 +423,4 @@
 .splash__title .pixels { color: #ffb784; }
 @keyframes sunrise { from { transform: translateY(30vh); } }
 @keyframes glow { from { opacity: 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .splash__sun, .splash__glow { animation: none; }
-}
+

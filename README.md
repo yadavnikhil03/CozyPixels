@@ -27,7 +27,7 @@ The standalone desktop app gives you a beautiful native experience to manage and
 - Browse the collection or add folders from your own computer.
 - Play GIF, MP4 and WebM files as live wallpapers behind your desktop icons.
 - Change the wallpaper automatically on a timer.
-- Choose a light, dark or Doomsday theme.
+- Choose a light, dark, Doomsday or Spider-Man theme.
 - Keep running in the system tray, and optionally start at login.
 - Optionally keep the whole library offline (about 700 MB).
 

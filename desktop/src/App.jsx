@@ -3,9 +3,11 @@ import { AnimatePresence, MotionConfig } from 'motion/react';
 import { open, save } from '@tauri-apps/plugin-dialog';
 import { LuMousePointerClick, LuSearch, LuX } from 'react-icons/lu';
 import './styles/app.css';
+import './styles/scenes.css';
 import './styles/doomsday.css';
+import './styles/spiderman.css';
+import { PixelLoader } from './components/Brand.jsx';
 import { ConfirmDialog, UpdateDialog } from './components/Dialog.jsx';
-import { DoomSplash } from './components/Doomsday.jsx';
 import { Hero } from './components/Hero.jsx';
 import { Preview } from './components/Preview.jsx';
 import { Settings } from './components/Settings.jsx';
@@ -13,6 +15,7 @@ import { Sidebar } from './components/Sidebar.jsx';
 import { Splash } from './components/Splash.jsx';
 import { Toast } from './components/Toast.jsx';
 import { WallpaperCard } from './components/WallpaperCard.jsx';
+import { useAnimations } from './hooks/useAnimations.js';
 import { useAutoRotate } from './hooks/useAutoRotate.js';
 import { useCatalog } from './hooks/useCatalog.js';
 import { useLocalFolders } from './hooks/useLocalFolders.js';
@@ -23,12 +26,12 @@ import { useToasts } from './hooks/useToasts.js';
 import { useUpdater } from './hooks/useUpdater.js';
 import { pickOfTheDay, searchWallpapers, sourceOf, titleOf, viewTitle, wallpapersInView } from './lib/catalog.js';
 import { errorText, invoke, isTauri, subscribe } from './lib/tauri.js';
+import { ClickEffects } from './scenes/ClickEffects.jsx';
+import { hasScene, ThemeScene } from './scenes/ThemeScene.jsx';
 
 const PAGE = 48;
 /** Long enough for the sunrise to read as an intro rather than a flicker. */
 const SPLASH_MS = 1100;
-/** The mask has to close and its eyes light up. */
-const DOOMSDAY_SPLASH_MS = 2000;
 
 const EMPTY_MESSAGES = {
   favorites: ['No favorites yet', 'Press the heart on any wallpaper to keep it here.'],
@@ -44,7 +47,9 @@ function emptyMessage(view, query) {
 export default function App() {
   const [toast, notify] = useToasts();
   const [theme, setTheme] = useTheme();
-  const doomsday = theme === 'doomsday';
+  const [animations, setAnimations] = useAnimations();
+  // Plays over the window at startup and while changing theme: { kind, startup } or { kind, next }.
+  const [scene, setScene] = useState(() => (hasScene(theme) ? { kind: theme, startup: true } : null));
   const { catalog, status: catalogStatus, retry } = useCatalog();
   const { folders, local, addFolder, removeFolder, deleteFiles } = useLocalFolders(notify);
   const [favoriteList, setFavorites] = useStoredState('cozy_favorites', []);
@@ -83,15 +88,16 @@ export default function App() {
   const pick = useMemo(() => pickOfTheDay(catalog), [catalog]);
 
   useEffect(() => {
-    if (introDone) return undefined;
-    const timer = setTimeout(() => setIntroDone(true), doomsday ? DOOMSDAY_SPLASH_MS : SPLASH_MS);
+    const timer = setTimeout(() => setIntroDone(true), SPLASH_MS);
     return () => clearTimeout(timer);
-  }, [introDone, doomsday]);
+  }, []);
 
   const changeTheme = (next) => {
-    setTheme(next);
-    // Switching to Doomsday is an entrance, so it plays its intro.
-    if (next === 'doomsday' && !doomsday) setIntroDone(false);
+    if (next === theme || scene) return;
+    // The theme with a scene plays it, whether you are entering or leaving it.
+    const kind = [next, theme].find(hasScene);
+    if (kind && animations) setScene({ kind, next });
+    else setTheme(next);
   };
 
   const openView = useCallback((next) => {
@@ -239,10 +245,10 @@ export default function App() {
   const [emptyTitle, emptyHint] = emptyMessage(view, query);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={animations ? 'never' : 'always'}>
       <div className="app">
         <Sidebar
-          doomsday={doomsday}
+          theme={theme}
           view={view}
           onView={openView}
           counts={counts}
@@ -313,7 +319,7 @@ export default function App() {
 
           <div className="scroller" ref={scroller}>
             {showHero && (
-              <Hero key={pick.path} doomsday={doomsday} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
+              <Hero key={pick.path} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
             )}
             {visible.length > 0 ? (
               <div className="grid">
@@ -338,13 +344,15 @@ export default function App() {
                   Try again
                 </button>
               </div>
+            ) : loading ? (
+              <div className="empty">
+                <PixelLoader label="Loading wallpapers" />
+              </div>
             ) : (
-              !loading && (
-                <div className="empty">
-                  <h2>{emptyTitle}</h2>
-                  <p>{emptyHint}</p>
-                </div>
-              )
+              <div className="empty">
+                <h2>{emptyTitle}</h2>
+                <p>{emptyHint}</p>
+              </div>
             )}
           </div>
         </main>
@@ -367,6 +375,8 @@ export default function App() {
               key="settings"
               theme={theme}
               setTheme={changeTheme}
+              animations={animations}
+              setAnimations={setAnimations}
               rotate={rotate}
               rotateViews={views}
               downloadFolder={downloadFolder}
@@ -386,8 +396,18 @@ export default function App() {
 
         <Toast toast={toast} />
         <AnimatePresence>
-          {(loading || !introDone) && (doomsday ? <DoomSplash key="doomsday" /> : <Splash key="splash" />)}
+          {(loading || !introDone) && !hasScene(theme) && !scene && <Splash key="splash" />}
         </AnimatePresence>
+        {animations && hasScene(theme) && <ClickEffects theme={theme} />}
+        {scene && (
+          <ThemeScene
+            {...scene}
+            waiting={scene.startup && loading}
+            animate={animations}
+            onCovered={() => scene.next && setTheme(scene.next)}
+            onDone={() => setScene(null)}
+          />
+        )}
       </div>
     </MotionConfig>
   );

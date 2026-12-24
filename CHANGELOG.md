@@ -6,7 +6,8 @@
 
 - New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
 - New app icon, startup screen and loading animation.
-- **Doomsday** theme, under Settings: a hooded iron mask, riveted plate, a cloak for a sidebar and the daily pick seen through cathedral windows.
+- **Doomsday** and **Spider-Man** themes, each with a full-window scene when you switch theme or start the app, plus its own click, hover and loading animations.
+- Animations switch in Settings. It follows your system's motion setting until you change it.
 - **Live** section that collects every GIF and video wallpaper.
 - "Open at login" setting, which starts the app in the tray and restores your live wallpaper.
 

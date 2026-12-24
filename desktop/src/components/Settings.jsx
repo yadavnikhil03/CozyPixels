@@ -8,12 +8,14 @@ import { viewTitle } from '../lib/catalog.js';
 import { forgetCachedImages } from '../hooks/useCachedImage.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { ROTATE_INTERVALS } from '../hooks/useAutoRotate.js';
+import { warmUpScenes } from '../scenes/ThemeScene.jsx';
 
 const THEMES = [
   { label: 'System', value: 'system' },
   { label: 'Light', value: 'light' },
   { label: 'Dark', value: 'dark' },
   { label: 'Doomsday', value: 'doomsday' },
+  { label: 'Spider-Man', value: 'spiderman' },
 ];
 
 function Row({ title, hint, children }) {
@@ -46,9 +48,22 @@ function Segments({ label, options, value, onChange }) {
   );
 }
 
+function ThemePicker({ value, onChange }) {
+  return (
+    <div className="themes" role="radiogroup" aria-label="Theme">
+      {THEMES.map((t) => (
+        <button key={t.value} className="theme" data-theme-id={t.value} role="radio" aria-checked={t.value === value} onClick={() => onChange(t.value)}>
+          <i />
+          {t.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 const megabytes = (bytes) => `${Math.round(bytes / 1e6).toLocaleString()} MB`;
 
-export function Settings({ theme, setTheme, rotate, rotateViews, downloadFolder, onPickDownloadFolder, onClearDownloadFolder, offline, onCheckUpdates, notify, onClose }) {
+export function Settings({ theme, setTheme, animations, setAnimations, rotate, rotateViews, downloadFolder, onPickDownloadFolder, onClearDownloadFolder, offline, onCheckUpdates, notify, onClose }) {
   const ref = useFocusTrap(onClose);
   const [autostart, setAutostart] = useState(null);
   const [version, setVersion] = useState('');
@@ -59,6 +74,8 @@ export function Settings({ theme, setTheme, rotate, rotateViews, downloadFolder,
     isEnabled().then(setAutostart).catch(console.error);
     getVersion().then(setVersion).catch(console.error);
   }, []);
+
+  useEffect(() => (animations ? warmUpScenes() : undefined), [animations]);
 
   const synced = offline.progress?.done;
   useEffect(() => {
@@ -141,10 +158,15 @@ export function Settings({ theme, setTheme, rotate, rotateViews, downloadFolder,
         </section>
 
         <section>
-          <h3>App</h3>
-          <Row title="Theme">
-            <Segments label="Theme" options={THEMES} value={theme} onChange={setTheme} />
+          <h3>Theme</h3>
+          <ThemePicker value={theme} onChange={setTheme} />
+          <Row title="Animations" hint="Theme scenes, click effects and motion">
+            <Switch label="Animations" checked={animations} onChange={() => setAnimations(!animations)} />
           </Row>
+        </section>
+
+        <section>
+          <h3>App</h3>
           <Row title="Open at login" hint="Starts in the tray and restores your live wallpaper">
             <Switch label="Open at login" checked={autostart === true} onChange={toggleAutostart} disabled={autostart === null} />
           </Row>

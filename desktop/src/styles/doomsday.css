@@ -1,191 +1,127 @@
 /*
- * Doomsday: forged iron, a heavy cloak, tarnished gold.
- * Gold marks what you can act on. The green glow is kept for what is alive:
- * the mask's eyes, a running live wallpaper and work in progress.
+ * Doomsday, colored after the film poster: a black figure in front of leaded glass
+ * that is lit in toxic yellow-green, with brushed steel letters edged in electric green.
  */
 [data-theme='doomsday'] {
   color-scheme: dark;
-  --bg: #0e1110;
-  --surface: #191e1c;
-  --raised: #252c29;
-  --line: rgb(205 216 209 / 0.13);
-  --hover: rgb(205 216 209 / 0.08);
-  --text: #e9ebe5;
-  --muted: #a0aaa3;
-  --accent: #cda45c;
-  --on-accent: #1d1406;
-  --danger: #e8806c;
-  --on-danger: #2a0803;
-  --shadow: 0 24px 60px rgb(0 0 0 / 0.7);
-
-  --glow: #a5f0b0;
-  --rivet: radial-gradient(circle at 38% 32%, #b4beb8 0 1px, #56605b 2px, #0a0d0c 3.2px, transparent 3.8px);
-  --steel: linear-gradient(168deg, #2b3330, #1a201e 46%, #141917);
-  --cut: 12px;
-  --chamfer: polygon(
-    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)), 0 var(--cut)
-  );
+  --bg: #050705;
+  --surface: #0c110d;
+  --raised: #172019;
+  --line: rgb(178 222 160 / 0.14);
+  --hover: rgb(178 222 160 / 0.09);
+  --text: #eaf0ea;
+  --muted: #97a698;
+  --accent: #35d84f;
+  --on-accent: #021006;
+  --danger: #ff7f6e;
+  --on-danger: #2c0500;
+  --shadow: 0 24px 60px rgb(0 0 0 / 0.8);
+  --steel: linear-gradient(176deg, #f6faf7 12%, #a9b5ae 46%, #67736c 54%, #d5ded8 88%);
 }
 
-[data-theme='doomsday'] :is(.brand, .topbar h1, .hero h2, .sheet__header h2, .dialog h2, .empty h2, .splash__title) {
-  font-family: 'Grenze Gotisch Variable', serif;
-  font-weight: 560;
-  letter-spacing: 0.005em;
+/* Brushed steel lettering */
+[data-theme='doomsday'] :is(.brand span, .topbar h1, .sheet__header h2, .dialog h2, .empty h2), .scene[data-scene='doomsday'] .splash__title {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0;
 }
-[data-theme='doomsday'] .brand { gap: 8px; font-size: 26px; line-height: 1; padding: 12px 14px 20px; }
-[data-theme='doomsday'] .topbar h1 { font-size: 33px; line-height: 1.2; }
-[data-theme='doomsday'] :is(.sheet__header h2, .empty h2) { font-size: 31px; line-height: 1.2; }
-[data-theme='doomsday'] .dialog h2 { font-size: 26px; line-height: 1.15; }
-
-.doom-eye { fill: #a5f0b0; filter: drop-shadow(0 0 9px #6fdc86); }
-
-/* The cloak: folds that hang from a gold clasp line under the name */
-[data-theme='doomsday'] .sidebar {
-  border-right: 0;
-  box-shadow: inset -1px 0 rgb(0 0 0 / 0.8), inset -2px 0 rgb(205 164 92 / 0.28);
-  background:
-    linear-gradient(rgb(6 10 8 / 0.15), rgb(6 10 8 / 0.78) 88%),
-    repeating-linear-gradient(91deg, transparent 0 14px, rgb(0 0 0 / 0.36) 27px, rgb(143 178 156 / 0.09) 32px, transparent 46px),
-    repeating-linear-gradient(89deg, transparent 0 40px, rgb(0 0 0 / 0.3) 62px, transparent 83px),
-    #21382c;
+[data-theme='doomsday'] :is(.brand span, .topbar h1, .sheet__header h2, .empty h2) {
+  color: transparent;
+  background: var(--steel);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 0 rgb(53 216 79 / 0.75));
+  padding-right: 4px;
 }
-[data-theme='doomsday'] .brand { position: relative; }
-[data-theme='doomsday'] .brand::before {
+[data-theme='doomsday'] .brand span { font-size: 21px; }
+[data-theme='doomsday'] .topbar h1 { font-size: 27px; }
+[data-theme='doomsday'] .hero h2 { font-family: 'Chakra Petch', sans-serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Sidebar: the leaded window, with the light behind it drifting */
+[data-theme='doomsday'] .sidebar { position: relative; isolation: isolate; background: #060a06; border-right-color: #000; }
+[data-theme='doomsday'] .sidebar::before {
   content: '';
   position: absolute;
-  inset: auto 14px 4px;
-  height: 11px;
-  background:
-    radial-gradient(circle, #f3dca0 1px, #b48a45 3px, #5d431c 5px, transparent 5.5px) left / 11px 11px no-repeat,
-    radial-gradient(circle, #f3dca0 1px, #b48a45 3px, #5d431c 5px, transparent 5.5px) right / 11px 11px no-repeat,
-    linear-gradient(#8a6a35, #8a6a35) center / calc(100% - 26px) 1px no-repeat;
+  inset: 0;
+  z-index: -1;
+  background: url('../assets/glass.svg') 0 0 / 248px;
+  mask: radial-gradient(100% 40% at 50% 0, #000, rgb(0 0 0 / 0.3) 80%);
+  animation: backlight 9s ease-in-out infinite alternate;
 }
-[data-theme='doomsday'] .nav { padding-top: 8px; }
-[data-theme='doomsday'] .nav__item { border-radius: 0; color: #bcc7bf; --cut: 7px; }
-[data-theme='doomsday'] :is(.nav__heading, .nav__count) { color: #a3b1a8; }
-[data-theme='doomsday'] .nav__item:hover { clip-path: var(--chamfer); color: var(--text); }
-[data-theme='doomsday'] .nav__item[aria-current] {
-  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%);
-  color: var(--text);
-  background: linear-gradient(90deg, var(--accent) 3px, transparent 3px), var(--steel);
+@keyframes backlight {
+  to { opacity: 0.6; }
 }
-[data-theme='doomsday'] .sidebar__footer { border-top-color: rgb(205 164 92 / 0.28); }
-[data-theme='doomsday'] .now { border-radius: 0; clip-path: var(--chamfer); background: var(--steel); --cut: 9px; }
-[data-theme='doomsday'] .now__dot {
-  width: 16px;
-  height: 6px;
-  background: var(--glow);
-  clip-path: polygon(0 45%, 100% 0, 88% 70%, 14% 100%);
+[data-theme='doomsday'] .sidebar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(rgb(4 8 4 / 0.12), rgb(4 8 4 / 0.6) 24%, rgb(4 8 4 / 0.8));
 }
+[data-theme='doomsday'] .nav__item { color: #c3cfc4; border-radius: 4px; transition: color 0.12s, background 0.12s; }
+[data-theme='doomsday'] :is(.nav__heading, .nav__count) { color: #a7b6a8; }
+[data-theme='doomsday'] .nav__item[aria-current] { color: var(--text); background: linear-gradient(90deg, rgb(53 216 79 / 0.34), rgb(53 216 79 / 0.07)); }
+[data-theme='doomsday'] .nav__marker::after {
+  content: '';
+  position: absolute;
+  inset: 3px auto 3px 12px;
+  width: 3px;
+  background: #b6ff9e;
+  box-shadow: 0 0 12px 2px #35d84f;
+}
+[data-theme='doomsday'] .now { background: rgb(8 14 9 / 0.86); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); }
+[data-theme='doomsday'] .now__dot { box-shadow: 0 0 10px var(--accent); }
 
-/* Hall */
-[data-theme='doomsday'] .main {
-  background: radial-gradient(120% 60% at 60% 0, #232b28, transparent 70%), var(--bg);
-}
-[data-theme='doomsday'] :is(.search, .select, .segments, .toast, .nav__remove) { border-radius: 3px; }
-[data-theme='doomsday'] .segments button { border-radius: 2px; }
-[data-theme='doomsday'] .segments button[aria-checked='true'] { box-shadow: inset 0 -2px var(--accent); }
+/* Light falls in from the window above */
+[data-theme='doomsday'] .main { background: radial-gradient(70% 42% at 62% -8%, rgb(128 180 76 / 0.32), transparent), var(--bg); }
 
-/* Buttons are cut plate; the main one is gold */
-[data-theme='doomsday'] .btn { border-radius: 0; clip-path: var(--chamfer); --cut: 8px; }
-[data-theme='doomsday'] .btn--small { --cut: 6px; }
-[data-theme='doomsday'] :is(.btn--primary, .btn--primary:hover:not(:disabled)) {
-  background: linear-gradient(#ecd08e, #c0934a 48%, #a87b38);
+[data-theme='doomsday'] :is(.btn, .icon-btn, .search, .select, .segments, .segments button, .toast, .dialog, .preview__bar, .preview__nav, .nav__remove, .card__btn, .card__fav, .card__live) { border-radius: 4px; }
+[data-theme='doomsday'] :is(.btn--primary, .btn--primary:hover:not(:disabled), .card__btn--set) {
+  color: var(--on-accent);
+  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.75) 50%, transparent 62%) 120% 0 / 220% 100% no-repeat,
+    linear-gradient(#62ee74, #22b83c);
+  box-shadow: 0 0 22px rgb(53 216 79 / 0.3);
 }
-[data-theme='doomsday'] :is(.btn--glass, .btn--glass:hover:not(:disabled)) { background: rgb(22 28 26 / 0.82); }
-[data-theme='doomsday'] .btn--glass:hover:not(:disabled) { background: #2b3330; }
-[data-theme='doomsday'] :is(.icon-btn, .card__btn, .card__fav) { border-radius: 3px; }
-/* Outlines are cut off by clip-path, so focus is drawn inside the plate. */
-[data-theme='doomsday'] :is(.btn, .nav__item):focus-visible {
-  outline: 0;
-  clip-path: none;
-  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
-}
+[data-theme='doomsday'] :is(.btn--primary, .card__btn--set):hover:not(:disabled) { animation: shine 0.6s var(--ease); }
+[data-theme='doomsday'] :is(.btn--glass, .btn--glass:hover:not(:disabled), .preview__nav) { background: rgb(5 9 6 / 0.7); }
 
-/* The daily pick, through cathedral windows */
-[data-theme='doomsday'] .hero { border-radius: 0; clip-path: var(--chamfer); background: #161b19; --cut: 18px; }
-[data-theme='doomsday'] .hero img { position: absolute; inset: 0 0 0 auto; width: 64%; }
-[data-theme='doomsday'] .hero::after {
-  background:
-    var(--rivet) 22px 20px / 12px 12px no-repeat,
-    var(--rivet) 22px calc(100% - 20px) / 12px 12px no-repeat,
-    linear-gradient(100deg, #252d2a, #181e1c 30%, transparent 37%);
-}
-.doom-windows { position: absolute; inset: 0 0 0 auto; width: 64.2%; height: 100%; }
-.doom-windows__wall { fill: #181e1c; }
-.doom-windows path { vector-effect: non-scaling-stroke; }
-.doom-windows__edge { fill: none; stroke: #6d7872; stroke-width: 2; }
-.doom-windows__bars { fill: none; stroke: #101412; stroke-width: 3; }
-[data-theme='doomsday'] .hero__text { max-width: 33%; }
-[data-theme='doomsday'] .hero__text p { color: var(--muted); }
-[data-theme='doomsday'] .hero__text h2 { font-size: clamp(34px, 3.8vw, 52px); line-height: 0.98; margin: 6px 0 20px; }
-[data-theme='doomsday'] .hero__actions { flex-wrap: wrap; }
+[data-theme='doomsday'] .hero { border-radius: 6px; background: #0a120b; box-shadow: 0 0 0 1px #000, 0 0 0 2px rgb(53 216 79 / 0.22); }
+[data-theme='doomsday'] .hero::after { background: linear-gradient(75deg, rgb(3 7 3 / 0.92), rgb(3 7 3 / 0.35) 48%, transparent 72%); }
 
-/* Wallpapers are plates bolted to the wall */
-[data-theme='doomsday'] .card { border-radius: 0; clip-path: var(--chamfer); background: var(--steel); }
+/* Cards are panes: light runs along the lead and across the glass */
+[data-theme='doomsday'] .card { border-radius: 5px; }
 [data-theme='doomsday'] .card::after {
   content: '';
   position: absolute;
   inset: 0;
+  border-radius: inherit;
   pointer-events: none;
-  clip-path: polygon(
-    evenodd,
-    0 0, 100% 0, 100% 100%, 0 100%, 0 0,
-    13px 4px, calc(100% - 13px) 4px, calc(100% - 4px) 13px, calc(100% - 4px) calc(100% - 13px),
-    calc(100% - 13px) calc(100% - 4px), 13px calc(100% - 4px), 4px calc(100% - 13px), 4px 13px, 13px 4px
-  );
-  background: linear-gradient(150deg, #59645f, #2a322f 40%, #1b211f 70%, #3f4945);
-  transition: filter 0.2s;
+  box-shadow: inset 0 0 0 1px rgb(178 222 160 / 0.16);
+  background: linear-gradient(112deg, transparent 42%, rgb(222 255 190 / 0.42) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat;
+  transition: box-shadow 0.2s;
 }
-[data-theme='doomsday'] .card:is(:hover, :focus-within, [data-selected])::after {
-  background: linear-gradient(150deg, #ecd08e, #97703a 40%, #6e5025 70%, #c89c52);
+[data-theme='doomsday'] .card:is(:hover, :focus-within)::after {
+  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 26px rgb(53 216 79 / 0.34);
+  background-position: -60% 0;
+  transition: background-position 0.75s var(--ease), box-shadow 0.2s;
 }
-[data-theme='doomsday'] .card[data-selected] { outline: 0; }
-[data-theme='doomsday'] .card:hover .card__media { transform: none; }
-[data-theme='doomsday'] .card__bar { padding: 38px 14px 13px 17px; background: linear-gradient(transparent, rgb(8 11 10 / 0.92)); }
-[data-theme='doomsday'] .card__btn--set { background: var(--accent); color: var(--on-accent); }
-[data-theme='doomsday'] .card__fav { top: 13px; right: 13px; background: rgb(12 16 14 / 0.7); }
-[data-theme='doomsday'] .card__fav[aria-pressed='true'] { color: #ecd08e; }
-[data-theme='doomsday'] :is(.card__live, .card__check) { top: 14px; left: 14px; border-radius: 2px; background: rgb(12 16 14 / 0.78); }
-[data-theme='doomsday'] .card__live svg { color: var(--glow); }
+[data-theme='doomsday'] .card__fav[aria-pressed='true'] { color: var(--accent); }
 
-/* Panels */
-[data-theme='doomsday'] .scrim { background: rgb(4 6 5 / 0.66); }
-[data-theme='doomsday'] .preview { background: #090c0b; }
-[data-theme='doomsday'] .sheet {
-  background:
-    var(--rivet) 9px 0 / 9px 56px repeat-y,
-    linear-gradient(90deg, #2a322f 27px, #0c0f0e 27px 28px, transparent 28px),
-    var(--surface);
-  padding-left: 22px;
-}
-[data-theme='doomsday'] :is(.dialog, .preview__bar) { border-radius: 0; clip-path: var(--chamfer); background: var(--steel); }
-[data-theme='doomsday'] .preview__nav { border-radius: 0; clip-path: var(--chamfer); background: rgb(22 28 26 / 0.82); }
+[data-theme='doomsday'] .sheet { background: radial-gradient(80% 26% at 60% 0, rgb(120 168 74 / 0.2), transparent), var(--surface); box-shadow: -1px 0 rgb(53 216 79 / 0.35), var(--shadow); }
+[data-theme='doomsday'] :is(.scrim) { background: rgb(1 3 1 / 0.7); }
+[data-theme='doomsday'] .preview { background: #030503; }
 
-/* Switches are bolts that slide home */
-[data-theme='doomsday'] .switch { border-radius: 3px; background: #0b0e0d; box-shadow: inset 0 0 0 1px #46504b; }
-[data-theme='doomsday'] .switch::after { border-radius: 1px; background: linear-gradient(90deg, #8f9a94, #d3dad6 45%, #77827c); }
-[data-theme='doomsday'] .switch[aria-checked='true'] { background: #4d3a19; box-shadow: inset 0 0 0 1px var(--accent); }
-[data-theme='doomsday'] .switch[aria-checked='true']::after { background: linear-gradient(90deg, #b48a45, #f3dca0 45%, #a87b38); }
+/* Switch: a steel slab that lights up when it slides home */
+[data-theme='doomsday'] .switch { border-radius: 3px; background: #1d271f; }
+[data-theme='doomsday'] .switch::after { border-radius: 2px; background: linear-gradient(#eef3ef, #8d9a92); }
+[data-theme='doomsday'] .switch[aria-checked='true'] { background: #1a7a2c; box-shadow: 0 0 14px rgb(53 216 79 / 0.55); }
 
-/* Loader: three studs that light up in turn */
-[data-theme='doomsday'] .pixels { align-items: center; gap: 6px; padding: 0 2px; color: var(--glow); }
-[data-theme='doomsday'] .btn--primary .pixels, [data-theme='doomsday'] .card__btn--set .pixels { color: var(--on-accent); gap: 4px; }
-[data-theme='doomsday'] .pixels i { width: 6px; height: 6px; rotate: 45deg; animation: stud 1.2s ease-in-out infinite; }
-[data-theme='doomsday'] .pixels i:nth-child(1) { animation-delay: 0s; }
-[data-theme='doomsday'] .pixels i:nth-child(2) { animation-delay: 0.2s; }
-[data-theme='doomsday'] .pixels i:nth-child(3) { animation-delay: 0.4s; }
-@keyframes stud { 0%, 70%, 100% { opacity: 0.25; } 30% { opacity: 1; } }
-
-/* Startup */
-.doom-splash { background: #090c0b; }
-.doom-splash svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.doom-splash .splash__title { bottom: 5%; font-size: 46px; line-height: 1; }
-.doom-splash .doom-eye { animation: ignite 0.7s 0.95s both; }
-.doom-far { animation: loom 2.4s ease-out both; }
-@keyframes ignite { 0% { opacity: 0; } 18% { opacity: 1; } 32% { opacity: 0.2; } 100% { opacity: 1; } }
-@keyframes loom { from { transform: translateY(26px); } }
-@media (prefers-reduced-motion: reduce) {
-  .doom-splash .doom-eye, .doom-far { animation: none; }
-}
+/* Loader: three panes lighting up */
+:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels { gap: 3px; height: 16px; align-items: stretch; color: #b6ff9e; }
+:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i { width: 6px; height: auto; border-radius: 3px 3px 0 0; animation: pane 1.05s ease-in-out infinite; }
+:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i:nth-child(1) { animation-delay: 0s; }
+:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i:nth-child(2) { animation-delay: 0.16s; }
+:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i:nth-child(3) { animation-delay: 0.32s; }
+[data-theme='doomsday'] :is(.btn--primary, .card__btn--set) .pixels { color: var(--on-accent); }
+@keyframes pane { 0%, 75%, 100% { opacity: 0.22; } 35% { opacity: 1; } }

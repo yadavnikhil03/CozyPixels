@@ -1,9 +1,12 @@
+import { useLayoutEffect, useRef } from 'react';
 import {
   LuFolder, LuFolderPlus, LuHeart, LuImages, LuClapperboard, LuSettings2, LuSquare, LuX,
 } from 'react-icons/lu';
 import { folderName, titleOf } from '../lib/catalog.js';
 import { Mark } from './Brand.jsx';
-import { DoomMark } from './Doomsday.jsx';
+import { DoomMark, Spider, SpiderMark } from './ThemeMarks.jsx';
+
+const MARKS = { doomsday: DoomMark, spiderman: SpiderMark };
 
 function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   return (
@@ -22,18 +25,31 @@ function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   );
 }
 
-export function Sidebar({ doomsday, view, onView, counts, categories, folders, onAddFolder, onRemoveFolder, live, onStopLive, onSettings }) {
+export function Sidebar({ theme, view, onView, counts, categories, folders, onAddFolder, onRemoveFolder, live, onStopLive, onSettings }) {
   const item = (id, label, icon) => (
     <Item key={id} icon={icon} label={label} count={counts[id] ?? 0} active={view === id} onSelect={() => onView(id)} />
   );
+  const ThemeMark = MARKS[theme];
+  const nav = useRef(null);
+  const marker = useRef(null);
+  useLayoutEffect(() => {
+    const selected = nav.current.querySelector('[aria-current]');
+    if (marker.current && selected) marker.current.style.translate = `0 ${selected.parentElement.offsetTop}px`;
+  }, [view, theme, folders, categories]);
+
   return (
     <aside className="sidebar">
       <div className="brand">
-        {doomsday ? <DoomMark size={42} /> : <Mark size={30} />}
+        {ThemeMark ? <ThemeMark /> : <Mark size={30} />}
         <span>CozyPixels</span>
       </div>
 
-      <nav className="nav" aria-label="Library">
+      <nav className="nav" aria-label="Library" ref={nav}>
+        {ThemeMark && (
+          <span className="nav__marker" ref={marker}>
+            {theme === 'spiderman' && <Spider />}
+          </span>
+        )}
         {item('all', 'All wallpapers', LuImages)}
         {item('favorites', 'Favorites', LuHeart)}
         {item('live', 'Live', LuClapperboard)}
