@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Website, API, catalog and extension
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check catalog and referenced assets
+        run: node scripts/check-assets.mjs
+      - name: Check extension syntax
+        run: for f in extension/*.js; do node --check "$f"; done
+      - name: Test API
+        working-directory: backend
+        run: npm ci && npm test
+      - name: Lint and build website
+        working-directory: frontend
+        run: npm install && npm run lint && npm run build
+
+  desktop:
+    name: Desktop app
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Test and build interface
+        working-directory: desktop
+        run: npm ci && npm test && npm run build
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Check Windows backend
+        working-directory: desktop/src-tauri
+        run: cargo check
+
+  desktop-rust:
+    name: Desktop backend tests
+    # On Windows the test program lacks the app manifest and cannot start, so test on Linux.
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libssl-dev libgtk-3-dev libayatana-appindicator3-dev librsvg2-dev
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: desktop/src-tauri
+      - name: Test backend
+        run: mkdir -p desktop/dist && cd desktop/src-tauri && cargo test

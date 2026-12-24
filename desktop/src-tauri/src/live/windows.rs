@@ -1,0 +1,180 @@
+//! Pins a window between the Windows wallpaper and the desktop icons.
+//!
+//! There are two desktop layouts to support:
+//!
+//! * Up to Windows 11 23H2, asking Progman to split the desktop creates a
+//!   top-level `WorkerW` behind the icons. Our window becomes its child.
+//! * From Windows 11 24H2 the icons stay inside Progman, which is composed
+//!   without a redirection bitmap. Children must be layered to be visible at
+//!   all, and have to be ordered between the icon view and the wallpaper.
+
+use super::Screen;
+use std::ptr::null_mut;
+use winapi::shared::minwindef::{BOOL, LPARAM, TRUE};
+use winapi::shared::windef::{HDC, HMONITOR, HWND, POINT, RECT};
+use winapi::um::errhandlingapi::GetLastError;
+use winapi::um::winuser::*;
+
+/// Undocumented Progman message that spawns the WorkerW behind the icons.
+const WM_SPAWN_WORKER: u32 = 0x052C;
+
+struct Desktop {
+    parent: HWND,
+    /// Set on 24H2+, where z-order inside Progman matters.
+    raised: Option<RaisedDesktop>,
+}
+
+struct RaisedDesktop {
+    icons: HWND,
+    wallpaper: HWND,
+}
+
+unsafe fn child(parent: HWND, class: &std::ffi::CStr) -> HWND {
+    FindWindowExA(parent, null_mut(), class.as_ptr(), null_mut())
+}
+
+unsafe extern "system" fn find_legacy_worker(top: HWND, out: LPARAM) -> BOOL {
+    if !child(top, c"SHELLDLL_DefView").is_null() {
+        *(out as *mut HWND) = FindWindowExA(null_mut(), top, c"WorkerW".as_ptr(), null_mut());
+    }
+    TRUE
+}
+
+unsafe fn find_desktop() -> Result<Desktop, String> {
+    let progman = FindWindowA(c"Progman".as_ptr(), null_mut());
+    if progman.is_null() {
+        return Err("The Windows desktop isn't running".into());
+    }
+    SendMessageTimeoutA(progman, WM_SPAWN_WORKER, 0xD, 1, SMTO_NORMAL, 1000, null_mut());
+
+    if GetWindowLongW(progman, GWL_EXSTYLE) as u32 & WS_EX_NOREDIRECTIONBITMAP != 0 {
+        let icons = child(progman, c"SHELLDLL_DefView");
+        let wallpaper = child(progman, c"WorkerW");
+        return Ok(Desktop { parent: progman, raised: Some(RaisedDesktop { icons, wallpaper }) });
+    }
+
+    let mut worker: HWND = null_mut();
+    EnumWindows(Some(find_legacy_worker), &mut worker as *mut HWND as LPARAM);
+    let parent = if worker.is_null() { progman } else { worker };
+    Ok(Desktop { parent, raised: None })
+}
+
+/// The whole virtual desktop, in physical pixels.
+fn virtual_bounds() -> RECT {
+    unsafe {
+        let left = GetSystemMetrics(SM_XVIRTUALSCREEN);
+        let top = GetSystemMetrics(SM_YVIRTUALSCREEN);
+        RECT {
+            left,
+            top,
+            right: left + GetSystemMetrics(SM_CXVIRTUALSCREEN),
+            bottom: top + GetSystemMetrics(SM_CYVIRTUALSCREEN),
+        }
+    }
+}
+
+fn same_rect(a: &RECT, b: &RECT) -> bool {
+    a.left == b.left && a.top == b.top && a.right == b.right && a.bottom == b.bottom
+}
+
+/// Monitor positions as fractions of the virtual desktop.
+pub fn screens() -> Vec<Screen> {
+    unsafe extern "system" fn collect(_: HMONITOR, _: HDC, rect: *mut RECT, out: LPARAM) -> BOOL {
+        (*(out as *mut Vec<RECT>)).push(*rect);
+        TRUE
+    }
+    let mut rects: Vec<RECT> = Vec::new();
+    unsafe {
+        EnumDisplayMonitors(null_mut(), null_mut(), Some(collect), &mut rects as *mut _ as LPARAM);
+    }
+    let area = virtual_bounds();
+    let width = f64::from((area.right - area.left).max(1));
+    let height = f64::from((area.bottom - area.top).max(1));
+    rects
+        .iter()
+        .map(|r| Screen {
+            x: f64::from(r.left - area.left) / width,
+            y: f64::from(r.top - area.top) / height,
+            width: f64::from(r.right - r.left) / width,
+            height: f64::from(r.bottom - r.top) / height,
+        })
+        .collect()
+}
+
+/// Must run on the thread that owns `hwnd`.
+pub fn attach(hwnd: isize) -> Result<(), String> {
+    let hwnd = hwnd as HWND;
+    unsafe {
+        let desktop = find_desktop()?;
+
+        // A leftover frame or caption style would inset the video, so replace
+        // the styles outright instead of masking bits off.
+        let style = WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
+        let mut ex_style = WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
+        if desktop.raised.is_some() {
+            ex_style |= WS_EX_LAYERED;
+        }
+        SetWindowLongW(hwnd, GWL_STYLE, style as i32);
+        SetWindowLongW(hwnd, GWL_EXSTYLE, ex_style as i32);
+        if desktop.raised.is_some() {
+            SetLayeredWindowAttributes(hwnd, 0, 255, LWA_ALPHA);
+        }
+
+        if GetParent(hwnd) != desktop.parent && SetParent(hwnd, desktop.parent).is_null() {
+            return Err(format!("Could not attach to the desktop (error {})", GetLastError()));
+        }
+
+        let after = match &desktop.raised {
+            Some(raised) if !raised.icons.is_null() => raised.icons,
+            _ => HWND_TOP,
+        };
+        let area = virtual_bounds();
+        let mut origin = POINT { x: area.left, y: area.top };
+        MapWindowPoints(null_mut(), desktop.parent, &mut origin, 1);
+        let placed = SetWindowPos(
+            hwnd,
+            after,
+            origin.x,
+            origin.y,
+            area.right - area.left,
+            area.bottom - area.top,
+            SWP_NOACTIVATE | SWP_FRAMECHANGED | SWP_SHOWWINDOW,
+        );
+        if placed == 0 {
+            return Err(format!("Could not cover the desktop (error {})", GetLastError()));
+        }
+        if let Some(raised) = &desktop.raised {
+            if !raised.wallpaper.is_null() {
+                let flags = SWP_NOACTIVATE | SWP_NOMOVE | SWP_NOSIZE;
+                SetWindowPos(raised.wallpaper, hwnd, 0, 0, 0, 0, flags);
+            }
+        }
+    }
+    Ok(())
+}
+
+pub fn is_alive(hwnd: isize) -> bool {
+    unsafe { IsWindow(hwnd as HWND) != 0 }
+}
+
+/// False after a resolution or monitor change, or if the shell moved us.
+pub fn is_in_place(hwnd: isize) -> bool {
+    unsafe {
+        let mut rect: RECT = std::mem::zeroed();
+        GetWindowRect(hwnd as HWND, &mut rect) != 0
+            && !GetParent(hwnd as HWND).is_null()
+            && same_rect(&rect, &virtual_bounds())
+    }
+}
+
+/// Legacy WorkerW keeps showing the last frame until it is told to repaint.
+pub fn repaint_desktop() {
+    unsafe {
+        let mut worker: HWND = null_mut();
+        EnumWindows(Some(find_legacy_worker), &mut worker as *mut HWND as LPARAM);
+        if !worker.is_null() {
+            let flags = RDW_INVALIDATE | RDW_ERASE | RDW_ALLCHILDREN;
+            RedrawWindow(worker, null_mut(), null_mut(), flags);
+        }
+    }
+}

@@ -5,7 +5,7 @@ import { LuChevronDown } from 'react-icons/lu';
 const faqs = [
   {
     question: "How to get animated wallpapers Windows 11?",
-    answer: "To get animated or moving wallpapers on Windows 11, you typically need a third-party application like Wallpaper Engine or Lively Wallpaper. However, if you prefer a lightweight, blazing-fast native experience, the CozyPixels Desktop App is designed specifically for Windows 11 and macOS. It auto-rotates through a massive collection of high-resolution aesthetic wallpapers without draining your battery or CPU like animated wallpapers often do."
+    answer: "Windows 11 has no built-in support for animated wallpapers, so you need an app. The free CozyPixels desktop app plays GIF, MP4 and WebM files behind your desktop icons: pick one from the Live section or add your own folder. It can also rotate through still wallpapers on a timer, which uses less battery."
   },
   {
     question: "How to delete wallpapers on iPhone?",
@@ -17,11 +17,11 @@ const faqs = [
   },
   {
     question: "How to get moving wallpapers?",
-    answer: "Getting moving wallpapers requires specialized software depending on your device. For PC, apps like Lively Wallpaper are popular. On mobile, you can set Live Photos or videos as your background via TikTok or native settings. Note that moving wallpapers consume extra battery life. Many users prefer highly curated, 4K static aesthetic wallpapers (like the Catppuccin and Nord palettes we provide) for a serene workspace without the performance drop."
+    answer: "Getting moving wallpapers requires specialized software depending on your device. On a PC, the CozyPixels desktop app can play GIFs and videos as your wallpaper. On mobile, you can set Live Photos or videos as your background via TikTok or native settings. Note that moving wallpapers consume extra battery life. Many users prefer highly curated, 4K static aesthetic wallpapers (like the Catppuccin and Nord palettes we provide) for a serene workspace without the performance drop."
   },
   {
     question: "Where can I find cute aesthetic wallpapers and cool wallpapers for boys/girls?",
-    answer: "Right here! CozyPixels is a completely free, open-source library containing over 900+ curated 4K wallpapers. Whether you are looking for cute wallpapers for girls, cool wallpapers for boys, minimalist anime wallpapers, or relaxing Lo-Fi scenes, our gallery covers it all. Every image is carefully color-graded to match popular themes like Catppuccin, Nord, and One Dark."
+    answer: "Right here! CozyPixels is a completely free, open-source library containing over 1,200 curated 4K wallpapers. Whether you are looking for cute wallpapers for girls, cool wallpapers for boys, minimalist anime wallpapers, or relaxing Lo-Fi scenes, our gallery covers it all. Every image is carefully color-graded to match popular themes like Catppuccin, Nord, and One Dark."
   }
 ];
 

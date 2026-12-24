@@ -6,7 +6,7 @@ export interface Props {
 
 const { 
   title = "CozyPixels | 4K Aesthetic Wallpapers for PC & Mobile",
-  description = "Download 900+ free minimalist 4K wallpapers for PC, Mac, iOS, and Android. Explore aesthetic backgrounds, Catppuccin themes, and dark mode wallpapers."
+  description = "Download 1,200+ free minimalist 4K wallpapers for PC, Mac, iOS, and Android. Explore aesthetic backgrounds, Catppuccin themes, and dark mode wallpapers."
 } = Astro.props;
 
 const siteOrigin = Astro.site?.origin ?? 'https://cozypixels.eu.org';
@@ -78,13 +78,13 @@ const structuredData = {
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${siteOrigin}/og-image.png`} />
+    <meta property="og:image" content={`${siteOrigin}/og-image.webp`} />
     
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@yadavnikhil03" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={`${siteOrigin}/og-image.png`} />
+    <meta name="twitter:image" content={`${siteOrigin}/og-image.webp`} />
     
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

@@ -1,59 +1,68 @@
 {
-    "$schema":  "https://schema.tauri.app/config/2",
-    "productName":  "CozyPixels",
-    "version":  "1.6.1",
-    "identifier":  "com.cozypixels.desktop",
-    "build":  {
-                  "beforeDevCommand":  "npm run dev",
-                  "devUrl":  "http://localhost:1420",
-                  "beforeBuildCommand":  "npm run build",
-                  "frontendDist":  "../dist"
-              },
-    "app":  {
-                "windows":  [
-                                {
-                                    "title":  "CozyPixels",
-                                    "width":  1280,
-                                    "height":  820,
-                                    "minWidth":  960,
-                                    "minHeight":  600,
-                                    "decorations":  true,
-                                    "center":  true
-                                }
-                            ],
-"security":  {
-                                 "csp":  "default-src \u0027self\u0027; style-src \u0027self\u0027 \u0027unsafe-inline\u0027 https://fonts.googleapis.com; font-src \u0027self\u0027 https://fonts.gstatic.com; img-src \u0027self\u0027 asset: cozy: http://asset.localhost https://asset.localhost http://cozy.localhost blob: data: https://cdn.jsdelivr.net https://raw.githubusercontent.com https://cozy-pixels.onrender.com; media-src \u0027self\u0027 asset: cozy: http://asset.localhost https://asset.localhost http://cozy.localhost https://cdn.jsdelivr.net https://raw.githubusercontent.com https://cozy-pixels.onrender.com; connect-src \u0027self\u0027 https://cdn.jsdelivr.net https://cozypixels.eu.org https://cozy-pixels.onrender.com; script-src \u0027self\u0027;",
-                                 "assetProtocol": {
-                                     "enable": true,
-                                     "scope": ["**"]
-                                 }
-                            }
-            },
-    "plugins":  {
-                    "updater":  {
-                                    "endpoints":  [
-                                                      "https://github.com/yadavnikhil03/CozyPixels/releases/latest/download/latest.json"
-                                                  ],
-                                    "pubkey":  "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNBOUEzNThCQjU4QThBREYKUldUZmlvcTFpeldhT3FmYjVWUklrM1BZVVlvTUw4YzFqdzJINjRTamZxcWVnaXB0UENIUitOWTEK"
-                                }
-                },
-    "bundle":  {
-                   "active":  true,
-                   "createUpdaterArtifacts":  true,
-                   "icon":  [
-                                "icons/32x32.png",
-                                "icons/128x128.png",
-                                "icons/128x128@2x.png",
-                                "icons/icon.icns",
-                                "icons/icon.ico"
-                            ],
-                   "resources":  [
-
-                                 ],
-                   "windows":  {
-                                   "nsis":  {
-                                                "installerHooks":  "./windows/hooks.nsh"
-                                            }
-                               }
-               }
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "CozyPixels",
+  "version": "../package.json",
+  "identifier": "com.cozypixels.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CozyPixels",
+        "width": 1280,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 600,
+        "center": true,
+        "visible": false,
+        "backgroundColor": "#10121f"
+      }
+    ],
+    "security": {
+      "csp": {
+        "default-src": "'self'",
+        "script-src": "'self'",
+        "style-src": "'self' 'unsafe-inline'",
+        "font-src": "'self'",
+        "img-src": "'self' asset: http://asset.localhost data: https://cdn.jsdelivr.net",
+        "media-src": "'self' asset: http://asset.localhost https://cdn.jsdelivr.net",
+        "connect-src": "'self' ipc: http://ipc.localhost https://cdn.jsdelivr.net"
+      },
+      "assetProtocol": {
+        "enable": true,
+        "scope": {
+          "allow": ["$APPCACHE/wallpapers/**"],
+          "requireLiteralLeadingDot": false
+        }
+      }
+    }
+  },
+  "plugins": {
+    "updater": {
+      "endpoints": [
+        "https://github.com/yadavnikhil03/CozyPixels/releases/latest/download/latest.json"
+      ],
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDNBOUEzNThCQjU4QThBREYKUldUZmlvcTFpeldhT3FmYjVWUklrM1BZVVlvTUw4YzFqdzJINjRTamZxcWVnaXB0UENIUitOWTEK"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "createUpdaterArtifacts": true,
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": {
+      "nsis": {
+        "installerHooks": "./windows/hooks.nsh"
+      }
+    }
+  }
 }

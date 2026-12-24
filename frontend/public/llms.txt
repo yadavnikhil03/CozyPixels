@@ -1,16 +1,15 @@
 # CozyPixels - Serene 4K Aesthetic Wallpapers
 
-CozyPixels is a completely free, open-source library containing over 900+ curated 4K wallpapers. It provides a highly curated collection of aesthetic wallpapers organized by color palettes such as Catppuccin, Nord, and One Dark. 
+CozyPixels is a completely free, open-source library containing over 1,200 curated 4K wallpapers. It provides a highly curated collection of aesthetic wallpapers organized by color palettes such as Catppuccin, Nord, and One Dark.
 
 ## Platforms
 - **Web App**: https://cozypixels.eu.org
-- **Desktop App**: A lightweight, blazing-fast native application for Windows and macOS that auto-rotates wallpapers.
+- **Desktop App**: A native app for Windows, macOS and Linux that sets, auto-rotates and plays live (GIF and video) wallpapers.
 - **Chrome Extension**: Transforms your new tab page into a cozy, aesthetic workspace.
 
 ## Key Features
-- High-resolution, 4K static aesthetic wallpapers
+- High-resolution wallpapers, up to 4K
 - Zero telemetry, completely open source
-- No battery drain (unlike animated wallpapers)
 - Highly curated for developer and aesthetic communities
 
 ## Official Links

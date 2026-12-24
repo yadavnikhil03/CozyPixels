@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1f2350"/>
+      <stop offset=".42" stop-color="#5a5599"/>
+      <stop offset=".74" stop-color="#e58d80"/>
+      <stop offset="1" stop-color="#ffbe8c"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff1cf"/>
+      <stop offset="1" stop-color="#ffb072"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop offset="0" stop-color="#ff9f8a" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#d9708a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#54509a"/>
+      <stop offset="1" stop-color="#3a3a78"/>
+    </linearGradient>
+    <linearGradient id="near" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#232652"/>
+      <stop offset="1" stop-color="#12142b"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".38"/>
+      <stop offset=".35" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".1"/>
+    </linearGradient>
+    <clipPath id="tile"><rect x="40" y="40" width="944" height="944" rx="216"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="1024" height="1024" fill="url(#sky)"/>
+    <circle cx="592" cy="520" r="440" fill="url(#glow)"/>
+    <circle cx="592" cy="520" r="200" fill="url(#sun)"/>
+    <path fill="url(#far)" d="M0 1024V640h128v-64h64v-64h128v64h64v64h64v64h64v64h64v64h448v192z"/>
+    <path fill="url(#near)" d="M0 1024V832h384v-64h192v-64h128v-64h192v64h128v320z"/>
+  </g>
+  <rect x="44" y="44" width="936" height="936" rx="212" fill="none" stroke="url(#edge)" stroke-width="8"/>
+</svg>

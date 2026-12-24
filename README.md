@@ -5,7 +5,7 @@
   <p><strong>A curated collection of minimalist, serene, and high-resolution wallpapers.</strong></p>
   
   <p>
-    <a href="https://cozypixels.eu.org/"><strong>Visit the Website -></strong></a>
+    <a href="https://cozypixels.eu.org/"><strong>Visit the website</strong></a>
   </p>
 </div>
 
@@ -24,9 +24,11 @@ We built native desktop and browser apps to integrate these wallpapers directly 
 
 ### Desktop App (Windows, macOS, Linux)
 The standalone desktop app gives you a beautiful native experience to manage and set wallpapers on your computer across multiple platforms.
-- Add local folders or fetch ultra-high resolution images directly from the web.
-- Automatically changes your desktop wallpaper on a customizable timer.
-- Runs silently in the system tray.
+- Browse the collection or add folders from your own computer.
+- Play GIF, MP4 and WebM files as live wallpapers behind your desktop icons.
+- Change the wallpaper automatically on a timer.
+- Keep running in the system tray, and optionally start at login.
+- Optionally keep the whole library offline (about 700 MB).
 
 **[Download the App](https://github.com/yadavnikhil03/CozyPixels/releases/latest)**
 
@@ -37,7 +39,7 @@ We also built a Chrome extension that replaces your new tab page with a rotating
 - Automatically changes wallpapers based on a timer you set.
 - Caches images offline so they load instantly without any network delay.
 
-### Installation
+### Installing the extension
 1. Go to [CozyPixels](https://cozypixels.eu.org/).
 2. Click **"Install Extension"** to download the extension package.
 3. Open `chrome://extensions` in your browser.
@@ -53,10 +55,10 @@ npm install
 npm run dev
 ```
 
-Astro serves the site at `http://localhost:4321` by default. To rebuild the wallpaper catalog after adding or moving images:
+Astro serves the site at `http://localhost:4321` by default. To rebuild the wallpaper catalog and sitemap after adding or moving images:
 
 ```bash
-node backend/generate.js
+npm --prefix backend run catalog
 ```
 
 The optional API server runs separately on port `3001`:
@@ -65,6 +67,29 @@ The optional API server runs separately on port `3001`:
 cd backend
 npm install
 npm run dev
+```
+
+### Repository layout
+
+| Folder | What it holds |
+| --- | --- |
+| `frontend/` | Astro website, plus the wallpapers in `public/` |
+| `desktop/` | Tauri desktop app (React interface, Rust backend) |
+| `extension/` | Cozy Engine new-tab extension |
+| `backend/` | Optional API, and the catalog, sitemap and image tools |
+| `scripts/` | Checks and release helpers used by CI |
+
+### Checks
+
+CI runs these on every pull request. Run each from the repository root:
+
+```bash
+node scripts/check-assets.mjs
+cd backend && npm test
+cd frontend && npm run lint && npm run build
+cd desktop && npm test && npm run build
+cd desktop/src-tauri && cargo check
+cd desktop/src-tauri && cargo test    # Linux and macOS
 ```
 
 ### Wallpaper storage and optimization
@@ -95,7 +120,7 @@ We feature wallpapers based on popular developer themes:
 
 ---
 
-## Contributing 🚀
+## Contributing
 
 We welcome contributions of all kinds! Whether you are fixing a bug, adding new wallpapers, improving the desktop app, or making the extension cooler, your help is highly appreciated.
 
@@ -105,9 +130,8 @@ We welcome contributions of all kinds! Whether you are fixing a bug, adding new 
    * Place your high-res wallpapers inside the correct subfolder in `frontend/public/` (e.g. `Catppuccin`, `Nord`, or `One Dark`).
    * Run the indexer script to auto-generate the catalog:
      ```bash
-     cd backend
-     node generate.js
-     node generate-sitemap.js
+     npm --prefix backend run catalog
+     node scripts/check-assets.mjs
      ```
 3. **Desktop & Extension Enhancements**:
    * Navigate to `/desktop` or `/extension` folders.

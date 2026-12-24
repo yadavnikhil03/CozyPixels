@@ -1,29 +1,76 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
-import App from './App';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { invoke } from '@tauri-apps/api/core';
+import { open } from '@tauri-apps/plugin-dialog';
+import App from './App.jsx';
 
 vi.mock('@tauri-apps/api/core', () => ({
-  invoke: vi.fn(() => Promise.resolve()),
-  convertFileSrc: vi.fn((url) => url)
+  invoke: vi.fn(),
+  convertFileSrc: (path) => `http://asset.localhost/${encodeURIComponent(path)}`,
 }));
+vi.mock('@tauri-apps/api/event', () => ({ listen: vi.fn(async () => () => {}) }));
+vi.mock('@tauri-apps/api/app', () => ({ getVersion: async () => '1.0.0' }));
+vi.mock('@tauri-apps/api/window', () => ({ getCurrentWindow: () => ({ setTheme: async () => {} }) }));
+vi.mock('@tauri-apps/plugin-dialog', () => ({ open: vi.fn(), save: vi.fn() }));
+vi.mock('@tauri-apps/plugin-autostart', () => ({ enable: vi.fn(), disable: vi.fn(), isEnabled: async () => false }));
+vi.mock('@tauri-apps/plugin-updater', () => ({ check: async () => null }));
 
-vi.mock('@tauri-apps/api/event', () => ({
-  listen: vi.fn(() => Promise.resolve(() => {}))
-}));
+const CATALOG = [
+  { name: 'quiet-lake.webp', path: '/Nature/quiet-lake.webp', category: 'Nature' },
+  { name: 'trees.gif', path: '/Animated/trees.gif', category: 'Animated' },
+];
+const CDN = 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public';
+const calls = (command) => invoke.mock.calls.filter(([c]) => c === command).map(([, args]) => args);
 
-vi.mock('@tauri-apps/api/app', () => ({
-  getVersion: vi.fn(() => Promise.resolve('1.0.0'))
-}));
+beforeEach(() => {
+  localStorage.clear();
+  window.__TAURI_INTERNALS__ = {};
+  invoke.mockReset().mockImplementation(async (command) =>
+    command === 'scan_local_directory' ? ['C:\\walls\\loop.mp4'] : null,
+  );
+  vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => CATALOG })));
+});
+afterEach(cleanup);
 
-describe('App Component', () => {
-  it('renders the main shell without crashing', () => {
+describe('App', () => {
+  it('lists the catalog and filters it by search', async () => {
     render(<App />);
-    expect(screen.getByLabelText('Search wallpapers')).toBeInTheDocument();
-    expect(screen.getByText('All Wallpapers')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Preview Quiet Lake')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search wallpapers'), { target: { value: 'trees' } });
+    await waitFor(() => expect(screen.queryByLabelText('Preview Quiet Lake')).toBeNull());
+    expect(screen.getByLabelText('Preview Trees')).toBeInTheDocument();
   });
 
-  it('shows the splash screen while the catalog is loading', () => {
+  it('applies still and animated wallpapers through the same command', async () => {
     render(<App />);
-    expect(screen.getAllByText('CozyPixels').length).toBeGreaterThan(0);
+    fireEvent.click(await screen.findByLabelText('Set Trees as wallpaper'));
+    await screen.findByText('Wallpaper set');
+    expect(calls('set_wallpaper')).toEqual([{ source: `${CDN}/Animated/trees.gif` }]);
+  });
+
+  it('deletes local files with the folders they may be deleted from', async () => {
+    open.mockResolvedValue('C:\\walls');
+    render(<App />);
+    fireEvent.click(await screen.findByText('Add folder'));
+    fireEvent.click(await screen.findByLabelText('Delete Loop'));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByText('Delete'));
+    await waitFor(() =>
+      expect(calls('delete_local_wallpaper')).toEqual([{ path: 'C:/walls/loop.mp4', allowedFolders: ['C:\\walls'] }]),
+    );
+    await waitFor(() => expect(screen.queryByLabelText('Delete Loop')).toBeNull());
+  });
+
+  it('offers a retry when the catalog cannot be loaded', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    fetch.mockRejectedValueOnce(new Error('offline'));
+    render(<App />);
+    fireEvent.click(await screen.findByText('Try again'));
+    expect(await screen.findByLabelText('Preview Quiet Lake')).toBeInTheDocument();
+  });
+
+  it('does not download the whole library unless asked to', async () => {
+    render(<App />);
+    await screen.findByLabelText('Preview Quiet Lake');
+    expect(calls('start_library_sync')).toEqual([]);
   });
 });

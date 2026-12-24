@@ -1,65 +1,55 @@
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
 const PUBLIC_DIR = path.join(__dirname, '..', 'frontend', 'public');
-const WALLPAPER_DIRS = fs.readdirSync(PUBLIC_DIR, { withFileTypes: true })
-  .filter(entry => entry.isDirectory())
-  .map(entry => entry.name)
-  .filter(name => name !== 'node_modules');
+const OUTPUTS = [path.join(__dirname, 'wallpapers.json'), path.join(PUBLIC_DIR, 'wallpapers.json')];
+const EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.webm']);
 
-let allWallpapers = [];
-let seenPaths = new Set();
-
-const findImages = (dir, category) => {
-  let results = [];
-  try {
-    const list = fs.readdirSync(dir);
-    list.forEach(file => {
-      const filePath = path.join(dir, file);
-      const stat = fs.statSync(filePath);
-      if (stat && stat.isDirectory()) {
-        results = results.concat(findImages(filePath, category));
-      } else {
-        const ext = path.extname(file).toLowerCase();
-        if (['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.mp4', '.webm', '.mkv'].includes(ext)) {
-          const relativePath = path.relative(PUBLIC_DIR, filePath).replace(/\\/g, '/');
-
-          // Security: Prevent directory traversal in generated paths
-          if (relativePath.includes('..')) {
-            console.warn(`Security warning: Path traversal attempt skipped: ${relativePath}`);
-            return;
-          }
-
-          const encodedPath = relativePath.split('/').map(segment => encodeURIComponent(segment)).join('/');
-
-          // Security: Expose minimal safe metadata only - removed redundant/sensitive fields
-          results.push({
-            name: file,
-            path: `/${encodedPath}`,
-            category: category
-          });
-        }
-      }
-    });
-  } catch (error) {
-    console.error(`Error reading directory ${dir}:`, error);
-  }
-  return results;
+// File systems list entries in different orders; sort so every machine
+// generates the same catalog.
+const byName = (a, b) => {
+  const [x, y] = [a.name.toLowerCase(), b.name.toLowerCase()];
+  if (x === y) return a.name < b.name ? -1 : 1;
+  return x < y ? -1 : 1;
 };
 
-WALLPAPER_DIRS.forEach(category => {
-  const dirPath = path.join(PUBLIC_DIR, category);
-  if (fs.existsSync(dirPath)) {
-    const images = findImages(dirPath, category);
-    images.forEach(img => {
-      if (!seenPaths.has(img.path)) {
-        seenPaths.add(img.path);
-        allWallpapers.push(img);
-      }
-    });
-  }
-});
+const listEntries = (dir) => fs.readdirSync(dir, { withFileTypes: true }).sort(byName);
 
-fs.writeFileSync(path.join(__dirname, 'wallpapers.json'), JSON.stringify(allWallpapers, null, 2));
-fs.writeFileSync(path.join(__dirname, '..', 'frontend', 'public', 'wallpapers.json'), JSON.stringify(allWallpapers, null, 2));
-console.log('wallpapers.json generated successfully!');
+function findWallpapers(dir, category) {
+  return listEntries(dir).flatMap((entry) => {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) return findWallpapers(file, category);
+    if (!EXTENSIONS.has(path.extname(entry.name).toLowerCase())) return [];
+    const segments = path.relative(PUBLIC_DIR, file).split(path.sep);
+    return [{ name: entry.name, path: `/${segments.map(encodeURIComponent).join('/')}`, category, file }];
+  });
+}
+
+/** Points byte-identical copies at the first one, so clients can show each image once. */
+function markDuplicates(wallpapers) {
+  const firstByHash = new Map();
+  return wallpapers.map(({ file, ...wallpaper }) => {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    const first = firstByHash.get(hash);
+    if (first) return { ...wallpaper, duplicateOf: first };
+    firstByHash.set(hash, wallpaper.path);
+    return wallpaper;
+  });
+}
+
+const generateCatalog = () =>
+  markDuplicates(
+    listEntries(PUBLIC_DIR)
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => findWallpapers(path.join(PUBLIC_DIR, entry.name), entry.name)),
+  );
+
+if (require.main === module) {
+  const catalog = generateCatalog();
+  for (const output of OUTPUTS) fs.writeFileSync(output, JSON.stringify(catalog, null, 2));
+  const copies = catalog.filter((w) => w.duplicateOf).length;
+  console.log(`Wrote ${catalog.length} wallpapers (${catalog.length - copies} unique) to wallpapers.json`);
+}
+
+module.exports = { generateCatalog };

@@ -43,10 +43,10 @@ production-facing package has at least one reproducible validation command.
   sitemap image URLs through the existing CDN.
 - [x] Verify converted-image metadata and report files retained for unsupported
   metadata or decoder warnings.
-- [ ] Verify regenerated catalog and sitemap against the optimized collection.
-- [ ] Make catalog and sitemap generation deterministic and verify their output
-  in CI.
-- [ ] Add CI checks for frontend, backend, desktop, and extension changes.
+- [x] Verify regenerated catalog and sitemap against the optimized collection.
+- [x] Make catalog and sitemap generation deterministic and verify the
+  catalog in CI.
+- [x] Add CI checks for frontend, backend, desktop, and extension changes.
 - [ ] Document versioning, signing/secrets ownership, and release smoke checks.
 
 **Exit criteria:** a pull request cannot publish a broken catalog or an

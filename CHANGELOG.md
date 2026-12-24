@@ -1,5 +1,27 @@
 # Changelog
 
+## [1.7.0] - 2026-12-24
+
+### Added
+
+- New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
+- New app icon, startup screen and loading animation.
+- **Live** section that collects every GIF and video wallpaper.
+- "Open at login" setting, which starts the app in the tray and restores your live wallpaper.
+
+### Changed
+
+- GIF and video wallpapers now share one renderer.
+- The app no longer downloads the whole library (about 700 MB) by itself. Turn on **Keep the library offline** in Settings if you want it.
+- Double-clicking a wallpaper no longer applies it. Use **Set as wallpaper**.
+- Identical images are shown once instead of once per category.
+
+### Fixed
+
+- GIF wallpapers did not appear on Windows 11 24H2 and later.
+- Video wallpapers did not cover the full screen.
+- A file that cannot be played no longer removes the live wallpaper you already had.
+
 ## [1.6.1] - 2026-12-09
 
 ### Improved
@@ -11,6 +33,7 @@
 - **Video Wallpaper Borders:** Fixed the 16x9 border on video wallpapers by forcefully stripping `WS_CAPTION`, `WS_THICKFRAME`, and `WS_SYSMENU` from the inner `Chrome_WidgetWin` and outer WebView, and recalculating the window layout mathematically against the desktop dimensions.
 - **Renderer Cleanup Errors:** Upgraded generic Win32 `ERROR_ACCESS_DENIED` errors during wallpaper transitions (Video -> GIF, etc.). The native renderers now properly coordinate with the main thread event loop to cleanly dismantle themselves.
 - **Diagnostic Code:** Purged over 70 diagnostic lines, debugging Z-order overrides, `WS_POPUP` test surfaces, checksum validations, and GdiFlush dumps used during development, yielding a clean production renderer.
+
 ## [1.6.0] - 2026-09-11
 
 ### Improved

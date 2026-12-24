@@ -3,14 +3,48 @@ import { LazyMotion, domAnimation, m, AnimatePresence } from 'motion/react';
 import { LuGithub, LuWind, LuRotateCcw, LuChevronRight, LuChevronLeft, LuCopy, LuCheck, LuImage, LuTrees, LuBuilding, LuMoon, LuSun, LuPalette, LuLayoutGrid, LuDownload, LuSearch, LuSparkles } from 'react-icons/lu';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import SanctuaryMode from './components/forgeui/sanctuary-mode';
+import SanctuaryMode from './components/SanctuaryMode';
 import FaqSection from './components/FaqSection';
-import Skiper34 from './components/Skiper34';
-import Skiper19 from './components/Skiper19';
+import FeaturedCollections from './components/FeaturedCollections';
+import CraftSection from './components/CraftSection';
 import './index.css';
 
 const STATIC_URL = import.meta.env.PROD ? 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public' : '';
 const imageUrl = (path) => `${STATIC_URL}${path.startsWith('/') ? path : `/${path}`}`;
+
+// The CDN is another origin, where browsers ignore the `download` attribute, so fetch the file first.
+const saveWallpaper = async (wallpaper) => {
+  const response = await fetch(imageUrl(wallpaper.path));
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const url = URL.createObjectURL(await response.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = wallpaper.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+
+const DownloadButton = ({ wallpaper, onShowToast, className, children }) => {
+  const [saving, setSaving] = useState(false);
+  const save = async (e) => {
+    e.stopPropagation();
+    setSaving(true);
+    try {
+      await saveWallpaper(wallpaper);
+      onShowToast('Wallpaper saved', 'download');
+    } catch (err) {
+      console.error('Download failed:', err);
+      onShowToast("Couldn't download this wallpaper. Try again.");
+    } finally {
+      setSaving(false);
+    }
+  };
+  return (
+    <button type="button" className={className} onClick={save} disabled={saving} title="Download" aria-label={`Download ${wallpaper.name}`}>
+      {children}
+    </button>
+  );
+};
 
 const detectBrowser = () => {
   const ua = window.navigator.userAgent;
@@ -59,9 +93,6 @@ const modalCardVariants = {
   },
   exit: { opacity: 0, y: 18, scale: 0.98, transition: { duration: 0.16 } },
 };
-
-
-
 
 const ExtensionModal = ({ onClose, browser }) => {
   const [copied, setCopied] = useState(false);
@@ -165,13 +196,13 @@ const Header = ({ totalCount }) => {
 
 const HERO_WALLPAPERS = [
   'Nord/Pixel%20Art/pixelcity.png',
-  'Nord/Pixel%20Art/pixelmoon.png',
-  'Catppuccin/Abstract%20%26%20Artistic/galaxy-waves.jpg',
-  'Catppuccin/Abstract%20%26%20Artistic/cartoon-castle.png',
-  'Catppuccin/Abstract%20%26%20Artistic/dark-waves.jpg',
-  'Catppuccin/Abstract%20%26%20Artistic/droplets.png',
-  'Nord/Abstract%20%26%20Artistic/ign_FluidifiedST-1.png',
-  'Nord/Abstract%20%26%20Artistic/ign_MaterialMountains-1.png',
+  'Nord/Pixel%20Art/pixelmoon.webp',
+  'Catppuccin/Abstract%20%26%20Artistic/galaxy-waves.webp',
+  'Catppuccin/Abstract%20%26%20Artistic/cartoon-castle.webp',
+  'Catppuccin/Abstract%20%26%20Artistic/dark-waves.webp',
+  'Catppuccin/Abstract%20%26%20Artistic/droplets.webp',
+  'Nord/Abstract%20%26%20Artistic/ign_FluidifiedST-1.webp',
+  'Nord/Abstract%20%26%20Artistic/ign_MaterialMountains-1.webp',
   'Nord/Abstract%20%26%20Artistic/ign_nordic_rose.png',
 ];
 
@@ -321,10 +352,10 @@ const CategoryFilter = ({ categories, selected, onSelect, counts }) => (
 
 const MOCKUP_WALLPAPERS = [
   { path: 'Nord/Pixel%20Art/pixelcity.png', name: 'pixelcity' },
-  { path: 'Nord/Pixel%20Art/pixelmoon.png', name: 'pixelmoon' },
-  { path: 'Nord/Anime%20%26%20Gaming/ign_DynamicFry-1.png', name: 'ign_DynamicFry-1' },
-  { path: 'Catppuccin/Abstract%20%26%20Artistic/galaxy-waves.jpg', name: 'galaxy-waves' },
-  { path: 'Catppuccin/Abstract%20%26%20Artistic/cartoon-castle.png', name: 'cartoon-castle' },
+  { path: 'Nord/Pixel%20Art/pixelmoon.webp', name: 'pixelmoon' },
+  { path: 'Nord/Anime%20%26%20Gaming/ign_DynamicFry-1.webp', name: 'ign_DynamicFry-1' },
+  { path: 'Catppuccin/Abstract%20%26%20Artistic/galaxy-waves.webp', name: 'galaxy-waves' },
+  { path: 'Catppuccin/Abstract%20%26%20Artistic/cartoon-castle.webp', name: 'cartoon-castle' },
 ];
 
 const ExtensionPromo = ({ onOpenModal }) => {
@@ -583,7 +614,6 @@ const WallpaperCard = React.memo(({ wallpaper, onPreview, onShowToast }) => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
   const imageUrl = `${STATIC_URL}${wallpaper.path}`;
-  const downloadUrl = `${STATIC_URL}${wallpaper.downloadPath}`;
 
   const displayName = wallpaper.name
     .replace(/\.[^/.]+$/, '')
@@ -628,18 +658,9 @@ const WallpaperCard = React.memo(({ wallpaper, onPreview, onShowToast }) => {
             <span className="card-name">{displayName}</span>
           </div>
           <div className="card-actions">
-            <a
-              href={downloadUrl}
-              download={wallpaper.name}
-              className="download-btn"
-              onClick={(e) => {
-                e.stopPropagation();
-                onShowToast("Wallpaper saved", "download");
-              }}
-              title="Download"
-            >
+            <DownloadButton wallpaper={wallpaper} onShowToast={onShowToast} className="download-btn">
               <span className="material-symbols-outlined">download</span>
-            </a>
+            </DownloadButton>
           </div>
         </div>
       )}
@@ -650,7 +671,6 @@ const WallpaperCard = React.memo(({ wallpaper, onPreview, onShowToast }) => {
 
 const Lightbox = ({ wallpaper, onClose, onSanctuary, onShowToast }) => {
   const imageUrl = wallpaper ? `${STATIC_URL}${wallpaper.path}` : '';
-  const downloadUrl = wallpaper ? `${STATIC_URL}${wallpaper.downloadPath}` : '';
 
   const displayName = wallpaper
     ? wallpaper.name
@@ -698,15 +718,10 @@ const Lightbox = ({ wallpaper, onClose, onSanctuary, onShowToast }) => {
             <span className="lightbox-title" title={displayName}>{displayName}</span>
             <span className="lightbox-category">{wallpaper.category}</span>
           </div>
-          <a
-            href={downloadUrl}
-            download={wallpaper.name}
-            className="lightbox-download"
-            onClick={() => onShowToast("Wallpaper saved", "download")}
-          >
+          <DownloadButton wallpaper={wallpaper} onShowToast={onShowToast} className="lightbox-download">
             <span className="material-symbols-outlined" style={{ fontSize: 18 }}>download</span>
             Download
-          </a>
+          </DownloadButton>
           <button
             type="button"
             className="lightbox-sanctuary-btn"
@@ -722,10 +737,6 @@ const Lightbox = ({ wallpaper, onClose, onSanctuary, onShowToast }) => {
     </div>
   );
 };
-
-
-
-
 
 const scrollUp = () => {
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -785,6 +796,15 @@ const ScrollToTop = () => {
   );
 };
 
+
+// The catalog lists identical images once per category; show each only once per view.
+const withoutDuplicates = (list) => {
+  const seen = new Set();
+  return list.filter((w) => {
+    const key = w.duplicateOf ?? w.path;
+    return !seen.has(key) && seen.add(key);
+  });
+};
 
 function getWallpapers(callback) {
   fetch('/wallpapers.json')
@@ -854,8 +874,6 @@ function App() {
     showToast("Entering Sanctuary Mode", "sanctuary");
   };
 
-
-
   const handleExtensionInstall = () => {
     const browser = detectBrowser();
     setBrowserInfo(browser);
@@ -872,22 +890,34 @@ function App() {
   };
 
   useEffect(() => {
-    getWallpapers(setWallpapers);
-  }, []);
+    // Search engines link here with ?q=, as declared in the page's structured data.
+    const query = new URLSearchParams(window.location.search).get('q');
+    let applied = false;
+    getWallpapers((list) => {
+      setWallpapers(list);
+      if (!query || applied) return;
+      applied = true;
+      handleSearchChange(query);
+      document.getElementById('gallery')?.scrollIntoView();
+    });
+  }, [handleSearchChange]);
 
 
   const categories = Array.isArray(wallpapers) ? [...new Set(wallpapers.map((w) => w.category))] : [];
 
   const counts = useMemo(() => {
-    const result = { total: wallpapers.length };
-    for (const w of wallpapers) {
-      result[w.category] = (result[w.category] || 0) + 1;
+    const result = { total: withoutDuplicates(wallpapers).length };
+    for (const cat of new Set(wallpapers.map((w) => w.category))) {
+      result[cat] = withoutDuplicates(wallpapers.filter((w) => w.category === cat)).length;
     }
     return result;
   }, [wallpapers]);
 
-  const filteredWallpapers = wallpapers.filter((w) => {
-    if (category !== 'All' && w.category !== category) return false;
+  const inCategory = useMemo(
+    () => withoutDuplicates(category === 'All' ? wallpapers : wallpapers.filter((w) => w.category === category)),
+    [wallpapers, category],
+  );
+  const filteredWallpapers = inCategory.filter((w) => {
     if (!deferredSearchQuery.trim()) return true;
     const q = deferredSearchQuery.toLowerCase();
     return (
@@ -917,16 +947,16 @@ function App() {
   return (
     <LazyMotion features={domAnimation}>
       <div>
-      <Header totalCount={wallpapers.length} />
+      <Header totalCount={counts.total} />
       <main>
-        <Hero totalCount={wallpapers.length} />
+        <Hero />
 
         <HorizontalShowcase
           wallpapers={wallpapers}
           onPreview={setPreviewWallpaper}
         />
-        <Skiper19 />
-        <Skiper34 />
+        <CraftSection />
+        <FeaturedCollections />
         <ExtensionPromo onOpenModal={handleExtensionInstall} />
 
         <div id="gallery" className="container" style={{ paddingTop: '8px', paddingBottom: '16px' }}>

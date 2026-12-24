@@ -737,7 +737,8 @@
   {
     "name": "0057.webp",
     "path": "/Cars/0057.webp",
-    "category": "Cars"
+    "category": "Cars",
+    "duplicateOf": "/Anime/0057.webp"
   },
   {
     "name": "0204.webp",
@@ -747,7 +748,8 @@
   {
     "name": "0297.webp",
     "path": "/Cars/0297.webp",
-    "category": "Cars"
+    "category": "Cars",
+    "duplicateOf": "/Anime/0297.webp"
   },
   {
     "name": "1620261702024.webp",
@@ -762,7 +764,8 @@
   {
     "name": "916704.jpg",
     "path": "/Cars/916704.jpg",
-    "category": "Cars"
+    "category": "Cars",
+    "duplicateOf": "/Anime/916704.jpg"
   },
   {
     "name": "assetto-corsa-video-game-5k-bo-1920x1080.webp",
@@ -772,7 +775,8 @@
   {
     "name": "gdngfgh.webp",
     "path": "/Cars/gdngfgh.webp",
-    "category": "Cars"
+    "category": "Cars",
+    "duplicateOf": "/Anime/gdngfgh.webp"
   },
   {
     "name": "khyzyl-saleem-shakotastang2web.webp",
@@ -1037,7 +1041,8 @@
   {
     "name": "koishi.webp",
     "path": "/Catppuccin/Anime%20%26%20Gaming/koishi.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/koishi.webp"
   },
   {
     "name": "kusuriya.webp",
@@ -1082,7 +1087,8 @@
   {
     "name": "pixel-earth.webp",
     "path": "/Catppuccin/Anime%20%26%20Gaming/pixel-earth.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/pixel-earth.webp"
   },
   {
     "name": "pixel-galaxy.webp",
@@ -1127,12 +1133,14 @@
   {
     "name": "cat-vibin.webp",
     "path": "/Catppuccin/Characters%20%26%20People/cat-vibin.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/cat-vibin.webp"
   },
   {
     "name": "cat_pacman.png",
     "path": "/Catppuccin/Characters%20%26%20People/cat_pacman.png",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/cat_pacman.png"
   },
   {
     "name": "degirled.webp",
@@ -1152,17 +1160,20 @@
   {
     "name": "painting-standing.webp",
     "path": "/Catppuccin/Characters%20%26%20People/painting-standing.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/painting-standing.webp"
   },
   {
     "name": "pixel-napping.png",
     "path": "/Catppuccin/Characters%20%26%20People/pixel-napping.png",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-napping.png"
   },
   {
     "name": "pixel-reading.webp",
     "path": "/Catppuccin/Characters%20%26%20People/pixel-reading.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-reading.webp"
   },
   {
     "name": "samurai.webp",
@@ -1207,12 +1218,14 @@
   {
     "name": "C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-6cdf712b-a9b0-032d-3d6a-251379d693c0_desktop-b010_ds_cloudstappanzee_gettyimages-1452386341_3840x2160.webp",
     "path": "/Catppuccin/Fantasy%20%26%20Mythology/C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-6cdf712b-a9b0-032d-3d6a-251379d693c0_desktop-b010_ds_cloudstappanzee_gettyimages-1452386341_3840x2160.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-4e23a6da-e65f-a4b6-7ddd-db3df5592fb8_desktop-b013_ds_santacruzlighthouse_adobestock_497557924_3840x2160.webp"
   },
   {
     "name": "dragon.webp",
     "path": "/Catppuccin/Fantasy%20%26%20Mythology/dragon.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/dragon.webp"
   },
   {
     "name": "dwarf-saber.jpg",
@@ -1272,7 +1285,8 @@
   {
     "name": "coffee-shop.webp",
     "path": "/Catppuccin/Food%20%26%20Culinary/coffee-shop.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Cozy%20Interiors/coffee-shop.webp"
   },
   {
     "name": "kfc.webp",
@@ -1297,7 +1311,8 @@
   {
     "name": "artificial-valley.webp",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/artificial-valley.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/artificial-valley.webp"
   },
   {
     "name": "beach-path.webp",
@@ -1312,7 +1327,8 @@
   {
     "name": "biking-sunset.jpg",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/biking-sunset.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Characters%20%26%20People/biking-sunset.jpg"
   },
   {
     "name": "blue-flowers.webp",
@@ -1327,7 +1343,8 @@
   {
     "name": "C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-3ed3de12-5fe5-f15d-a3fe-3812ceb3995c_desktop-008_chicagoskyline_adobestock_41592860_3840x2160.webp",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-3ed3de12-5fe5-f15d-a3fe-3812ceb3995c_desktop-008_chicagoskyline_adobestock_41592860_3840x2160.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-3ed3de12-5fe5-f15d-a3fe-3812ceb3995c_desktop-008_chicagoskyline_adobestock_41592860_3840x2160.webp"
   },
   {
     "name": "C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-6cdf712b-a9b0-032d-3d6a-251379d693c0_desktop-b010_ds_cloudstappanzee_gettyimages-1452386341_3840x2160.webp",
@@ -1342,12 +1359,14 @@
   {
     "name": "cat-in-clouds.webp",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/cat-in-clouds.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/cat-in-clouds.webp"
   },
   {
     "name": "cat-street.jpg",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/cat-street.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/cat-street.jpg"
   },
   {
     "name": "city-horizon.webp",
@@ -1402,7 +1421,8 @@
   {
     "name": "excalibur-lake.webp",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/excalibur-lake.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Fantasy%20%26%20Mythology/excalibur-lake.webp"
   },
   {
     "name": "flower-field-2.webp",
@@ -1432,7 +1452,8 @@
   {
     "name": "genshin-landscape.webp",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/genshin-landscape.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/genshin-landscape.webp"
   },
   {
     "name": "gentlemen-sunset.webp",
@@ -1477,7 +1498,8 @@
   {
     "name": "my-neighbor-totoro-sunflowers.webp",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/my-neighbor-totoro-sunflowers.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/my-neighbor-totoro-sunflowers.webp"
   },
   {
     "name": "nature-valley-1.jpg",
@@ -1567,7 +1589,8 @@
   {
     "name": "touhou-lake.jpg",
     "path": "/Catppuccin/Nature%20%26%20Landscapes/touhou-lake.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/touhou-lake.jpg"
   },
   {
     "name": "tree-stump.webp",
@@ -1587,47 +1610,56 @@
   {
     "name": "pixel-alley.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-alley.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-alley.webp"
   },
   {
     "name": "pixel-car.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-car.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-car.webp"
   },
   {
     "name": "pixel-castle.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-castle.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-castle.webp"
   },
   {
     "name": "pixel-earth.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-earth.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/pixel-earth.webp"
   },
   {
     "name": "pixel-galaxy.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-galaxy.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-galaxy.webp"
   },
   {
     "name": "pixel-napping.png",
     "path": "/Catppuccin/Pixel%20Art/pixel-napping.png",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-napping.png"
   },
   {
     "name": "pixel-planet.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-planet.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-planet.webp"
   },
   {
     "name": "pixel-prairie.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-prairie.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-prairie.webp"
   },
   {
     "name": "pixel-reading.webp",
     "path": "/Catppuccin/Pixel%20Art/pixel-reading.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-reading.webp"
   },
   {
     "name": "retro2_live.gif",
@@ -1652,12 +1684,14 @@
   {
     "name": "c4-spring-sakura-sky.jpg",
     "path": "/Catppuccin/Seasonal%20%26%20Weather/c4-spring-sakura-sky.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/c4-spring-sakura-sky.jpg"
   },
   {
     "name": "flowering-rain.webp",
     "path": "/Catppuccin/Seasonal%20%26%20Weather/flowering-rain.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/flowering-rain.webp"
   },
   {
     "name": "foggy-city.webp",
@@ -1682,7 +1716,8 @@
   {
     "name": "snowflakes.webp",
     "path": "/Catppuccin/Seasonal%20%26%20Weather/snowflakes.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/snowflakes.webp"
   },
   {
     "name": "snowy-map.webp",
@@ -1702,7 +1737,8 @@
   {
     "name": "stormlight-archive.webp",
     "path": "/Catppuccin/Seasonal%20%26%20Weather/stormlight-archive.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Fantasy%20%26%20Mythology/stormlight-archive.webp"
   },
   {
     "name": "train-sideview.webp",
@@ -1717,7 +1753,8 @@
   {
     "name": "waterfall.webp",
     "path": "/Catppuccin/Seasonal%20%26%20Weather/waterfall.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/waterfall.webp"
   },
   {
     "name": "astronaut.webp",
@@ -1742,17 +1779,20 @@
   {
     "name": "flying-comets-clouds.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/flying-comets-clouds.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/flying-comets-clouds.webp"
   },
   {
     "name": "galaxy-waves.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/galaxy-waves.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/galaxy-waves.webp"
   },
   {
     "name": "girl-stars.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/girl-stars.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Characters%20%26%20People/girl-stars.webp"
   },
   {
     "name": "jupiter.webp",
@@ -1767,22 +1807,26 @@
   {
     "name": "minimalist-black-hole.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/minimalist-black-hole.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/minimalist-black-hole.webp"
   },
   {
     "name": "moon-beach.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/moon-beach.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/moon-beach.webp"
   },
   {
     "name": "pixel-galaxy.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/pixel-galaxy.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-galaxy.webp"
   },
   {
     "name": "pixel-planet.webp",
     "path": "/Catppuccin/Space%20%26%20Cosmic/pixel-planet.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-planet.webp"
   },
   {
     "name": "puffy-stars.webp",
@@ -1832,7 +1876,8 @@
   {
     "name": "retro2_live.gif",
     "path": "/Catppuccin/Technology%20%26%20Retro/retro2_live.gif",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Pixel%20Art/retro2_live.gif"
   },
   {
     "name": "rocket-schematics.webp",
@@ -1847,12 +1892,14 @@
   {
     "name": "abandoned-trainstation.jpg",
     "path": "/Catppuccin/Transportation/abandoned-trainstation.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/abandoned-trainstation.jpg"
   },
   {
     "name": "C3A5CW~1.webp",
     "path": "/Catppuccin/Transportation/C3A5CW~1.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/C3A5CWindows5CTEMP5Ccatppuccinifier5Cmocha-hald8-6cdf712b-a9b0-032d-3d6a-251379d693c0_desktop-b010_ds_cloudstappanzee_gettyimages-1452386341_3840x2160.webp"
   },
   {
     "name": "car-1.webp",
@@ -1867,7 +1914,8 @@
   {
     "name": "cartoon-castle.webp",
     "path": "/Catppuccin/Transportation/cartoon-castle.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/cartoon-castle.webp"
   },
   {
     "name": "crane.webp",
@@ -1887,7 +1935,8 @@
   {
     "name": "misty-boat.webp",
     "path": "/Catppuccin/Transportation/misty-boat.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/misty-boat.webp"
   },
   {
     "name": "old-car.jpg",
@@ -1897,12 +1946,14 @@
   {
     "name": "pixel-car.webp",
     "path": "/Catppuccin/Transportation/pixel-car.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-car.webp"
   },
   {
     "name": "pixel-planet.webp",
     "path": "/Catppuccin/Transportation/pixel-planet.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-planet.webp"
   },
   {
     "name": "plane-purple.webp",
@@ -1917,17 +1968,20 @@
   {
     "name": "railroad-cat.webp",
     "path": "/Catppuccin/Transportation/railroad-cat.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/railroad-cat.webp"
   },
   {
     "name": "railroad-flowers.webp",
     "path": "/Catppuccin/Transportation/railroad-flowers.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/railroad-flowers.webp"
   },
   {
     "name": "railroad-horizon.webp",
     "path": "/Catppuccin/Transportation/railroad-horizon.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/railroad-horizon.webp"
   },
   {
     "name": "rocket-launch.webp",
@@ -1937,7 +1991,8 @@
   {
     "name": "rocket-schematics.webp",
     "path": "/Catppuccin/Transportation/rocket-schematics.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Technology%20%26%20Retro/rocket-schematics.webp"
   },
   {
     "name": "ship-2.webp",
@@ -1952,7 +2007,8 @@
   {
     "name": "snowy-train.webp",
     "path": "/Catppuccin/Transportation/snowy-train.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/snowy-train.webp"
   },
   {
     "name": "subway.jpg",
@@ -1962,12 +2018,14 @@
   {
     "name": "train-sideview.webp",
     "path": "/Catppuccin/Transportation/train-sideview.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/train-sideview.webp"
   },
   {
     "name": "train-station.webp",
     "path": "/Catppuccin/Transportation/train-station.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/train-station.webp"
   },
   {
     "name": "trolley.jpg",
@@ -2437,12 +2495,14 @@
   {
     "name": "abandoned-trainstation.jpg",
     "path": "/Catppuccin/Urban%20%26%20Architecture/abandoned-trainstation.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/abandoned-trainstation.jpg"
   },
   {
     "name": "artificial-valley.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/artificial-valley.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/artificial-valley.webp"
   },
   {
     "name": "asian-village.webp",
@@ -2477,7 +2537,8 @@
   {
     "name": "cartoon-castle.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/cartoon-castle.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Abstract%20%26%20Artistic/cartoon-castle.webp"
   },
   {
     "name": "castle.webp",
@@ -2487,7 +2548,8 @@
   {
     "name": "cat-street.jpg",
     "path": "/Catppuccin/Urban%20%26%20Architecture/cat-street.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Animals%20%26%20Creatures/cat-street.jpg"
   },
   {
     "name": "chess-gate.webp",
@@ -2502,7 +2564,8 @@
   {
     "name": "city-horizon.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/city-horizon.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/city-horizon.webp"
   },
   {
     "name": "city-on-water.jpg",
@@ -2517,7 +2580,8 @@
   {
     "name": "coffee-shop.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/coffee-shop.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Cozy%20Interiors/coffee-shop.webp"
   },
   {
     "name": "cold-alley.webp",
@@ -2527,7 +2591,8 @@
   {
     "name": "cottages-river.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/cottages-river.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/cottages-river.webp"
   },
   {
     "name": "desolate-city-2.jpg",
@@ -2547,12 +2612,14 @@
   {
     "name": "fantasy-city.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/fantasy-city.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Fantasy%20%26%20Mythology/fantasy-city.webp"
   },
   {
     "name": "foggy-city.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/foggy-city.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/foggy-city.webp"
   },
   {
     "name": "gingerbread-house.jpg",
@@ -2587,7 +2654,8 @@
   {
     "name": "knight-building.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/knight-building.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Fantasy%20%26%20Mythology/knight-building.webp"
   },
   {
     "name": "lighthouse-2.webp",
@@ -2602,27 +2670,32 @@
   {
     "name": "main-street.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/main-street.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/main-street.webp"
   },
   {
     "name": "nature-valley-1.jpg",
     "path": "/Catppuccin/Urban%20%26%20Architecture/nature-valley-1.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/nature-valley-1.jpg"
   },
   {
     "name": "nature-valley-2.jpg",
     "path": "/Catppuccin/Urban%20%26%20Architecture/nature-valley-2.jpg",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/nature-valley-2.jpg"
   },
   {
     "name": "pixel-alley.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/pixel-alley.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-alley.webp"
   },
   {
     "name": "pixel-castle.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/pixel-castle.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/pixel-castle.webp"
   },
   {
     "name": "platform.jpg",
@@ -2637,12 +2710,14 @@
   {
     "name": "river-city.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/river-city.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/river-city.webp"
   },
   {
     "name": "sakura-gate.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/sakura-gate.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/sakura-gate.webp"
   },
   {
     "name": "salty-suburban.webp",
@@ -2657,12 +2732,14 @@
   {
     "name": "street-4.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/street-4.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/street-4.webp"
   },
   {
     "name": "street.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/street.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Nature%20%26%20Landscapes/street.webp"
   },
   {
     "name": "sunken-tower.webp",
@@ -2677,7 +2754,8 @@
   {
     "name": "touhou-house.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/touhou-house.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Anime%20%26%20Gaming/touhou-house.webp"
   },
   {
     "name": "tower.webp",
@@ -2687,7 +2765,8 @@
   {
     "name": "train-station.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/train-station.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Seasonal%20%26%20Weather/train-station.webp"
   },
   {
     "name": "venice-market.webp",
@@ -2707,12 +2786,14 @@
   {
     "name": "voxel-city.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/voxel-city.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Pixel%20Art/voxel-city.webp"
   },
   {
     "name": "voxel-houses-monochrome.webp",
     "path": "/Catppuccin/Urban%20%26%20Architecture/voxel-houses-monochrome.webp",
-    "category": "Catppuccin"
+    "category": "Catppuccin",
+    "duplicateOf": "/Catppuccin/Pixel%20Art/voxel-houses-monochrome.webp"
   },
   {
     "name": "wallhaven-zyp7jo_3840x2160_1.webp",
@@ -2777,7 +2858,8 @@
   {
     "name": "unknown (2).webp",
     "path": "/Cyberpunk/unknown%20(2).webp",
-    "category": "Cyberpunk"
+    "category": "Cyberpunk",
+    "duplicateOf": "/Anime/unknown%20(2).webp"
   },
   {
     "name": "wallhaven-eyqe3k.webp",
@@ -2787,7 +2869,8 @@
   {
     "name": "wallhaven-g7qw9q.webp",
     "path": "/Cyberpunk/wallhaven-g7qw9q.webp",
-    "category": "Cyberpunk"
+    "category": "Cyberpunk",
+    "duplicateOf": "/Anime/wallhaven-g7qw9q.webp"
   },
   {
     "name": "blue_unicat.webp",
@@ -2905,16 +2988,6 @@
     "category": "Gruvbox"
   },
   {
-    "name": "GruvboxWin.webp",
-    "path": "/Gruvbox/GruvboxWin.webp",
-    "category": "Gruvbox"
-  },
-  {
-    "name": "GruvboxWindows.png",
-    "path": "/Gruvbox/GruvboxWindows.png",
-    "category": "Gruvbox"
-  },
-  {
     "name": "gruvbox_abstract_colorburst_space.jpg",
     "path": "/Gruvbox/gruvbox_abstract_colorburst_space.jpg",
     "category": "Gruvbox"
@@ -2922,6 +2995,16 @@
   {
     "name": "gruvbox_pastel_astronaut.jpg",
     "path": "/Gruvbox/gruvbox_pastel_astronaut.jpg",
+    "category": "Gruvbox"
+  },
+  {
+    "name": "GruvboxWin.webp",
+    "path": "/Gruvbox/GruvboxWin.webp",
+    "category": "Gruvbox"
+  },
+  {
+    "name": "GruvboxWindows.png",
+    "path": "/Gruvbox/GruvboxWindows.png",
     "category": "Gruvbox"
   },
   {
@@ -2972,12 +3055,14 @@
   {
     "name": "0329.webp",
     "path": "/Japanese/0329.webp",
-    "category": "Japanese"
+    "category": "Japanese",
+    "duplicateOf": "/Anime/0329.webp"
   },
   {
     "name": "0419.webp",
     "path": "/Japanese/0419.webp",
-    "category": "Japanese"
+    "category": "Japanese",
+    "duplicateOf": "/Gruvbox/0419.webp"
   },
   {
     "name": "21x0pf6kq5ta1.webp",
@@ -2987,7 +3072,8 @@
   {
     "name": "ajolote.jpg",
     "path": "/Japanese/ajolote.jpg",
-    "category": "Japanese"
+    "category": "Japanese",
+    "duplicateOf": "/Anime/ajolote.jpg"
   },
   {
     "name": "japanese-sakura-painting-night.webp",
@@ -3172,7 +3258,8 @@
   {
     "name": "linux-retro_bGpqbmuUmZqaraWkpJRqZmdlrWdtbWU.jpeg",
     "path": "/Linux/linux-retro_bGpqbmuUmZqaraWkpJRqZmdlrWdtbWU.jpeg",
-    "category": "Linux"
+    "category": "Linux",
+    "duplicateOf": "/Anime/linux-retro_bGpqbmuUmZqaraWkpJRqZmdlrWdtbWU.jpeg"
   },
   {
     "name": "LinuxWallpaper1.jpg",
@@ -3232,7 +3319,8 @@
   {
     "name": "ThonkPad.webp",
     "path": "/Linux/ThonkPad.webp",
-    "category": "Linux"
+    "category": "Linux",
+    "duplicateOf": "/Gruvbox/ThonkPad.webp"
   },
   {
     "name": "tux.webp",
@@ -3282,7 +3370,8 @@
   {
     "name": "0163.webp",
     "path": "/Misc/0163.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/0163.webp"
   },
   {
     "name": "0166.webp",
@@ -3292,7 +3381,8 @@
   {
     "name": "0172.webp",
     "path": "/Misc/0172.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/0172.webp"
   },
   {
     "name": "0272.webp",
@@ -3302,7 +3392,8 @@
   {
     "name": "0307.jpg",
     "path": "/Misc/0307.jpg",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/0307.jpg"
   },
   {
     "name": "0318.webp",
@@ -3317,7 +3408,8 @@
   {
     "name": "0374.jpg",
     "path": "/Misc/0374.jpg",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Anime/0374.jpg"
   },
   {
     "name": "0376.webp",
@@ -3332,7 +3424,8 @@
   {
     "name": "0524.webp",
     "path": "/Misc/0524.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/0524.webp"
   },
   {
     "name": "1621867976933.webp",
@@ -3347,17 +3440,20 @@
   {
     "name": "1920x1080.webp",
     "path": "/Misc/1920x1080.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/1920x1080.webp"
   },
   {
     "name": "2560x1440.webp",
     "path": "/Misc/2560x1440.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/2560x1440.webp"
   },
   {
     "name": "5DCF79F9-6124-4DBD-925E-E5DEC87CF129.webp",
     "path": "/Misc/5DCF79F9-6124-4DBD-925E-E5DEC87CF129.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Catppuccin/5DCF79F9-6124-4DBD-925E-E5DEC87CF129.webp"
   },
   {
     "name": "6016x6016.jpg",
@@ -3372,7 +3468,8 @@
   {
     "name": "blobgirl.webp",
     "path": "/Misc/blobgirl.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Anime/blobgirl.webp"
   },
   {
     "name": "BLUE_audio-bunny.webp",
@@ -3382,17 +3479,20 @@
   {
     "name": "bruh.webp",
     "path": "/Misc/bruh.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Anime/bruh.webp"
   },
   {
     "name": "dragon-toy-1920x1080.webp",
     "path": "/Misc/dragon-toy-1920x1080.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Anime/dragon-toy-1920x1080.webp"
   },
   {
     "name": "Frame_2_1.webp",
     "path": "/Misc/Frame_2_1.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/Frame_2_1.webp"
   },
   {
     "name": "keyb2.webp",
@@ -3402,7 +3502,8 @@
   {
     "name": "keyswitch.jpg",
     "path": "/Misc/keyswitch.jpg",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/keyswitch.jpg"
   },
   {
     "name": "maxresdefault.webp",
@@ -3412,7 +3513,8 @@
   {
     "name": "modernity3.webp",
     "path": "/Misc/modernity3.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/modernity3.webp"
   },
   {
     "name": "monke.webp",
@@ -3432,7 +3534,8 @@
   {
     "name": "superflux4.webp",
     "path": "/Misc/superflux4.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/superflux4.webp"
   },
   {
     "name": "think.jpg",
@@ -3442,7 +3545,8 @@
   {
     "name": "unknown.webp",
     "path": "/Misc/unknown.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/unknown.webp"
   },
   {
     "name": "unknown_1Resized.webp",
@@ -3462,12 +3566,14 @@
   {
     "name": "wallhaven-y8q6l7.jpg",
     "path": "/Misc/wallhaven-y8q6l7.jpg",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/wallhaven-y8q6l7.jpg"
   },
   {
     "name": "WhaCz6Ug.webp",
     "path": "/Misc/WhaCz6Ug.webp",
-    "category": "Misc"
+    "category": "Misc",
+    "duplicateOf": "/Abstract/WhaCz6Ug.webp"
   },
   {
     "name": "win11.webp",
@@ -3482,17 +3588,20 @@
   {
     "name": "blackoutVaporwave.jpg",
     "path": "/Monochrome/blackoutVaporwave.jpg",
-    "category": "Monochrome"
+    "category": "Monochrome",
+    "duplicateOf": "/Misc/blackoutVaporwave.jpg"
   },
   {
     "name": "keyb2.webp",
     "path": "/Monochrome/keyb2.webp",
-    "category": "Monochrome"
+    "category": "Monochrome",
+    "duplicateOf": "/Misc/keyb2.webp"
   },
   {
     "name": "mono-dot-2.jpeg",
     "path": "/Monochrome/mono-dot-2.jpeg",
-    "category": "Monochrome"
+    "category": "Monochrome",
+    "duplicateOf": "/Misc/mono-dot-2.jpeg"
   },
   {
     "name": "monochrome-cloudy-forest-cabin.webp",
@@ -3517,7 +3626,8 @@
   {
     "name": "think.jpg",
     "path": "/Monochrome/think.jpg",
-    "category": "Monochrome"
+    "category": "Monochrome",
+    "duplicateOf": "/Misc/think.jpg"
   },
   {
     "name": "wallhaven-3lgxx3.jpg",
@@ -3527,7 +3637,8 @@
   {
     "name": "0132.webp",
     "path": "/Nature/0132.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Japanese/0132.webp"
   },
   {
     "name": "0203.webp",
@@ -3542,17 +3653,20 @@
   {
     "name": "0256.webp",
     "path": "/Nature/0256.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Anime/0256.webp"
   },
   {
     "name": "1654060485601.webp",
     "path": "/Nature/1654060485601.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Misc/1654060485601.webp"
   },
   {
     "name": "3.webp",
     "path": "/Nature/3.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Anime/3.webp"
   },
   {
     "name": "56_-_00b8aWV.jpg",
@@ -3562,7 +3676,8 @@
   {
     "name": "6016x6016.jpg",
     "path": "/Nature/6016x6016.jpg",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Misc/6016x6016.jpg"
   },
   {
     "name": "aesthetic2.webp",
@@ -3617,12 +3732,14 @@
   {
     "name": "maxresdefault.webp",
     "path": "/Nature/maxresdefault.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Misc/maxresdefault.webp"
   },
   {
     "name": "monochrome-cloudy-forest-cabin.webp",
     "path": "/Nature/monochrome-cloudy-forest-cabin.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Monochrome/monochrome-cloudy-forest-cabin.webp"
   },
   {
     "name": "moonforest.webp",
@@ -3657,7 +3774,8 @@
   {
     "name": "RDT_20220515_1030226089683005045040220.webp",
     "path": "/Nature/RDT_20220515_1030226089683005045040220.webp",
-    "category": "Nature"
+    "category": "Nature",
+    "duplicateOf": "/Anime/RDT_20220515_1030226089683005045040220.webp"
   },
   {
     "name": "sakura-bw.webp",
@@ -3697,12 +3815,14 @@
   {
     "name": "0166.webp",
     "path": "/Nord/0166.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Misc/0166.webp"
   },
   {
     "name": "0206.webp",
     "path": "/Nord/0206.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Anime/0206.webp"
   },
   {
     "name": "0244.webp",
@@ -3712,7 +3832,8 @@
   {
     "name": "0264.webp",
     "path": "/Nord/0264.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Linux/0264.webp"
   },
   {
     "name": "0342.webp",
@@ -3727,12 +3848,14 @@
   {
     "name": "0376.webp",
     "path": "/Nord/0376.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Misc/0376.webp"
   },
   {
     "name": "0411.jpg",
     "path": "/Nord/0411.jpg",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Anime/0411.jpg"
   },
   {
     "name": "1620262300551.webp",
@@ -3850,16 +3973,6 @@
     "category": "Nord"
   },
   {
-    "name": "Nordic-Heroin.webp",
-    "path": "/Nord/Abstract%20%26%20Artistic/Nordic-Heroin.webp",
-    "category": "Nord"
-  },
-  {
-    "name": "nordic-obsession.webp",
-    "path": "/Nord/Abstract%20%26%20Artistic/nordic-obsession.webp",
-    "category": "Nord"
-  },
-  {
     "name": "nord_design.png",
     "path": "/Nord/Abstract%20%26%20Artistic/nord_design.png",
     "category": "Nord"
@@ -3870,6 +3983,16 @@
     "category": "Nord"
   },
   {
+    "name": "Nordic-Heroin.webp",
+    "path": "/Nord/Abstract%20%26%20Artistic/Nordic-Heroin.webp",
+    "category": "Nord"
+  },
+  {
+    "name": "nordic-obsession.webp",
+    "path": "/Nord/Abstract%20%26%20Artistic/nordic-obsession.webp",
+    "category": "Nord"
+  },
+  {
     "name": "prime-number-spiral.png",
     "path": "/Nord/Abstract%20%26%20Artistic/prime-number-spiral.png",
     "category": "Nord"
@@ -3877,7 +4000,8 @@
   {
     "name": "audio-bunny.webp",
     "path": "/Nord/Animals%20%26%20Creatures/audio-bunny.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Misc/BLUE_audio-bunny.webp"
   },
   {
     "name": "ign_FocalFossa-1.png",
@@ -3917,7 +4041,8 @@
   {
     "name": "ign_HirsuteHippoBlue-2.webp",
     "path": "/Nord/Animals%20%26%20Creatures/ign_HirsuteHippoBlue-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_HirsuitHippo-2.webp"
   },
   {
     "name": "ign_LakesideDeer-01.webp",
@@ -4055,13 +4180,13 @@
     "category": "Nord"
   },
   {
-    "name": "ign_girlWithHeadphones.png",
-    "path": "/Nord/Anime%20%26%20Gaming/ign_girlWithHeadphones.png",
+    "name": "ign_girl_gun.png",
+    "path": "/Nord/Anime%20%26%20Gaming/ign_girl_gun.png",
     "category": "Nord"
   },
   {
-    "name": "ign_girl_gun.png",
-    "path": "/Nord/Anime%20%26%20Gaming/ign_girl_gun.png",
+    "name": "ign_girlWithHeadphones.png",
+    "path": "/Nord/Anime%20%26%20Gaming/ign_girlWithHeadphones.png",
     "category": "Nord"
   },
   {
@@ -4247,72 +4372,86 @@
   {
     "name": "ign_LakesideDeer-01.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-01.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-01.webp"
   },
   {
     "name": "ign_LakesideDeer-02.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-02.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-02.webp"
   },
   {
     "name": "ign_LakesideDeer-03.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-03.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-03.webp"
   },
   {
     "name": "ign_LakesideDeer-04.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-04.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-04.webp"
   },
   {
     "name": "ign_LakesideDeer-05.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-05.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-05.webp"
   },
   {
     "name": "ign_LakesideDeer-06.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-06.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-06.webp"
   },
   {
     "name": "ign_LakesideDeer-07.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-07.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-07.webp"
   },
   {
     "name": "ign_LakesideDeer-08.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-08.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-08.webp"
   },
   {
     "name": "ign_LakesideDeer-09.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-09.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-09.webp"
   },
   {
     "name": "ign_LakesideDeer-1.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-1.webp"
   },
   {
     "name": "ign_LakesideDeer-10.png",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-10.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-10.png"
   },
   {
     "name": "ign_LakesideDeer-11.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-11.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-11.webp"
   },
   {
     "name": "ign_LakesideDeer-12.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-12.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-12.webp"
   },
   {
     "name": "ign_LakesideDeer-2.webp",
     "path": "/Nord/Characters%20%26%20People/ign_LakesideDeer-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_LakesideDeer-2.webp"
   },
   {
     "name": "ign_lonely-man.webp",
@@ -4492,7 +4631,8 @@
   {
     "name": "e5b8b8b2-b754-49b0-aa98-031d4d21fe9e.webp",
     "path": "/Nord/e5b8b8b2-b754-49b0-aa98-031d4d21fe9e.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Linux/e5b8b8b2-b754-49b0-aa98-031d4d21fe9e.webp"
   },
   {
     "name": "ign_herakles.png",
@@ -4517,7 +4657,8 @@
   {
     "name": "at_the_coffeshop.webp",
     "path": "/Nord/Food%20%26%20Culinary/at_the_coffeshop.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Cozy%20Interiors/at_the_coffeshop.webp"
   },
   {
     "name": "ign_megumin_dark.webp",
@@ -4542,12 +4683,14 @@
   {
     "name": "kittyboard.webp",
     "path": "/Nord/kittyboard.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/kittyboard.webp"
   },
   {
     "name": "archlinux.webp",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/archlinux.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Linux/archlinux.webp"
   },
   {
     "name": "artix-nord.webp",
@@ -4712,37 +4855,44 @@
   {
     "name": "ign_evening_1.webp",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_evening_1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Cozy%20Interiors/ign_evening_1.webp"
   },
   {
     "name": "ign_FocalFossa-1.png",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_FocalFossa-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_FocalFossa-1.png"
   },
   {
     "name": "ign_FocalFossa-2.webp",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_FocalFossa-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_FocalFossa-2.webp"
   },
   {
     "name": "ign_GroovyGorilla-1.png",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_GroovyGorilla-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_GroovyGorilla-1.png"
   },
   {
     "name": "ign_GroovyGorilla-2.webp",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_GroovyGorilla-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_GroovyGorilla-2.webp"
   },
   {
     "name": "ign_HirsuteHippoBlue-1.webp",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_HirsuteHippoBlue-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_HirsuteHippoBlue-1.webp"
   },
   {
     "name": "ign_HirsuteHippoBlue-2.webp",
     "path": "/Nord/Linux%20%26%20Tech%20Brands/ign_HirsuteHippoBlue-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/ign_HirsuitHippo-2.webp"
   },
   {
     "name": "ign_late-morning.webp",
@@ -4992,17 +5142,20 @@
   {
     "name": "retro_room.webp",
     "path": "/Nord/retro_room.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Anime/retro_room.webp"
   },
   {
     "name": "ign_batman.webp",
     "path": "/Nord/Sci-Fi%20%26%20Movies/ign_batman.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Characters%20%26%20People/ign_batman.webp"
   },
   {
     "name": "ign_groot.webp",
     "path": "/Nord/Sci-Fi%20%26%20Movies/ign_groot.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Characters%20%26%20People/ign_groot.webp"
   },
   {
     "name": "ign_raid_in_the_dark.webp",
@@ -5022,37 +5175,44 @@
   {
     "name": "ign_vader.webp",
     "path": "/Nord/Sci-Fi%20%26%20Movies/ign_vader.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Characters%20%26%20People/ign_vader.webp"
   },
   {
     "name": "ign_ChromeOSFire-1.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_ChromeOSFire-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSFire-1.webp"
   },
   {
     "name": "ign_ChromeOSFire-2.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_ChromeOSFire-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSFire-2.webp"
   },
   {
     "name": "ign_ChromeOSWater-1.png",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_ChromeOSWater-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWater-1.png"
   },
   {
     "name": "ign_ChromeOSWater-2.png",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_ChromeOSWater-2.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWater-2.png"
   },
   {
     "name": "ign_ChromeOSWind-1.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_ChromeOSWind-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWind-1.webp"
   },
   {
     "name": "ign_ChromeOSWind-2.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_ChromeOSWind-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWind-2.webp"
   },
   {
     "name": "ign_cityRain.webp",
@@ -5067,52 +5227,62 @@
   {
     "name": "ign_evening.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_evening.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Cozy%20Interiors/ign_evening.webp"
   },
   {
     "name": "ign_evening_1.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_evening_1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Cozy%20Interiors/ign_evening_1.webp"
   },
   {
     "name": "ign_Firewatch2-1.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-1.webp"
   },
   {
     "name": "ign_Firewatch2-2.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-2.webp"
   },
   {
     "name": "ign_Firewatch2-3.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-3.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-3.webp"
   },
   {
     "name": "ign_Firewatch2-4.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-4.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-4.webp"
   },
   {
     "name": "ign_Firewatch2-5.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-5.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-5.webp"
   },
   {
     "name": "ign_Firewatch2-6.png",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-6.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-6.png"
   },
   {
     "name": "ign_Firewatch2-7.png",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-7.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-7.png"
   },
   {
     "name": "ign_Firewatch2-8.png",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_Firewatch2-8.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/ign_Firewatch2-8.png"
   },
   {
     "name": "ign_sunAndClouds.png",
@@ -5127,7 +5297,8 @@
   {
     "name": "ign_sunrise.webp",
     "path": "/Nord/Seasonal%20%26%20Weather/ign_sunrise.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_sunrise.webp"
   },
   {
     "name": "ign_sunset.png",
@@ -5162,7 +5333,8 @@
   {
     "name": "debian-galaxy.png",
     "path": "/Nord/Space%20%26%20Cosmic/debian-galaxy.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/debian-galaxy.png"
   },
   {
     "name": "earth-in-space.webp",
@@ -5182,12 +5354,14 @@
   {
     "name": "ign_ChromeOSEarth-1.png",
     "path": "/Nord/Space%20%26%20Cosmic/ign_ChromeOSEarth-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSEarth-1.png"
   },
   {
     "name": "ign_ChromeOSEarth-2.webp",
     "path": "/Nord/Space%20%26%20Cosmic/ign_ChromeOSEarth-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSEarth-2.webp"
   },
   {
     "name": "ign_Globe-1.png",
@@ -5212,7 +5386,8 @@
   {
     "name": "ign_outer_space.webp",
     "path": "/Nord/Space%20%26%20Cosmic/ign_outer_space.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/ign_outer_space.webp"
   },
   {
     "name": "nord_space.png",
@@ -5222,12 +5397,14 @@
   {
     "name": "rocket.webp",
     "path": "/Nord/Space%20%26%20Cosmic/rocket.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Dynamic%20Wallpapers/rocket.webp"
   },
   {
     "name": "space_kitty.webp",
     "path": "/Nord/Space%20%26%20Cosmic/space_kitty.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Animals%20%26%20Creatures/space_kitty.webp"
   },
   {
     "name": "chemical_nord.webp",
@@ -5292,82 +5469,98 @@
   {
     "name": "ign_ChromeOSBlues-1.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSBlues-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSBlues-1.webp"
   },
   {
     "name": "ign_ChromeOSBlues-2.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSBlues-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSBlues-2.webp"
   },
   {
     "name": "ign_ChromeOSEarth-1.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSEarth-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSEarth-1.png"
   },
   {
     "name": "ign_ChromeOSEarth-2.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSEarth-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSEarth-2.webp"
   },
   {
     "name": "ign_ChromeOSFire-1.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSFire-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSFire-1.webp"
   },
   {
     "name": "ign_ChromeOSFire-2.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSFire-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSFire-2.webp"
   },
   {
     "name": "ign_ChromeOSGreens-1.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSGreens-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSGreens-1.png"
   },
   {
     "name": "ign_ChromeOSGreens-2.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSGreens-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSGreens-2.webp"
   },
   {
     "name": "ign_ChromeOSReds-1.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSReds-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSReds-1.png"
   },
   {
     "name": "ign_ChromeOSReds-2.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSReds-2.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSReds-2.png"
   },
   {
     "name": "ign_ChromeOSWater-1.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSWater-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWater-1.png"
   },
   {
     "name": "ign_ChromeOSWater-2.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSWater-2.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWater-2.png"
   },
   {
     "name": "ign_ChromeOSWind-1.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSWind-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWind-1.webp"
   },
   {
     "name": "ign_ChromeOSWind-2.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSWind-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSWind-2.webp"
   },
   {
     "name": "ign_ChromeOSYellows-1.png",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSYellows-1.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSYellows-1.png"
   },
   {
     "name": "ign_ChromeOSYellows-2.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_ChromeOSYellows-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Linux%20%26%20Tech%20Brands/ign_ChromeOSYellows-2.webp"
   },
   {
     "name": "ign_circuit.webp",
@@ -5377,12 +5570,14 @@
   {
     "name": "ign_highTechGlobe.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_highTechGlobe.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Space%20%26%20Cosmic/ign_highTechGlobe.webp"
   },
   {
     "name": "ign_windows_11.webp",
     "path": "/Nord/Technology%20%26%20Retro/ign_windows_11.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Seasonal%20%26%20Weather/ign_windows_11.webp"
   },
   {
     "name": "keyboard.webp",
@@ -5392,7 +5587,8 @@
   {
     "name": "windows-panic.webp",
     "path": "/Nord/Technology%20%26%20Retro/windows-panic.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Seasonal%20%26%20Weather/windows-panic.webp"
   },
   {
     "name": "test.processed.webp",
@@ -5447,12 +5643,14 @@
   {
     "name": "ign_graySpaceship.png",
     "path": "/Nord/Transportation/ign_graySpaceship.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Space%20%26%20Cosmic/ign_graySpaceship.png"
   },
   {
     "name": "ign_racecar.png",
     "path": "/Nord/Transportation/ign_racecar.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/ign_racecar.png"
   },
   {
     "name": "ign_sweet_truck.webp",
@@ -5747,12 +5945,14 @@
   {
     "name": "ign_unsplash42.webp",
     "path": "/Nord/Uncategorized/ign_unsplash42.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/ign_unsplash42.webp"
   },
   {
     "name": "ign_unsplash43.webp",
     "path": "/Nord/Uncategorized/ign_unsplash43.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Decay/wave.webp"
   },
   {
     "name": "ign_unsplash44.webp",
@@ -5842,7 +6042,8 @@
   {
     "name": "cpu_city.webp",
     "path": "/Nord/Urban%20%26%20Architecture/cpu_city.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Technology%20%26%20Retro/cpu_city.webp"
   },
   {
     "name": "ign_bratislava.webp",
@@ -5857,32 +6058,38 @@
   {
     "name": "ign_cityRain.webp",
     "path": "/Nord/Urban%20%26%20Architecture/ign_cityRain.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Seasonal%20%26%20Weather/ign_cityRain.webp"
   },
   {
     "name": "ign_cityRainOther.webp",
     "path": "/Nord/Urban%20%26%20Architecture/ign_cityRainOther.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Seasonal%20%26%20Weather/ign_cityRainOther.webp"
   },
   {
     "name": "ign_dudeOnBuilding.png",
     "path": "/Nord/Urban%20%26%20Architecture/ign_dudeOnBuilding.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Characters%20%26%20People/ign_dudeOnBuilding.png"
   },
   {
     "name": "ign_dudeOnBuilding2.webp",
     "path": "/Nord/Urban%20%26%20Architecture/ign_dudeOnBuilding2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Characters%20%26%20People/ign_dudeOnBuilding2.webp"
   },
   {
     "name": "ign_LofiCity-1.webp",
     "path": "/Nord/Urban%20%26%20Architecture/ign_LofiCity-1.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Anime%20%26%20Gaming/ign_LofiCity-1.webp"
   },
   {
     "name": "ign_LofiCity-2.webp",
     "path": "/Nord/Urban%20%26%20Architecture/ign_LofiCity-2.webp",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Anime%20%26%20Gaming/ign_LofiCity-2.webp"
   },
   {
     "name": "ign_manInStreet.webp",
@@ -5912,7 +6119,8 @@
   {
     "name": "pixelcity.png",
     "path": "/Nord/Urban%20%26%20Architecture/pixelcity.png",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Nord/Pixel%20Art/pixelcity.png"
   },
   {
     "name": "street_blues.webp",
@@ -5927,7 +6135,8 @@
   {
     "name": "wallhaven-5w9jj8.jpg",
     "path": "/Nord/wallhaven-5w9jj8.jpg",
-    "category": "Nord"
+    "category": "Nord",
+    "duplicateOf": "/Anime/wallhaven-5w9jj8.jpg"
   },
   {
     "name": "wano_vector.webp",
@@ -6267,7 +6476,8 @@
   {
     "name": "od_waves.jpg",
     "path": "/One%20Dark/Nature%20%26%20Landscapes/od_waves.jpg",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Minimal%20%26%20Abstract/od_waves.jpg"
   },
   {
     "name": "od_bash.webp",
@@ -6372,7 +6582,8 @@
   {
     "name": "od_manjaro.webp",
     "path": "/One%20Dark/Sci-Fi%20%26%20Movies/od_manjaro.webp",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Linux%20%26%20OS%20Logos/od_manjaro.webp"
   },
   {
     "name": "od_nasa.webp",
@@ -6407,7 +6618,8 @@
   {
     "name": "od_vaporwave.png",
     "path": "/One%20Dark/Sci-Fi%20%26%20Movies/od_vaporwave.png",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Minimal%20%26%20Abstract/od_vaporwave.png"
   },
   {
     "name": "od_discovery.webp",
@@ -6477,17 +6689,20 @@
   {
     "name": "od_outrun_wave.png",
     "path": "/One%20Dark/Technology%20%26%20Retro/od_outrun_wave.png",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Minimal%20%26%20Abstract/od_outrun_wave.png"
   },
   {
     "name": "od_pacman.webp",
     "path": "/One%20Dark/Technology%20%26%20Retro/od_pacman.webp",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Sci-Fi%20%26%20Movies/od_pacman.webp"
   },
   {
     "name": "od_pacman_arcade.png",
     "path": "/One%20Dark/Technology%20%26%20Retro/od_pacman_arcade.png",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Sci-Fi%20%26%20Movies/od_pacman_arcade.png"
   },
   {
     "name": "od_ps.webp",
@@ -6507,7 +6722,8 @@
   {
     "name": "od_tetris.webp",
     "path": "/One%20Dark/Technology%20%26%20Retro/od_tetris.webp",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Minimal%20%26%20Abstract/od_tetris.webp"
   },
   {
     "name": "od_xbox.webp",
@@ -6527,7 +6743,8 @@
   {
     "name": "od_planets.webp",
     "path": "/One%20Dark/Transportation/od_planets.webp",
-    "category": "One Dark"
+    "category": "One Dark",
+    "duplicateOf": "/One%20Dark/Space%20%26%20Cosmic/od_planets.webp"
   },
   {
     "name": "od_fuck_u_nvidia_aqua.png",
@@ -6682,12 +6899,14 @@
   {
     "name": "0318.webp",
     "path": "/Other%20Themes/0318.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Misc/0318.webp"
   },
   {
     "name": "0337.webp",
     "path": "/Other%20Themes/0337.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Misc/0337.webp"
   },
   {
     "name": "0368.webp",
@@ -6697,7 +6916,8 @@
   {
     "name": "0385.webp",
     "path": "/Other%20Themes/0385.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Misc/0385.webp"
   },
   {
     "name": "be6a6bc066f00872f8aa35b7ce437583.jpg",
@@ -6722,7 +6942,8 @@
   {
     "name": "crux.webp",
     "path": "/Other%20Themes/crux.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Linux/crux.webp"
   },
   {
     "name": "Dot_Grid_Night-1.webp",
@@ -6732,12 +6953,14 @@
   {
     "name": "lantern-light-room.webp",
     "path": "/Other%20Themes/lantern-light-room.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Japanese/lantern-light-room.webp"
   },
   {
     "name": "lantern-theme-charizard.webp",
     "path": "/Other%20Themes/lantern-theme-charizard.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Japanese/lantern-theme-charizard.webp"
   },
   {
     "name": "retro_computer.webp",
@@ -6752,37 +6975,44 @@
   {
     "name": "store.webp",
     "path": "/Other%20Themes/store.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Nature/store.webp"
   },
   {
     "name": "wallhaven-47vwv4.webp",
     "path": "/Other%20Themes/wallhaven-47vwv4.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Misc/wallhaven-47vwv4.webp"
   },
   {
     "name": "wallhaven-dp2ojo.webp",
     "path": "/Other%20Themes/wallhaven-dp2ojo.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Anime/wallhaven-dp2ojo.webp"
   },
   {
     "name": "wallhaven-j89okp.webp",
     "path": "/Other%20Themes/wallhaven-j89okp.webp",
-    "category": "Other Themes"
+    "category": "Other Themes",
+    "duplicateOf": "/Misc/wallhaven-j89okp.webp"
   },
   {
     "name": "56_-_00b8aWV.jpg",
     "path": "/Pastel/56_-_00b8aWV.jpg",
-    "category": "Pastel"
+    "category": "Pastel",
+    "duplicateOf": "/Nature/56_-_00b8aWV.jpg"
   },
   {
     "name": "pixel-art-pokemon-city.jpeg",
     "path": "/Pastel/pixel-art-pokemon-city.jpeg",
-    "category": "Pastel"
+    "category": "Pastel",
+    "duplicateOf": "/Nature/pixel-art-pokemon-city.jpeg"
   },
   {
     "name": "pixel-art-red-city-autumn.webp",
     "path": "/Pastel/pixel-art-red-city-autumn.webp",
-    "category": "Pastel"
+    "category": "Pastel",
+    "duplicateOf": "/Nature/pixel-art-red-city-autumn.webp"
   },
   {
     "name": "0075.webp",
@@ -6802,17 +7032,20 @@
   {
     "name": "0253.webp",
     "path": "/Purple/0253.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Nature/0253.webp"
   },
   {
     "name": "0258.jpg",
     "path": "/Purple/0258.jpg",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Abstract/0258.jpg"
   },
   {
     "name": "0274.webp",
     "path": "/Purple/0274.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Other%20Themes/0274.webp"
   },
   {
     "name": "0288.jpg",
@@ -6822,7 +7055,8 @@
   {
     "name": "0313.webp",
     "path": "/Purple/0313.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Abstract/0313.webp"
   },
   {
     "name": "0341.jpg",
@@ -6832,12 +7066,14 @@
   {
     "name": "0360.webp",
     "path": "/Purple/0360.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Cyberpunk/0360.webp"
   },
   {
     "name": "0368.webp",
     "path": "/Purple/0368.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Other%20Themes/0368.webp"
   },
   {
     "name": "0389.webp",
@@ -6852,22 +7088,26 @@
   {
     "name": "1621867976933.webp",
     "path": "/Purple/1621867976933.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Misc/1621867976933.webp"
   },
   {
     "name": "abstractrings.webp",
     "path": "/Purple/abstractrings.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Abstract/abstractrings.webp"
   },
   {
     "name": "aesthetic2.webp",
     "path": "/Purple/aesthetic2.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Nature/aesthetic2.webp"
   },
   {
     "name": "BLUE_audio-bunny.webp",
     "path": "/Purple/BLUE_audio-bunny.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Misc/BLUE_audio-bunny.webp"
   },
   {
     "name": "FullSize.png",
@@ -6877,12 +7117,14 @@
   {
     "name": "minimal1.jpeg",
     "path": "/Purple/minimal1.jpeg",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Abstract/minimal1.jpeg"
   },
   {
     "name": "moonforest.webp",
     "path": "/Purple/moonforest.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Nature/moonforest.webp"
   },
   {
     "name": "newblackhole3purple.webp",
@@ -6892,7 +7134,8 @@
   {
     "name": "No Logo Mirage KDE Plasma Theme Wallpaper.webp",
     "path": "/Purple/No%20Logo%20Mirage%20KDE%20Plasma%20Theme%20Wallpaper.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Abstract/No%20Logo%20Mirage%20KDE%20Plasma%20Theme%20Wallpaper.webp"
   },
   {
     "name": "Purple_Fluid.webp",
@@ -6912,7 +7155,8 @@
   {
     "name": "unknown_1Resized.webp",
     "path": "/Purple/unknown_1Resized.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Misc/unknown_1Resized.webp"
   },
   {
     "name": "wallhaven-282o1m.jpg",
@@ -6932,17 +7176,20 @@
   {
     "name": "wallhaven-k7jmg6.webp",
     "path": "/Purple/wallhaven-k7jmg6.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Nature/wallhaven-k7jmg6.webp"
   },
   {
     "name": "Wallpaper141.webp",
     "path": "/Purple/Wallpaper141.webp",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Nature/Wallpaper141.webp"
   },
   {
     "name": "wallpapertip_wallpaper-xiaomi_15554.jpg",
     "path": "/Purple/wallpapertip_wallpaper-xiaomi_15554.jpg",
-    "category": "Purple"
+    "category": "Purple",
+    "duplicateOf": "/Abstract/wallpapertip_wallpaper-xiaomi_15554.jpg"
   },
   {
     "name": "wallpaperV2.webp",
@@ -6957,7 +7204,8 @@
   {
     "name": "0130.webp",
     "path": "/Space/0130.webp",
-    "category": "Space"
+    "category": "Space",
+    "duplicateOf": "/Purple/0130.webp"
   },
   {
     "name": "0158.jpg",
@@ -6992,7 +7240,8 @@
   {
     "name": "0389.webp",
     "path": "/Space/0389.webp",
-    "category": "Space"
+    "category": "Space",
+    "duplicateOf": "/Purple/0389.webp"
   },
   {
     "name": "0940.webp",
@@ -7002,7 +7251,8 @@
   {
     "name": "94ae229f-168b-422e-adbe-ba024602ad8d.webp",
     "path": "/Space/94ae229f-168b-422e-adbe-ba024602ad8d.webp",
-    "category": "Space"
+    "category": "Space",
+    "duplicateOf": "/Anime/94ae229f-168b-422e-adbe-ba024602ad8d.webp"
   },
   {
     "name": "among-us.jpg",
@@ -7017,7 +7267,8 @@
   {
     "name": "gruvbox_pastel_astronaut.jpg",
     "path": "/Space/gruvbox_pastel_astronaut.jpg",
-    "category": "Space"
+    "category": "Space",
+    "duplicateOf": "/Gruvbox/gruvbox_pastel_astronaut.jpg"
   },
   {
     "name": "interstellarpurple.webp",
@@ -7037,12 +7288,14 @@
   {
     "name": "newblackhole3purple.webp",
     "path": "/Space/newblackhole3purple.webp",
-    "category": "Space"
+    "category": "Space",
+    "duplicateOf": "/Purple/newblackhole3purple.webp"
   },
   {
     "name": "Space.jpg",
     "path": "/Space/Space.jpg",
-    "category": "Space"
+    "category": "Space",
+    "duplicateOf": "/Monochrome/Space.jpg"
   },
   {
     "name": "unknown_1.webp",
@@ -7352,7 +7605,8 @@
   {
     "name": "miles-morales-spider-man-artwork-digital-art-marvel-4000x5655-584.webp",
     "path": "/Spiderman/miles-morales-spider-man-artwork-digital-art-marvel-4000x5655-584.webp",
-    "category": "Spiderman"
+    "category": "Spiderman",
+    "duplicateOf": "/Spiderman/miles-morales-spider-man-artwork-digital-art-marvel-4000x5655-584%20(1).webp"
   },
   {
     "name": "miles-morales-spider-man-into-the-spider-verse-black-3840x6827-2201.jpg",
@@ -7602,7 +7856,8 @@
   {
     "name": "0202.jpg",
     "path": "/Tokyo%20Night/0202.jpg",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Abstract/0202.jpg"
   },
   {
     "name": "catalina_wallpaper.webp",
@@ -7617,12 +7872,14 @@
   {
     "name": "city-center.webp",
     "path": "/Tokyo%20Night/city-center.webp",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Nature/city-center.webp"
   },
   {
     "name": "city-scape.png",
     "path": "/Tokyo%20Night/city-scape.png",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Decay/city-scape.png"
   },
   {
     "name": "lantern.png",
@@ -7637,12 +7894,14 @@
   {
     "name": "qvidibf92gx81.webp",
     "path": "/Tokyo%20Night/qvidibf92gx81.webp",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Nature/qvidibf92gx81.webp"
   },
   {
     "name": "red_sea_wallpaper.webp",
     "path": "/Tokyo%20Night/red_sea_wallpaper.webp",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Japanese/red_sea_wallpaper.webp"
   },
   {
     "name": "spaceship.png",
@@ -7662,12 +7921,14 @@
   {
     "name": "totoro-sunset6.webp",
     "path": "/Tokyo%20Night/totoro-sunset6.webp",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Purple/totoro-sunset6.webp"
   },
   {
     "name": "unknown1.webp",
     "path": "/Tokyo%20Night/unknown1.webp",
-    "category": "Tokyo Night"
+    "category": "Tokyo Night",
+    "duplicateOf": "/Purple/unknown1.webp"
   },
   {
     "name": "wallhaven-pk3kde.jpg",
@@ -7677,7 +7938,8 @@
   {
     "name": "2_5465217864069812751.webp",
     "path": "/Windows/2_5465217864069812751.webp",
-    "category": "Windows"
+    "category": "Windows",
+    "duplicateOf": "/Linux/2_5465217864069812751.webp"
   },
   {
     "name": "3840x2400.webp",
@@ -7707,7 +7969,8 @@
   {
     "name": "win11.webp",
     "path": "/Windows/win11.webp",
-    "category": "Windows"
+    "category": "Windows",
+    "duplicateOf": "/Misc/win11.webp"
   },
   {
     "name": "WINDOWS_CLEAN.webp",
@@ -7717,6 +7980,7 @@
   {
     "name": "wp9110462-linus-torvalds-wallpapers.webp",
     "path": "/Windows/wp9110462-linus-torvalds-wallpapers.webp",
-    "category": "Windows"
+    "category": "Windows",
+    "duplicateOf": "/Linux/wp9110462-linus-torvalds-wallpapers.webp"
   }
 ]

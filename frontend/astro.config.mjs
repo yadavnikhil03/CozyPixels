@@ -3,8 +3,6 @@ import react from '@astrojs/react';
 import sitemap from '@astrojs/sitemap';
 import { fileURLToPath, URL } from 'node:url';
 
-import tailwindcss from '@tailwindcss/vite';
-
 // https://astro.build/config
 export default defineConfig({
   site: 'https://cozypixels.eu.org',
@@ -15,7 +13,5 @@ export default defineConfig({
         '@': fileURLToPath(new URL('./src', import.meta.url)),
       },
     },
-
-    plugins: [tailwindcss()],
   },
 });

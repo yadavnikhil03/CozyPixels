@@ -1,37 +1,17 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import '@fontsource-variable/instrument-sans';
+import './styles/base.css';
 import App from './App.jsx';
-import ErrorBoundary from './ErrorBoundary.jsx';
-import { VideoBackgroundPlayer } from './components/VideoBackgroundPlayer.jsx';
+import ErrorBoundary from './components/ErrorBoundary.jsx';
+import { LivePlayer } from './components/LivePlayer.jsx';
+import { windowLabel } from './lib/tauri.js';
 
-// Detect whether we are running in the video_bg window before React renders.
-// This avoids conditional hook calls inside App (React Rules of Hooks).
-const isVideoWindow = (() => {
-  try {
-    return window.__TAURI_INTERNALS__?.metadata?.currentWindow?.label === 'video_bg';
-  } catch {
-    return false;
-  }
-})();
-
-const params = new URLSearchParams(window.location.search);
-const initialVideoUrl = params.get('videoUrl');
-
-let RootComponent;
-if (isVideoWindow) {
-  // Render the video/GIF background player window.
-  // VideoWindowApp handles polling for the URL from the Rust side when not in query string.
-  RootComponent = <VideoBackgroundPlayer initialUrl={initialVideoUrl} isVideoWindow={isVideoWindow} />;
-} else {
-  RootComponent = (
-    <ErrorBoundary>
-      <App />
-    </ErrorBoundary>
-  );
-}
+// The same bundle runs in two windows: the gallery, and the player pinned to the desktop.
+const isPlayer = windowLabel() === 'live-wallpaper';
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    {RootComponent}
+    <ErrorBoundary>{isPlayer ? <LivePlayer /> : <App />}</ErrorBoundary>
   </React.StrictMode>,
 );
