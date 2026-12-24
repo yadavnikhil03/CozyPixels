@@ -15,7 +15,7 @@ export const ROTATE_INTERVALS = [
 const toView = (saved) => {
   if (saved === 'All') return 'all';
   if (saved === 'Favorites') return 'favorites';
-  return /^(all|favorites|live)$|^(category|folder):/.test(saved) ? saved : `category:${saved}`;
+  return /^(all|favorites|live|lively)$|^(category|folder):/.test(saved) ? saved : `category:${saved}`;
 };
 
 export function useAutoRotate(library, notify) {
@@ -25,14 +25,14 @@ export function useAutoRotate(library, notify) {
   const view = toView(savedView);
   const intervalRef = useRef(interval);
 
-  const { catalog, local, favorites } = library;
+  const { catalog, local, lively, favorites } = library;
   const items = useMemo(
     () =>
-      wallpapersInView(view, { catalog, local, favorites }).map((w) => ({
+      wallpapersInView(view, { catalog, local, lively, favorites }).map((w) => ({
         name: w.name,
         source: sourceOf(w),
       })),
-    [view, catalog, local, favorites],
+    [view, catalog, local, lively, favorites],
   );
   // Restart only when the actual list changes, not on every catalog refresh.
   const poolKey = useMemo(() => items.map((i) => i.source).join('\n'), [items]);

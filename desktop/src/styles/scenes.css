@@ -50,9 +50,13 @@
 @keyframes shine { to { background-position: -120% 0, 0 0; } }
 @keyframes flicker { 0%, 91%, 95%, 100% { opacity: 1; } 93% { opacity: 0.15; } 97% { opacity: 0.55; } }
 @keyframes squint { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.35); } }
-.mark__eye { filter: drop-shadow(0 0 10px #35e04f); animation: flicker 7s infinite; }
+.mark__eye { filter: drop-shadow(0 0 10px #35e04f); animation: flicker 2.4s 1s; }
 .mark__eye--arc { filter: drop-shadow(0 0 14px #58c8ff); }
-.mark__lens { transform-box: fill-box; transform-origin: center; animation: squint 6s infinite; }
+.mark__lens { transform-box: fill-box; transform-origin: center; animation: squint 2s 1s; }
+/* These redraw the whole mark, so they run when it appears and when you point at it */
+.brand:hover .mark__eye { animation: flicker 2.4s infinite; }
+.brand:hover .mark__lens { animation: squint 2s infinite; }
 
+[data-idle='true'] *, [data-idle='true'] *::before, [data-idle='true'] *::after { animation-play-state: paused !important; }
 [data-motion='off'] *, [data-motion='off'] *::before, [data-motion='off'] *::after { transition-duration: 0.01ms !important; }
 [data-motion='off'] :is(.splash__sun, .splash__glow, .mark__eye, .mark__lens, .spider, .sidebar::before, .sidebar::after, .main::before, .hero::before, .nav__marker::after, .card__open::after) { animation: none !important; }

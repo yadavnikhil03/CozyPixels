@@ -1,6 +1,7 @@
 import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig } from 'motion/react';
 import { open, save } from '@tauri-apps/plugin-dialog';
+import { openUrl } from '@tauri-apps/plugin-opener';
 import { LuMousePointerClick, LuSearch, LuX } from 'react-icons/lu';
 import './styles/app.css';
 import './styles/scenes.css';
@@ -26,13 +27,14 @@ import { useTheme } from './hooks/useTheme.js';
 import { useToasts } from './hooks/useToasts.js';
 import { useUpdater } from './hooks/useUpdater.js';
 import { pickOfTheDay, searchWallpapers, sourceOf, titleOf, viewTitle, wallpapersInView } from './lib/catalog.js';
+import { LIVELY } from './lib/lively.js';
 import { errorText, invoke, isTauri, subscribe } from './lib/tauri.js';
 import { ClickEffects } from './scenes/ClickEffects.jsx';
 import { hasScene, ThemeScene } from './scenes/ThemeScene.jsx';
 
 const PAGE = 48;
 /** Long enough for the sunrise to read as an intro rather than a flicker. */
-const SPLASH_MS = 1100;
+const SPLASH_MS = 800;
 
 const EMPTY_MESSAGES = {
   favorites: ['No favorites yet', 'Press the heart on any wallpaper to keep it here.'],
@@ -73,12 +75,12 @@ export default function App() {
   const searchInput = useRef(null);
 
   const favorites = useMemo(() => new Set(favoriteList), [favoriteList]);
-  const library = useMemo(() => ({ catalog, local, favorites }), [catalog, local, favorites]);
+  const library = useMemo(() => ({ catalog, local, lively: LIVELY, favorites }), [catalog, local, favorites]);
   const rotate = useAutoRotate(library, notify);
 
   const categories = useMemo(() => [...new Set(catalog.map((w) => w.category))], [catalog]);
   const views = useMemo(
-    () => ['all', 'favorites', 'live', ...folders.map((f) => `folder:${f}`), ...categories.map((c) => `category:${c}`)],
+    () => ['all', 'favorites', 'live', 'lively', ...folders.map((f) => `folder:${f}`), ...categories.map((c) => `category:${c}`)],
     [folders, categories],
   );
   const counts = useMemo(
@@ -205,6 +207,7 @@ export default function App() {
       setLockScreen: (w) => run(w, 'lock', 'set_lock_screen', 'Lock screen set'),
       preview: setPreview,
       download,
+      openSource: (w) => openUrl(w.source).catch((err) => notify(errorText(err), 'error')),
       remove: (w) => confirmDelete([w]),
       favorite: (w) =>
         setFavorites((all) => (all.includes(w.path) ? all.filter((p) => p !== w.path) : [...all, w.path])),
@@ -215,7 +218,7 @@ export default function App() {
           return next;
         }),
     }),
-    [setWallpaper, run, download, confirmDelete, setFavorites],
+    [setWallpaper, run, download, confirmDelete, setFavorites, notify],
   );
 
   const pickFolder = async (onPick) => {
@@ -268,6 +271,8 @@ export default function App() {
           live={live}
           onStopLive={() => invoke('stop_live_wallpaper').catch((err) => notify(errorText(err), 'error'))}
           onSettings={() => setSettingsOpen(true)}
+          updateVersion={updater.waiting}
+          onUpdate={updater.show}
         />
 
         <main className="main">
@@ -321,6 +326,20 @@ export default function App() {
           <div className="scroller" ref={scroller}>
             {showHero && (
               <Hero key={pick.path} wallpaper={pick} setting={busy?.path === pick.path} onSet={setWallpaper} onPreview={setPreview} />
+            )}
+            {view === 'lively' && (
+              <p className="note">
+                Interactive wallpapers shared by the Lively Wallpaper community. Each belongs to its author, downloads when you
+                first open it, and runs without access to your files or the internet.
+              </p>
+            )}
+            {catalogStatus === 'error' && view !== 'lively' && !view.startsWith('folder:') && visible.length > 0 && (
+              <div className="notice" role="status">
+                <span>Couldn't reach the online collection. Check your internet connection.</span>
+                <button className="btn btn--small" onClick={retry}>
+                  Try again
+                </button>
+              </div>
             )}
             {visible.length > 0 ? (
               <div className="grid">

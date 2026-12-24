@@ -1,9 +1,11 @@
 # Changelog
 
-## [1.7.0] - 2026-12-24
+## [1.8.0] - 2026-12-24
 
 ### Added
 
+- **Lively community** section with 30 interactive wallpapers from the Lively Wallpaper community. Search them, preview them running, change their settings and set them like any other wallpaper. Each one names its author and license, and runs without access to your files or the internet.
+- Live wallpapers follow your mouse if they support it, and pause while other windows cover every screen.
 - New interface with light and dark themes, a daily pick, a full-window preview and a settings panel.
 - New app icon, startup screen and loading animation.
 - **Doomsday**, **Spider-Man** and **Iron Man** themes, each with a full-window scene when you switch theme or start the app, plus its own click, hover and loading animations.
@@ -13,6 +15,9 @@
 
 ### Changed
 
+- The gallery loads small copies of each wallpaper instead of the full 4K files, so scrolling is smooth and uses much less memory and data. GIFs in the gallery play when you point at them.
+- Theme effects do less work, and rest while you use another app.
+- A new version now shows a small button in the sidebar instead of a pop-up at startup. The app also looks for updates every six hours and shows what's new.
 - GIF and video wallpapers now share one renderer.
 - The app no longer downloads the whole library (about 700 MB) by itself. Turn on **Keep the library offline** in Settings if you want it.
 - Double-clicking a wallpaper no longer applies it. Use **Set as wallpaper**.
@@ -22,6 +27,7 @@
 
 - GIF wallpapers did not appear on Windows 11 24H2 and later.
 - Video wallpapers did not cover the full screen.
+- The macOS and Linux apps could not be built.
 - A file that cannot be played no longer removes the live wallpaper you already had.
 
 ## [1.6.1] - 2026-12-09

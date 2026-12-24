@@ -1,17 +1,22 @@
-const CDN = 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/frontend/public';
+import { isLively } from './lively.js';
+
+const REPOSITORY = 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main';
+const CDN = `${REPOSITORY}/frontend/public`;
 export const CATALOG_URL = `${CDN}/wallpapers.json`;
 
 const LIVE_PATTERN = /\.(gif|mp4|webm)$/i;
 const VIDEO_PATTERN = /\.(mp4|webm)$/i;
 
-const isAbsolute = (path) => /^(https?|asset|blob|data):/.test(path);
+const isAbsolute = (path) => /^(https?|asset|blob|data|lively):/.test(path);
 
 /** URL the webview can load. */
 export const imageUrl = (w) => (isAbsolute(w.path) ? w.path : `${CDN}${w.path}`);
+/** The small copy kept in the repository (backend/thumbnails.js), or null for a person's own files. */
+export const thumbUrl = (w) => (isAbsolute(w.path) ? null : `${REPOSITORY}/thumbs${w.duplicateOf ?? w.path}.webp`);
 /** What the backend needs: a real file path for local wallpapers, otherwise the URL. */
 export const sourceOf = (w) => w.realPath ?? imageUrl(w);
 
-export const isLive = (w) => LIVE_PATTERN.test(w.name);
+export const isLive = (w) => LIVE_PATTERN.test(w.name) || isLively(w);
 export const isVideo = (w) => VIDEO_PATTERN.test(w.name);
 
 const NOISE = /^(ign|od|wallhaven|wallpaperflare(\.com)?|unknown|untitled)\b/i;
@@ -33,7 +38,15 @@ function wordsIn(w) {
 }
 
 /** Turns a file name into a title, falling back to the category plus a short code. */
+const titles = new WeakMap();
+
 export function titleOf(w) {
+  if (w.title) return w.title;
+  if (!titles.has(w)) titles.set(w, makeTitle(w));
+  return titles.get(w);
+}
+
+function makeTitle(w) {
   const code = () => w.name.replace(/\.[^.]+$/, '').replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase();
   return wordsIn(w) ?? `${w.category} ${code()}`.trim();
 }
@@ -50,9 +63,9 @@ export function withoutDuplicates(list) {
 }
 
 /**
- * Views are plain strings: `all`, `favorites`, `live`, `category:<name>` or `folder:<path>`.
+ * Views are plain strings: `all`, `favorites`, `live`, `lively`, `category:<name>` or `folder:<path>`.
  */
-export function wallpapersInView(view, { catalog, local, favorites }) {
+export function wallpapersInView(view, { catalog, local, lively = [], favorites }) {
   if (view.startsWith('category:')) {
     const name = view.slice('category:'.length);
     return withoutDuplicates(catalog.filter((w) => w.category === name));
@@ -61,7 +74,8 @@ export function wallpapersInView(view, { catalog, local, favorites }) {
     const folder = view.slice('folder:'.length);
     return local.filter((w) => w.folder === folder);
   }
-  const all = [...local, ...catalog];
+  if (view === 'lively') return lively;
+  const all = [...local, ...catalog, ...lively];
   if (view === 'favorites') return withoutDuplicates(all.filter((w) => favorites.has(w.path)));
   if (view === 'live') return withoutDuplicates(all.filter(isLive));
   return withoutDuplicates(all);
@@ -70,7 +84,7 @@ export function wallpapersInView(view, { catalog, local, favorites }) {
 export function searchWallpapers(list, query) {
   const q = query.trim().toLowerCase();
   if (!q) return list;
-  return list.filter((w) => `${w.name} ${titleOf(w)} ${w.category}`.toLowerCase().includes(q));
+  return list.filter((w) => `${w.name} ${titleOf(w)} ${w.category} ${w.author ?? ''}`.toLowerCase().includes(q));
 }
 
 export const folderName = (path) => path.replace(/\\/g, '/').split('/').filter(Boolean).pop() ?? path;
@@ -78,7 +92,7 @@ export const folderName = (path) => path.replace(/\\/g, '/').split('/').filter(B
 export function viewTitle(view) {
   if (view.startsWith('category:')) return view.slice('category:'.length);
   if (view.startsWith('folder:')) return folderName(view.slice('folder:'.length));
-  return { all: 'All wallpapers', favorites: 'Favorites', live: 'Live' }[view] ?? 'All wallpapers';
+  return { all: 'All wallpapers', favorites: 'Favorites', live: 'Live', lively: 'Lively community' }[view] ?? 'All wallpapers';
 }
 
 const PICK_CATEGORIES = new Set(['Nature', 'Space', 'Japanese', 'Pastel', 'Gruvbox', 'Tokyo Night']);

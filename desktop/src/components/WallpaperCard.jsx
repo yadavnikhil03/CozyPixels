@@ -1,16 +1,20 @@
 import React, { useRef, useState } from 'react';
 import { LuCheck, LuDownload, LuHeart, LuImageOff, LuMonitor, LuPlay, LuTrash2 } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
-import { useCachedImage } from '../hooks/useCachedImage.js';
+import { useThumbnail } from '../hooks/useThumbnail.js';
+import { isLively } from '../lib/lively.js';
 import { PixelLoader } from './Brand.jsx';
 
 export const WallpaperCard = React.memo(function WallpaperCard({
   wallpaper, favorite, setting, selecting, selected, actions,
 }) {
   const [state, setState] = useState('loading');
+  const [hovered, setHovered] = useState(false);
   const video = useRef(null);
-  const remote = imageUrl(wallpaper);
-  const src = useCachedImage(remote);
+  const thumb = useThumbnail(wallpaper);
+  // GIFs rest on a still until you point at them.
+  const playing = hovered && isLive(wallpaper) && !isLively(wallpaper) && !isVideo(wallpaper);
+  const src = playing ? imageUrl(wallpaper) : thumb;
   const title = titleOf(wallpaper);
   const media = {
     className: 'card__media',
@@ -23,8 +27,14 @@ export const WallpaperCard = React.memo(function WallpaperCard({
       className="card"
       data-state={state}
       data-selected={selected || undefined}
-      onMouseEnter={() => video.current?.play().catch(() => {})}
-      onMouseLeave={() => video.current?.pause()}
+      onMouseEnter={() => {
+        setHovered(true);
+        video.current?.play().catch(() => {});
+      }}
+      onMouseLeave={() => {
+        setHovered(false);
+        video.current?.pause();
+      }}
     >
       {state === 'error' ? (
         <div className="card__error">
@@ -62,8 +72,11 @@ export const WallpaperCard = React.memo(function WallpaperCard({
             <LuHeart size={16} fill={favorite ? 'currentColor' : 'none'} />
           </button>
           <div className="card__bar">
-            <span className="card__title">{title}</span>
-            {wallpaper.realPath ? (
+            <span className="card__title">
+              {title}
+              {wallpaper.author && <small>by {wallpaper.author}</small>}
+            </span>
+            {isLively(wallpaper) ? null : wallpaper.realPath ? (
               <button className="card__btn" onClick={() => actions.remove(wallpaper)} aria-label={`Delete ${title}`} title="Delete file">
                 <LuTrash2 size={15} />
               </button>

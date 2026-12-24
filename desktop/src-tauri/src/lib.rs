@@ -1,8 +1,10 @@
 mod library;
 mod live;
+mod lively;
 mod media;
 mod rotation;
 mod still;
+mod thumbs;
 
 use tauri::menu::{Menu, MenuItem, PredefinedMenuItem};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
@@ -21,7 +23,13 @@ pub(crate) async fn apply(
     source: &str,
     wanted: impl Fn() -> bool,
 ) -> Result<bool, String> {
-    let path = media::ensure_local(app, source).await?;
+    // Fetched before taking the lock, so a slow download doesn't hold up other changes.
+    let path = if lively::is_lively(source) {
+        lively::install(app, source).await?;
+        std::path::PathBuf::new()
+    } else {
+        media::ensure_local(app, source).await?
+    };
     let _guard = WALLPAPER_LOCK.lock().await;
     if !wanted() {
         return Ok(false);
@@ -132,7 +140,11 @@ fn build_tray(app: &tauri::App) -> tauri::Result<()> {
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_single_instance::init(|app, _, _| show_main_window(app)))
+        .register_asynchronous_uri_scheme_protocol(lively::SCHEME, |context, request, responder| {
+            lively::serve(context.app_handle(), request, responder)
+        })
         .plugin(tauri_plugin_process::init())
+        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_autostart::Builder::new().args([AUTOSTART_FLAG]).build())
@@ -160,6 +172,8 @@ pub fn run() {
             live::live_loaded,
             live::live_failed,
             live::stop_live_wallpaper,
+            lively::prepare_lively,
+            thumbs::thumbnail,
             rotation::start_auto_rotate,
             rotation::stop_auto_rotate,
             rotation::update_rotate_interval,

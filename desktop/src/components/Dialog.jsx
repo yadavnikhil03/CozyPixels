@@ -47,11 +47,28 @@ export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCance
   );
 }
 
+/** Release notes are Markdown; show the headings and points without a Markdown library. */
+function Notes({ text }) {
+  const lines = text
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\*\*|`/g, '').replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').trim())
+    .filter((line) => /^(###|-|\*) /.test(line));
+  if (!lines.length) return null;
+  return (
+    <div className="notes" tabIndex={0} role="region" aria-label="What's new">
+      {lines.map((line, i) => (line.startsWith('###') ? <h3 key={i}>{line.slice(4)}</h3> : <p key={i}>{line.slice(2)}</p>))}
+    </div>
+  );
+}
+
+const PROBLEMS = { error: "Couldn't check for updates", failed: "Couldn't install the update" };
+
 export function UpdateDialog({ status, onInstall, onClose }) {
-  const { state, version, progress, error } = status;
+  const { state, version, notes, progress, error } = status;
   if (state === 'available') {
     return (
       <Dialog title={`Version ${version} is available`} onClose={onClose}>
+        <Notes text={notes} />
         <p>CozyPixels will restart to finish installing.</p>
         <div className="dialog__actions">
           <button className="btn" onClick={onClose}>
@@ -80,8 +97,8 @@ export function UpdateDialog({ status, onInstall, onClose }) {
     );
   }
   return (
-    <Dialog title={state === 'error' ? "Couldn't check for updates" : "You're up to date"} onClose={onClose}>
-      <p>{state === 'error' ? error : 'You have the latest version of CozyPixels.'}</p>
+    <Dialog title={PROBLEMS[state] ?? "You're up to date"} onClose={onClose}>
+      <p>{PROBLEMS[state] ? error : 'You have the latest version of CozyPixels.'}</p>
       <div className="dialog__actions">
         <button className="btn btn--primary" onClick={onClose}>
           Close

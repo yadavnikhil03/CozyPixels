@@ -44,6 +44,7 @@
 [data-theme='ironman'] .sidebar {
   position: relative;
   isolation: isolate;
+  overflow: hidden;
   border-right: 0;
   box-shadow: 1px 0 #1c0406, 3px 0 #c8923b, 4px 0 #5e3c0e, 14px 0 30px rgb(0 0 0 / 0.5);
   background: linear-gradient(94deg, #3d060a, #8c1518 16%, #a81c1e 27%, #7a1013 52%, #5a090d 78%, #35050a);
@@ -58,12 +59,13 @@
 [data-theme='ironman'] .sidebar::after {
   content: '';
   position: absolute;
-  inset: 0;
+  inset: 0 -100%;
   z-index: -1;
-  background: linear-gradient(105deg, transparent 44%, rgb(255 205 180 / 0.2) 49%, rgb(255 230 214 / 0.32) 50%, transparent 56%) 150% 0 / 300% 100% no-repeat;
+  background: linear-gradient(105deg, transparent 44%, rgb(255 205 180 / 0.2) 49%, rgb(255 230 214 / 0.32) 50%, transparent 56%);
+  transform: translateX(-70%);
   animation: polish 8s ease-in-out infinite;
 }
-@keyframes polish { 0%, 55% { background-position: 150% 0; } 85%, 100% { background-position: -60% 0; } }
+@keyframes polish { 0%, 55% { transform: translateX(-70%); } 85%, 100% { transform: translateX(70%); } }
 [data-theme='ironman'] .nav { padding-left: 26px; }
 [data-theme='ironman'] .nav__item { color: #ffeae2; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); }
 [data-theme='ironman'] .nav__item:hover { background: rgb(0 0 0 / 0.28); color: #fff; }
@@ -89,7 +91,7 @@
   box-shadow: 0 0 12px 2px rgb(88 200 255 / 0.85);
   animation: reactor 2.6s ease-in-out infinite;
 }
-@keyframes reactor { 50% { box-shadow: 0 0 20px 5px rgb(120 214 255 / 0.95); } }
+@keyframes reactor { 50% { transform: scale(1.14); } }
 
 /* Sky, with the display turning slowly behind the gallery */
 [data-theme='ironman'] .main {

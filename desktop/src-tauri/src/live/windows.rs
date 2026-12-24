@@ -12,6 +12,7 @@ use super::Screen;
 use std::ptr::null_mut;
 use winapi::shared::minwindef::{BOOL, LPARAM, TRUE};
 use winapi::shared::windef::{HDC, HMONITOR, HWND, POINT, RECT};
+use winapi::um::dwmapi::DwmGetWindowAttribute;
 use winapi::um::errhandlingapi::GetLastError;
 use winapi::um::winuser::*;
 
@@ -99,6 +100,73 @@ pub fn screens() -> Vec<Screen> {
             height: f64::from(r.bottom - r.top) / height,
         })
         .collect()
+}
+
+/// Mouse position as fractions of the virtual desktop.
+pub fn cursor() -> Option<(f64, f64)> {
+    let mut point = POINT { x: 0, y: 0 };
+    if unsafe { GetCursorPos(&mut point) } == 0 {
+        return None;
+    }
+    let area = virtual_bounds();
+    let x = f64::from(point.x - area.left) / f64::from((area.right - area.left).max(1));
+    let y = f64::from(point.y - area.top) / f64::from((area.bottom - area.top).max(1));
+    Some((x, y))
+}
+
+/// True when a window fills every monitor, so the desktop can't be seen anywhere.
+pub fn desktop_covered() -> bool {
+    const DWMWA_CLOAKED: u32 = 14;
+
+    unsafe extern "system" fn collect_monitor(monitor: HMONITOR, _: HDC, _: *mut RECT, out: LPARAM) -> BOOL {
+        let mut info: MONITORINFO = std::mem::zeroed();
+        info.cbSize = std::mem::size_of::<MONITORINFO>() as u32;
+        if GetMonitorInfoW(monitor, &mut info) != 0 {
+            (*(out as *mut Vec<RECT>)).push(info.rcWork);
+        }
+        TRUE
+    }
+
+    unsafe extern "system" fn strike_covered(hwnd: HWND, out: LPARAM) -> BOOL {
+        if IsWindowVisible(hwnd) == 0 || IsIconic(hwnd) != 0 {
+            return TRUE;
+        }
+        // Invisible overlays can span the screen too, so count only maximized windows and the
+        // active one, which may be a full-screen game or video.
+        if IsZoomed(hwnd) == 0 && hwnd != GetForegroundWindow() {
+            return TRUE;
+        }
+        // The desktop itself, and overlays such as game bars that are see-through.
+        let ex_style = GetWindowLongW(hwnd, GWL_EXSTYLE) as u32;
+        if hwnd == GetShellWindow() || ex_style & (WS_EX_LAYERED | WS_EX_TRANSPARENT | WS_EX_TOOLWINDOW) != 0 {
+            return TRUE;
+        }
+        let mut class = [0u8; 16];
+        let length = GetClassNameA(hwnd, class.as_mut_ptr().cast(), class.len() as i32).max(0) as usize;
+        if matches!(&class[..length], b"WorkerW" | b"Progman") {
+            return TRUE;
+        }
+        // Windows on other virtual desktops count as visible but are cloaked.
+        let mut cloaked = 0u32;
+        DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, &mut cloaked as *mut u32 as *mut _, 4);
+        let mut rect: RECT = std::mem::zeroed();
+        if cloaked == 0 && GetWindowRect(hwnd, &mut rect) != 0 {
+            (*(out as *mut Vec<RECT>)).retain(|m| {
+                rect.left > m.left || rect.top > m.top || rect.right < m.right || rect.bottom < m.bottom
+            });
+        }
+        TRUE
+    }
+
+    let mut uncovered: Vec<RECT> = Vec::new();
+    unsafe {
+        EnumDisplayMonitors(null_mut(), null_mut(), Some(collect_monitor), &mut uncovered as *mut _ as LPARAM);
+        if uncovered.is_empty() {
+            return false;
+        }
+        EnumWindows(Some(strike_covered), &mut uncovered as *mut _ as LPARAM);
+    }
+    uncovered.is_empty()
 }
 
 /// Must run on the thread that owns `hwnd`.

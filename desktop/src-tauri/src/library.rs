@@ -117,19 +117,21 @@ pub fn stop_library_sync() {
     SYNC_GENERATION.fetch_add(1, Ordering::SeqCst);
 }
 
+fn size_of(dir: &Path) -> u64 {
+    let entries = std::fs::read_dir(dir).into_iter().flatten().flatten();
+    entries
+        .map(|entry| match entry.metadata() {
+            Ok(m) if m.is_dir() => size_of(&entry.path()),
+            Ok(m) => m.len(),
+            Err(_) => 0,
+        })
+        .sum()
+}
+
 #[tauri::command]
 pub async fn cache_size(app: AppHandle) -> Result<u64, String> {
-    let dir = media::cache_dir(&app)?;
-    tokio::task::spawn_blocking(move || {
-        std::fs::read_dir(dir)
-            .into_iter()
-            .flatten()
-            .flatten()
-            .filter_map(|e| e.metadata().ok())
-            .filter(|m| m.is_file())
-            .map(|m| m.len())
-            .sum()
-    })
+    let dirs = [media::cache_dir(&app)?, crate::lively::folder(&app)?, crate::thumbs::folder(&app)?];
+    tokio::task::spawn_blocking(move || dirs.iter().map(|dir| size_of(dir)).sum())
     .await
     .map_err(|e| e.to_string())
 }
@@ -140,6 +142,8 @@ pub async fn clear_cache(app: AppHandle) -> Result<(), String> {
     stop_library_sync();
     let dir = media::cache_dir(&app)?;
     let playing = crate::live::playing_path(&app);
+    let lively = crate::lively::folder(&app)?;
+    let thumbs = crate::thumbs::folder(&app)?;
     tokio::task::spawn_blocking(move || {
         for entry in std::fs::read_dir(&dir).into_iter().flatten().flatten() {
             let path = entry.path();
@@ -147,6 +151,12 @@ pub async fn clear_cache(app: AppHandle) -> Result<(), String> {
                 let _ = std::fs::remove_file(path);
             }
         }
+        for entry in std::fs::read_dir(&lively).into_iter().flatten().flatten() {
+            if Some(&entry.path()) != playing.as_ref() {
+                let _ = std::fs::remove_dir_all(entry.path());
+            }
+        }
+        let _ = std::fs::remove_dir_all(thumbs);
     })
     .await
     .map_err(|e| e.to_string())

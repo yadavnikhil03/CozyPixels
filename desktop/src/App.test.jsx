@@ -97,4 +97,37 @@ describe('App', () => {
     await screen.findByLabelText('Preview Quiet Lake');
     expect(calls('start_library_sync')).toEqual([]);
   });
+
+  it('finds a community wallpaper by author, runs it sandboxed and customizes it', async () => {
+    invoke.mockImplementation(async (command) => (command === 'prepare_lively' ? 'http://lively.localhost/snow/index.html' : null));
+    render(<App />);
+    fireEvent.change(await screen.findByLabelText('Search wallpapers'), { target: { value: 'rocksdanister' } });
+    fireEvent.click(await screen.findByLabelText('Preview Snow'));
+    const frame = await screen.findByTitle('Community wallpaper');
+    // `allow-same-origin` here would let community pages reach the app.
+    expect(frame.getAttribute('sandbox')).toBe('allow-scripts');
+    expect(screen.getByText('by Rocksdanister, CC BY-NC-SA 3.0')).toBeInTheDocument();
+
+    const send = vi.spyOn(frame.contentWindow, 'postMessage');
+    fireEvent.load(frame);
+    expect(send).toHaveBeenCalledWith({ type: 'settings', value: expect.objectContaining({ speed: 0.6 }) }, '*');
+    fireEvent.click(screen.getByText('Customize'));
+    fireEvent.change(screen.getByLabelText('Speed'), { target: { value: '2' } });
+    expect(send).toHaveBeenLastCalledWith({ type: 'settings', value: { speed: 2 } }, '*');
+    expect(JSON.parse(localStorage.getItem('cozy_lively_settings'))).toEqual({ 'lively:rocksdanister-snow': { speed: 2 } });
+
+    fireEvent.click(screen.getByText('Set as wallpaper'));
+    await waitFor(() => expect(calls('set_wallpaper')).toEqual([{ source: 'lively:rocksdanister-snow' }]));
+  });
+
+  it('shows small copies in the gallery', async () => {
+    invoke.mockImplementation(async (command) => (command === 'thumbnail' ? 'C:\\cache\\small.webp' : null));
+    render(<App />);
+    const card = await screen.findByLabelText('Preview Quiet Lake');
+    await waitFor(() => expect(card.closest('.card').querySelector('img').src).toContain('small.webp'));
+    expect(calls('thumbnail')).toContainEqual({
+      source: `${CDN}/Nature/quiet-lake.webp`,
+      readyMade: 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/thumbs/Nature/quiet-lake.webp.webp',
+    });
+  });
 });

@@ -10,11 +10,15 @@ const publicDir = join(root, 'frontend/public');
 const problems = [];
 
 const { generateCatalog } = createRequire(import.meta.url)('../backend/generate.js');
+const thumbnail = (w) => join(root, 'thumbs', `${decodeURIComponent(w.duplicateOf ?? w.path)}.webp`);
 const expected = generateCatalog();
 for (const w of expected) {
   if (w.duplicateOf && w.duplicateOf !== w.path) {
     problems.push(`${w.path} is a copy of ${w.duplicateOf}. Delete it and list the original in backend/shared-wallpapers.json`);
   }
+}
+for (const w of expected) {
+  if (!existsSync(thumbnail(w))) problems.push(`${w.path} has no thumbnail. Run: npm --prefix backend run catalog`);
 }
 for (const file of ['backend/wallpapers.json', 'frontend/public/wallpapers.json']) {
   if (!isDeepStrictEqual(JSON.parse(readFileSync(join(root, file), 'utf8')), expected)) {

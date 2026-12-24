@@ -1,7 +1,7 @@
 {
   "name": "cozypixels-desktop",
   "private": true,
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "CozyPixels Desktop App - A curated collection of minimalist, serene, and high-resolution wallpapers.",
   "keywords": [
     "cozypixels",
@@ -31,6 +31,7 @@
     "@tauri-apps/api": "^2.11.1",
     "@tauri-apps/plugin-autostart": "^2.5.1",
     "@tauri-apps/plugin-dialog": "^2.7.2",
+    "@tauri-apps/plugin-opener": "^2.7.3",
     "@tauri-apps/plugin-process": "^2.3.1",
     "@tauri-apps/plugin-updater": "^2.10.1",
     "motion": "^13.1.1",

@@ -1,11 +1,52 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuDownload, LuHeart, LuLock, LuMonitor } from 'react-icons/lu';
+import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuDownload, LuExternalLink, LuHeart, LuLock, LuMonitor, LuSlidersHorizontal } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
-import { isWindows } from '../lib/tauri.js';
+import { isLively, saveSettings, settingsFor } from '../lib/lively.js';
+import { errorText, invoke, isWindows, subscribe } from '../lib/tauri.js';
 import { useCachedImage } from '../hooks/useCachedImage.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { PixelLoader } from './Brand.jsx';
+import { Customize } from './Customize.jsx';
+import { WebWallpaper } from './WebWallpaper.jsx';
+
+const megabytes = (bytes) => (bytes < 1e6 ? 'under 1 MB' : `${Math.round(bytes / 1e6)} MB`);
+
+/** Fetches the wallpaper on first use, then runs it. */
+function LivelyStage({ wallpaper, settings }) {
+  const [page, setPage] = useState(null);
+  const [progress, setProgress] = useState(0);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let mounted = true;
+    const off = subscribe('lively-progress', (p) => mounted && p.id === wallpaper.id && setProgress(p.progress));
+    invoke('prepare_lively', { source: wallpaper.path })
+      .then((url) => mounted && setPage(url))
+      .catch((err) => mounted && setError(errorText(err)));
+    return () => {
+      mounted = false;
+      off();
+    };
+  }, [wallpaper]);
+
+  return (
+    <>
+      <img className="preview__media" data-ready="true" src={wallpaper.thumb} alt="" />
+      {page && <WebWallpaper className="preview__media" data-ready="true" page={page} settings={settings} />}
+      {!page && !error && (
+        <div className="preview__status">
+          <div className="preview__loading">
+            <PixelLoader label="Downloading wallpaper" />
+            <span>Downloading {megabytes(wallpaper.size)}</span>
+            <progress className="progress" value={progress} aria-label="Download progress" />
+          </div>
+        </div>
+      )}
+      {error && <div className="preview__status">Couldn't load this wallpaper. {error}</div>}
+    </>
+  );
+}
 
 function Stage({ wallpaper }) {
   const [state, setState] = useState('loading');
@@ -37,9 +78,19 @@ function Stage({ wallpaper }) {
 export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious, actions }) {
   const ref = useFocusTrap(onClose);
   const title = titleOf(wallpaper);
+  const lively = isLively(wallpaper);
+  const [customizing, setCustomizing] = useState(false);
+  const [changed, setChanged] = useState(0);
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `changed` marks a new save
+  const settings = useMemo(() => (lively ? settingsFor(wallpaper.path) : null), [lively, wallpaper.path, changed]);
+  const save = (changes) => {
+    saveSettings(wallpaper.path, changes);
+    setChanged((n) => n + 1);
+  };
 
   useEffect(() => {
     const onKeyDown = (e) => {
+      if (e.target.closest?.('input, select')) return;
       if (e.key === 'ArrowRight') onNext?.();
       if (e.key === 'ArrowLeft') onPrevious?.();
     };
@@ -59,7 +110,7 @@ export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      <Stage key={wallpaper.path} wallpaper={wallpaper} />
+      {lively ? <LivelyStage key={wallpaper.path} wallpaper={wallpaper} settings={settings} /> : <Stage key={wallpaper.path} wallpaper={wallpaper} />}
 
       <button className="btn btn--glass preview__back" onClick={onClose}>
         <LuArrowLeft size={16} /> Back
@@ -74,14 +125,25 @@ export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious
       <div className="preview__bar">
         <div className="preview__meta">
           <strong>{title}</strong>
-          <span>{wallpaper.category}</span>
+          <span>{lively ? `by ${wallpaper.author}, ${wallpaper.license}` : wallpaper.category}</span>
         </div>
         <button className="icon-btn" aria-pressed={favorite} onClick={() => actions.favorite(wallpaper)} aria-label="Favorite" title="Favorite">
           <LuHeart size={18} fill={favorite ? 'currentColor' : 'none'} />
         </button>
-        <button className="icon-btn" onClick={() => actions.download(wallpaper)} aria-label="Save a copy" title="Save a copy">
-          <LuDownload size={18} />
-        </button>
+        {lively ? (
+          <button className="icon-btn" onClick={() => actions.openSource(wallpaper)} aria-label="Open the author's page" title="Open the author's page">
+            <LuExternalLink size={18} />
+          </button>
+        ) : (
+          <button className="icon-btn" onClick={() => actions.download(wallpaper)} aria-label="Save a copy" title="Save a copy">
+            <LuDownload size={18} />
+          </button>
+        )}
+        {lively && wallpaper.settings.length > 0 && (
+          <button className="btn" aria-expanded={customizing} onClick={() => setCustomizing(!customizing)}>
+            <LuSlidersHorizontal size={15} /> Customize
+          </button>
+        )}
         {isWindows && !isLive(wallpaper) && (
           <button className="btn" onClick={() => actions.setLockScreen(wallpaper)} disabled={Boolean(busy)}>
             {busy === 'lock' ? <PixelLoader /> : <LuLock size={15} />}
@@ -93,6 +155,9 @@ export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious
           Set as wallpaper
         </button>
       </div>
+      {customizing && lively && wallpaper.settings.length > 0 && (
+        <Customize wallpaper={wallpaper} values={settings} onChange={save} onReset={() => save(null)} onClose={() => setCustomizing(false)} />
+      )}
     </motion.div>
   );
 }

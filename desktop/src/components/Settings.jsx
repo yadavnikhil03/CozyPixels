@@ -6,6 +6,7 @@ import { LuX } from 'react-icons/lu';
 import { errorText, invoke, isTauri } from '../lib/tauri.js';
 import { viewTitle } from '../lib/catalog.js';
 import { forgetCachedImages } from '../hooks/useCachedImage.js';
+import { forgetThumbnails } from '../hooks/useThumbnail.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { ROTATE_INTERVALS } from '../hooks/useAutoRotate.js';
 import { warmUpScenes } from '../scenes/ThemeScene.jsx';
@@ -97,8 +98,9 @@ export function Settings({ theme, setTheme, animations, setAnimations, rotate, r
       offline.setEnabled(false);
       await invoke('clear_cache');
       forgetCachedImages();
+      forgetThumbnails();
       setCacheBytes(await invoke('cache_size'));
-      notify('Offline copies removed');
+      notify('Saved files removed');
     } catch (err) {
       notify(errorText(err), 'error');
     }
@@ -189,7 +191,7 @@ export function Settings({ theme, setTheme, animations, setAnimations, rotate, r
             <Switch label="Keep the library offline" checked={offline.enabled} onChange={() => offline.setEnabled(!offline.enabled)} />
           </Row>
           {syncing && <progress className="progress" value={progress.done / progress.total} aria-label="Offline download progress" />}
-          <Row title="Offline copies" hint={cacheBytes === null ? 'Calculating' : megabytes(cacheBytes)}>
+          <Row title="Saved files" hint={cacheBytes === null ? 'Calculating' : megabytes(cacheBytes)}>
             <button className="btn btn--small" onClick={clearCache} disabled={!cacheBytes}>
               Clear
             </button>

@@ -1,0 +1,2512 @@
+[
+ {
+  "id": "nerdless-between-planets",
+  "title": "Between Planets",
+  "author": "Zhang Lingkang",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Nerdless-ship-it/between-planets-solar",
+  "size": 51339821,
+  "settings": [
+   {
+    "name": "speed",
+    "label": "运行速度",
+    "value": 1,
+    "type": "slider",
+    "min": 0.25,
+    "max": 4,
+    "step": 0.25
+   },
+   {
+    "name": "mode",
+    "label": "公转周期",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "观赏：压缩周期差异",
+      "value": 0
+     },
+     {
+      "label": "真实比例：统一模拟时间",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "quality",
+    "label": "帧率",
+    "value": 4,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "20 · 省电",
+      "value": 0
+     },
+     {
+      "label": "30 · 平衡",
+      "value": 1
+     },
+     {
+      "label": "60 · 流畅",
+      "value": 2
+     },
+     {
+      "label": "90 · 高帧",
+      "value": 3
+     },
+     {
+      "label": "120 · 高刷",
+      "value": 4
+     },
+     {
+      "label": "144 · 高刷",
+      "value": 5
+     },
+     {
+      "label": "跟随屏幕",
+      "value": 6
+     }
+    ]
+   },
+   {
+    "name": "orbits",
+    "label": "显示轨道线",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "names",
+    "label": "显示行星名称",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "galaxy",
+    "label": "银河星野",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "meteors",
+    "label": "流星特效",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "blackhole",
+    "label": "黑洞吸积盘（艺术远景）",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "clock",
+    "label": "显示时钟",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "interaction",
+    "label": "鼠标交互",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "comet",
+    "label": "长尾彗星",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "satellites",
+    "label": "行星卫星",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "solaractivity",
+    "label": "太阳活动",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "probes",
+    "label": "深空探测器 · 6 艘",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "bzvzn-universe",
+  "title": "Universe",
+  "author": "Bzvzn",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Bzvzn/universe-wallpaper/releases/tag/v1",
+  "size": 2947304,
+  "settings": [
+   {
+    "name": "showDebug",
+    "label": "Show System Debugger Overlay",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "monitorLayout",
+    "label": "Monitor Layout (Restart)",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "0: Auto-Detect",
+      "value": 0
+     },
+     {
+      "label": "1: Single",
+      "value": 1
+     },
+     {
+      "label": "2: Dual (Horizontal)",
+      "value": 2
+     },
+     {
+      "label": "3: Dual (Vertical)",
+      "value": 3
+     },
+     {
+      "label": "4: Triple",
+      "value": 4
+     },
+     {
+      "label": "5: Grid 2x2",
+      "value": 5
+     },
+     {
+      "label": "6: Pyramid",
+      "value": 6
+     },
+     {
+      "label": "7: Inverted Pyramid",
+      "value": 7
+     },
+     {
+      "label": "8: Custom",
+      "value": 8
+     }
+    ]
+   },
+   {
+    "name": "bezelWidth",
+    "label": "Monitor Bezel Width / Deadzone (Restart)",
+    "value": 40,
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "performanceSetup",
+    "label": "Performance Mode (Restart)",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "0: Low (Laptops)",
+      "value": 0
+     },
+     {
+      "label": "1: Medium",
+      "value": 1
+     },
+     {
+      "label": "2: High (Gaming PCs)",
+      "value": 2
+     },
+     {
+      "label": "3: Extreme (Enthusiast)",
+      "value": 3
+     },
+     {
+      "label": "4: Custom (Use Inputs Below)",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "customStarCount",
+    "label": "[Custom] Star Count (Restart)",
+    "value": "30000",
+    "type": "textbox"
+   },
+   {
+    "name": "customGalaxyCount",
+    "label": "[Custom] Galaxy Count (Restart)",
+    "value": "20",
+    "type": "textbox"
+   },
+   {
+    "name": "customNebulaCount",
+    "label": "[Custom] Nebula Cloud Count (Restart)",
+    "value": "40",
+    "type": "textbox"
+   },
+   {
+    "name": "customDensity",
+    "label": "[Custom] Particle Density Multiplier (Restart)",
+    "value": 2,
+    "type": "slider",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "camFov",
+    "label": "Camera Field of View (FOV) (Restart)",
+    "value": 50,
+    "type": "slider",
+    "min": 30,
+    "max": 120,
+    "step": 1
+   },
+   {
+    "name": "camRotationSpeed",
+    "label": "Universe Auto-Rotation Speed",
+    "value": 0.002,
+    "type": "slider",
+    "min": 0,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "name": "parallaxIntensity",
+    "label": "Mouse Parallax Intensity",
+    "value": 15,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "parallaxSpeed",
+    "label": "Mouse Parallax Smoothing/Speed",
+    "value": 0.1,
+    "type": "slider",
+    "min": 0.01,
+    "max": 0.5,
+    "step": 0.01
+   },
+   {
+    "name": "galaxySpeed",
+    "label": "Galaxy Spiral Rotation Speed",
+    "value": 0.05,
+    "type": "slider",
+    "min": 0,
+    "max": 0.5,
+    "step": 0.01
+   },
+   {
+    "name": "bh1Radius",
+    "label": "Radius (0 = Off) (Restart required to enable/rebuild disk)",
+    "value": 15,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bh1PosX",
+    "label": "Offset X (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh1PosY",
+    "label": "Offset Y (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh1TiltX",
+    "label": "Tilt X-Axis",
+    "value": 0.35,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh1TiltY",
+    "label": "Tilt Y-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh1TiltZ",
+    "label": "Tilt Z-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh1Speed",
+    "label": "Disk Rotation Speed",
+    "value": 5,
+    "type": "slider",
+    "min": -15,
+    "max": 15,
+    "step": 0.1
+   },
+   {
+    "name": "bh2Radius",
+    "label": "Radius (0 = Off) (Restart required to enable/rebuild disk)",
+    "value": 15,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bh2PosX",
+    "label": "Offset X (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh2PosY",
+    "label": "Offset Y (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh2TiltX",
+    "label": "Tilt X-Axis",
+    "value": 0.25,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh2TiltY",
+    "label": "Tilt Y-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh2TiltZ",
+    "label": "Tilt Z-Axis",
+    "value": -0.1,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh2Speed",
+    "label": "Disk Rotation Speed",
+    "value": -1.2,
+    "type": "slider",
+    "min": -15,
+    "max": 15,
+    "step": 0.1
+   },
+   {
+    "name": "bh3Radius",
+    "label": "Radius (0 = Off) (Restart required to enable/rebuild disk)",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bh3PosX",
+    "label": "Offset X (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh3PosY",
+    "label": "Offset Y (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh3TiltX",
+    "label": "Tilt X-Axis",
+    "value": 0.5,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh3TiltY",
+    "label": "Tilt Y-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh3TiltZ",
+    "label": "Tilt Z-Axis",
+    "value": -0.2,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh3Speed",
+    "label": "Disk Rotation Speed",
+    "value": 1.2,
+    "type": "slider",
+    "min": -15,
+    "max": 15,
+    "step": 0.1
+   },
+   {
+    "name": "bh4Radius",
+    "label": "Radius (0 = Off) (Restart required to enable/rebuild disk)",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bh4PosX",
+    "label": "Offset X (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh4PosY",
+    "label": "Offset Y (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh4TiltX",
+    "label": "Tilt X-Axis",
+    "value": 0.1,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh4TiltY",
+    "label": "Tilt Y-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh4TiltZ",
+    "label": "Tilt Z-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh4Speed",
+    "label": "Disk Rotation Speed",
+    "value": 0.5,
+    "type": "slider",
+    "min": -15,
+    "max": 15,
+    "step": 0.1
+   },
+   {
+    "name": "bh5Radius",
+    "label": "Radius (0 = Off) (Restart required to enable/rebuild disk)",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "bh5PosX",
+    "label": "Offset X (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh5PosY",
+    "label": "Offset Y (World units)",
+    "value": "0",
+    "type": "textbox"
+   },
+   {
+    "name": "bh5TiltX",
+    "label": "Tilt X-Axis",
+    "value": -0.4,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh5TiltY",
+    "label": "Tilt Y-Axis",
+    "value": 0,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh5TiltZ",
+    "label": "Tilt Z-Axis",
+    "value": 0.3,
+    "type": "slider",
+    "min": -3.14,
+    "max": 3.14,
+    "step": 0.01
+   },
+   {
+    "name": "bh5Speed",
+    "label": "Disk Rotation Speed",
+    "value": 1.5,
+    "type": "slider",
+    "min": -15,
+    "max": 15,
+    "step": 0.1
+   }
+  ]
+ },
+ {
+  "id": "rocksdanister-snow",
+  "title": "Snow",
+  "author": "Rocksdanister",
+  "license": "CC BY-NC-SA 3.0",
+  "category": "Scenes and weather",
+  "source": "https://github.com/rocksdanister/snow",
+  "size": 1152411,
+  "settings": [
+   {
+    "name": "layers",
+    "label": "Layers",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "depth",
+    "label": "Depth",
+    "value": 0.5,
+    "type": "slider",
+    "min": 0,
+    "max": 10,
+    "step": 0.01
+   },
+   {
+    "name": "width",
+    "label": "Width",
+    "value": 0.3,
+    "type": "slider",
+    "min": 0,
+    "max": 10,
+    "step": 0.01
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 0.6,
+    "type": "slider",
+    "min": 0,
+    "max": 10,
+    "step": 0.01
+   },
+   {
+    "name": "mediaSelect",
+    "label": "Background (.jpg, .png, .webm)",
+    "value": "media/image.jpg",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "image.jpg",
+      "value": "media/image.jpg"
+     }
+    ]
+   },
+   {
+    "name": "mediaScaling",
+    "label": "Scaling",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Stretch",
+      "value": 0
+     },
+     {
+      "label": "Fill",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "blurIntensity",
+    "label": "Blur Intensity",
+    "value": 0.3,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "parallaxIntensity",
+    "label": "Parallax",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 5,
+    "step": 1
+   },
+   {
+    "name": "postProcessingChk",
+    "label": "Post Processing",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "fpsLock",
+    "label": "30FPS Lock",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "debug",
+    "label": "Debug",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "rocksdanister-misty-ridges-depth",
+  "title": "Misty Ridges (AI depth)",
+  "author": "Rocksdanister (template), photo by cmonphotography",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/rocksdanister/depthmap-wallpaper",
+  "size": 946683,
+  "settings": [
+   {
+    "name": "xThreshold",
+    "label": "Horizontal",
+    "value": 30,
+    "type": "slider",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "yThreshold",
+    "label": "Vertical",
+    "value": 15,
+    "type": "slider",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "stretch",
+    "label": "Scale to Fill",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "blur",
+    "label": "Blur",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "fpsLock",
+    "label": "30FPS Lock",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "rocksdanister-clouds",
+  "title": "Clouds",
+  "author": "Rocksdanister",
+  "license": "CC BY-NC-SA 3.0",
+  "category": "Scenes and weather",
+  "source": "https://github.com/rocksdanister/clouds",
+  "size": 695136,
+  "settings": [
+   {
+    "name": "scale1",
+    "label": "Size1",
+    "value": 0.61,
+    "type": "slider",
+    "min": 0,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "scale2",
+    "label": "Size2",
+    "value": 0.57,
+    "type": "slider",
+    "min": 0,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "iter",
+    "label": "Iter",
+    "value": 5,
+    "type": "slider",
+    "min": 0,
+    "max": 10,
+    "step": 1
+   },
+   {
+    "name": "brightness",
+    "label": "Brightness",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "densityColor",
+    "label": "Density Color",
+    "value": "#87b0b7",
+    "type": "color"
+   },
+   {
+    "name": "fogColor",
+    "label": "Fog Color",
+    "value": "#0f1c1c",
+    "type": "color"
+   },
+   {
+    "name": "fog",
+    "label": "Show Fog",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "mouseClick",
+    "label": "Mouse Click",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "displayScaling",
+    "label": "Scaling",
+    "value": 0.25,
+    "type": "slider",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "fpsLock",
+    "label": "24FPS Lock",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "debug",
+    "label": "Debug",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "mezum-anthrofox",
+  "title": "AnthroFox",
+  "author": "Kitsunesaki Mezumona",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/mezum/lively-anthro-fox-in-forest",
+  "size": 24262070,
+  "settings": [
+   {
+    "name": "season",
+    "label": "Season",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Auto - Northern",
+      "value": 0
+     },
+     {
+      "label": "Auto - Southern",
+      "value": 1
+     },
+     {
+      "label": "Spring",
+      "value": 2
+     },
+     {
+      "label": "Summer",
+      "value": 3
+     },
+     {
+      "label": "Autumn",
+      "value": 4
+     },
+     {
+      "label": "Winter",
+      "value": 5
+     }
+    ]
+   },
+   {
+    "name": "time",
+    "label": "Time",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "System",
+      "value": 0
+     },
+     {
+      "label": "Day",
+      "value": 1
+     },
+     {
+      "label": "Night",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "beginningOfDay",
+    "label": "Beginning Hour of Day (24:00 format)",
+    "value": "6:00",
+    "type": "textbox"
+   },
+   {
+    "name": "endOfDay",
+    "label": "End Hour of Day (24:00 format)",
+    "value": "18:00",
+    "type": "textbox"
+   },
+   {
+    "name": "updateIntervalMinutes",
+    "label": "Update Interval in minutes",
+    "value": 5,
+    "type": "slider",
+    "min": 1,
+    "max": 60,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "hamidtech-my-dear-panda",
+  "title": "My Dear Panda",
+  "author": "hamidtech",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/hamidtech/3d-wallpaper-panda",
+  "size": 1134914,
+  "settings": [
+   {
+    "name": "xThreshold",
+    "label": "Horizontal",
+    "value": 30,
+    "type": "slider",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "yThreshold",
+    "label": "Vertical",
+    "value": 15,
+    "type": "slider",
+    "min": 1,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "stretch",
+    "label": "Scale to Fill",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "blur",
+    "label": "Blur",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "fpsLock",
+    "label": "30FPS Lock",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "sukundev-white-oak",
+  "title": "White Oak",
+  "author": "SukunDev",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/SukunDev/white-oak",
+  "size": 2211076,
+  "settings": []
+ },
+ {
+  "id": "boris-sehovac-ribbon",
+  "title": "Ribbon",
+  "author": "Boris Šehovac",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/IXPLOUSEK/wallpapercopy",
+  "size": 983684,
+  "settings": [
+   {
+    "name": "waveColor",
+    "label": "Wave",
+    "value": "#3356FB",
+    "type": "color"
+   },
+   {
+    "name": "amplitude",
+    "label": "Amplitude",
+    "value": 30,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "rainbowSpeed",
+    "label": "Rainbow Speed",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "rainBow",
+    "label": "Rainbow",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "vanta-waves",
+  "title": "Waves",
+  "author": "Teng Bao (Vanta.js)",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/JeffreyYAJ/Yabegami-gallery/tree/main/Waves",
+  "size": 966629,
+  "settings": [
+   {
+    "name": "waveHeight",
+    "label": "Wave height",
+    "value": 20,
+    "type": "slider",
+    "min": 0,
+    "max": 40,
+    "step": 1
+   },
+   {
+    "name": "shininess",
+    "label": "Shininess",
+    "value": 52,
+    "type": "slider",
+    "min": 0,
+    "max": 150,
+    "step": 1
+   },
+   {
+    "name": "waveSpeed",
+    "label": "Wave Speed",
+    "value": 40,
+    "type": "slider",
+    "min": 0,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "color",
+    "label": "Color",
+    "value": "#006697",
+    "type": "color"
+   }
+  ]
+ },
+ {
+  "id": "meokisama-lantern",
+  "title": "Lantern",
+  "author": "Mahmoud",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Lantern",
+  "size": 27109,
+  "settings": []
+ },
+ {
+  "id": "meokisama-rocket-launch",
+  "title": "Rocket Launch",
+  "author": "Ashish Bardhan",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Rocket",
+  "size": 47472,
+  "settings": []
+ },
+ {
+  "id": "meokisama-sunset-birds",
+  "title": "Sunset Birds",
+  "author": "Yusuke Nakaya",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Sunset%20Bird",
+  "size": 94152,
+  "settings": []
+ },
+ {
+  "id": "meokisama-first-light",
+  "title": "First Light",
+  "author": "Adam Kuhn",
+  "license": "MIT",
+  "category": "Scenes and weather",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/First%20Light",
+  "size": 39773,
+  "settings": []
+ },
+ {
+  "id": "crisiswastaken-iris",
+  "title": "Iris",
+  "author": "Crisiswastaken",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/Crisiswastaken/iris/tree/master/lively-wallpaper",
+  "size": 18242971,
+  "settings": [
+   {
+    "name": "renderMode",
+    "label": "Render",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "ASCII",
+      "value": 0
+     },
+     {
+      "label": "PNG",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "scale",
+    "label": "Scale",
+    "value": 100,
+    "type": "slider",
+    "min": 40,
+    "max": 160,
+    "step": 2
+   },
+   {
+    "name": "tintEnabled",
+    "label": "Custom color",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "tintColor",
+    "label": "Eye color",
+    "value": "#FF2D55",
+    "type": "color"
+   },
+   {
+    "name": "tintStrength",
+    "label": "Intensity",
+    "value": 85,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "glowAuto",
+    "label": "Auto glow",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "glow",
+    "label": "Glow",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 150,
+    "step": 5
+   },
+   {
+    "name": "trackMouse",
+    "label": "Follow the cursor",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "trackWebcam",
+    "label": "Follow the webcam",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "autoBlink",
+    "label": "Blink",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "idleDrowsySec",
+    "label": "Drowsy after",
+    "value": 5,
+    "type": "slider",
+    "min": 0,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "fpsCap",
+    "label": "Frame rate",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "30 FPS",
+      "value": 0
+     },
+     {
+      "label": "60 FPS",
+      "value": 1
+     },
+     {
+      "label": "Uncapped",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mcshoothy-particles",
+  "title": "Particles",
+  "author": "McShoothy, particles.js by Vincent Garreau",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/McShoothy/Live-Particle-Wallpaper",
+  "size": 81427,
+  "settings": [
+   {
+    "name": "wallpaperPreset",
+    "label": "Preset",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Balanced",
+      "value": 0
+     },
+     {
+      "label": "Aurora",
+      "value": 1
+     },
+     {
+      "label": "Nebula",
+      "value": 2
+     },
+     {
+      "label": "Storm",
+      "value": 3
+     },
+     {
+      "label": "Firefly",
+      "value": 4
+     },
+     {
+      "label": "Snowfall",
+      "value": 5
+     },
+     {
+      "label": "Neon Grid",
+      "value": 6
+     },
+     {
+      "label": "Solar Wind",
+      "value": 7
+     }
+    ]
+   },
+   {
+    "name": "backgroundColor",
+    "label": "Background Color",
+    "value": "#0e1116",
+    "type": "color"
+   },
+   {
+    "name": "particleColor",
+    "label": "Particle Color",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "strokeColor",
+    "label": "Particle Stroke Color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "strokeWidth",
+    "label": "Stroke Width",
+    "value": 0,
+    "type": "slider",
+    "min": 0,
+    "max": 5,
+    "step": 0.1
+   },
+   {
+    "name": "particleCount",
+    "label": "Particle Count",
+    "value": 80,
+    "type": "slider",
+    "min": 10,
+    "max": 500,
+    "step": 1
+   },
+   {
+    "name": "densityEnabled",
+    "label": "Density-Based Count",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "densityArea",
+    "label": "Density Area (px²)",
+    "value": 800,
+    "type": "slider",
+    "min": 100,
+    "max": 2000,
+    "step": 50
+   },
+   {
+    "name": "particleShape",
+    "label": "Particle Shape",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Circle",
+      "value": 0
+     },
+     {
+      "label": "Edge",
+      "value": 1
+     },
+     {
+      "label": "Triangle",
+      "value": 2
+     },
+     {
+      "label": "Polygon",
+      "value": 3
+     },
+     {
+      "label": "Star",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "polygonSides",
+    "label": "Polygon Sides",
+    "value": 5,
+    "type": "slider",
+    "min": 3,
+    "max": 8,
+    "step": 1
+   },
+   {
+    "name": "particleSize",
+    "label": "Particle Size",
+    "value": 5,
+    "type": "slider",
+    "min": 0.5,
+    "max": 30,
+    "step": 0.5
+   },
+   {
+    "name": "sizeRandomness",
+    "label": "Random Size Variation",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "sizeAnimEnabled",
+    "label": "Size Animation",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "sizeAnimSpeed",
+    "label": "Size Animation Speed",
+    "value": 40,
+    "type": "slider",
+    "min": 1,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "sizeAnimMin",
+    "label": "Min Animated Size",
+    "value": 0.1,
+    "type": "slider",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "particleOpacity",
+    "label": "Particle Opacity",
+    "value": 0.5,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "opacityRandomness",
+    "label": "Random Opacity Variation",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "opacityAnimEnabled",
+    "label": "Opacity Animation",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "opacityAnimSpeed",
+    "label": "Opacity Animation Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "opacityAnimMin",
+    "label": "Min Animated Opacity",
+    "value": 0.1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "particleSpeed",
+    "label": "Speed",
+    "value": 6,
+    "type": "slider",
+    "min": 0.1,
+    "max": 30,
+    "step": 0.1
+   },
+   {
+    "name": "moveRandomness",
+    "label": "Random Movement",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "moveStraight",
+    "label": "Straight Line Movement",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "moveDirection",
+    "label": "Movement Direction",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "None",
+      "value": 0
+     },
+     {
+      "label": "Top",
+      "value": 1
+     },
+     {
+      "label": "Top-Right",
+      "value": 2
+     },
+     {
+      "label": "Right",
+      "value": 3
+     },
+     {
+      "label": "Bottom-Right",
+      "value": 4
+     },
+     {
+      "label": "Bottom",
+      "value": 5
+     },
+     {
+      "label": "Bottom-Left",
+      "value": 6
+     },
+     {
+      "label": "Left",
+      "value": 7
+     },
+     {
+      "label": "Top-Left",
+      "value": 8
+     }
+    ]
+   },
+   {
+    "name": "outMode",
+    "label": "Out of Bounds",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Out",
+      "value": 0
+     },
+     {
+      "label": "Bounce",
+      "value": 1
+     }
+    ]
+   },
+   {
+    "name": "bounceParticles",
+    "label": "Particle Bouncing",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "linksEnabled",
+    "label": "Link Lines",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "linkDistance",
+    "label": "Link Distance",
+    "value": 150,
+    "type": "slider",
+    "min": 20,
+    "max": 600,
+    "step": 5
+   },
+   {
+    "name": "linkColor",
+    "label": "Link Color",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "linkOpacity",
+    "label": "Link Opacity",
+    "value": 0.4,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "linkWidth",
+    "label": "Link Width",
+    "value": 1,
+    "type": "slider",
+    "min": 0.1,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "attractEnabled",
+    "label": "Particle Attraction",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "attractRotateX",
+    "label": "Attraction X Strength",
+    "value": 600,
+    "type": "slider",
+    "min": 100,
+    "max": 5000,
+    "step": 100
+   },
+   {
+    "name": "attractRotateY",
+    "label": "Attraction Y Strength",
+    "value": 1200,
+    "type": "slider",
+    "min": 100,
+    "max": 5000,
+    "step": 100
+   },
+   {
+    "name": "hoverEnabled",
+    "label": "Mouse Hover Effect",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "hoverMode",
+    "label": "Hover Mode",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "None",
+      "value": 0
+     },
+     {
+      "label": "Repulse",
+      "value": 1
+     },
+     {
+      "label": "Grab",
+      "value": 2
+     },
+     {
+      "label": "Bubble",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "grabDistance",
+    "label": "Grab Distance",
+    "value": 400,
+    "type": "slider",
+    "min": 1,
+    "max": 800,
+    "step": 25
+   },
+   {
+    "name": "grabOpacity",
+    "label": "Grab Link Opacity",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "repulseDistance",
+    "label": "Repulse Distance",
+    "value": 200,
+    "type": "slider",
+    "min": 1,
+    "max": 600,
+    "step": 25
+   },
+   {
+    "name": "bubbleDistance",
+    "label": "Bubble Distance",
+    "value": 400,
+    "type": "slider",
+    "min": 1,
+    "max": 800,
+    "step": 25
+   },
+   {
+    "name": "bubbleSize",
+    "label": "Bubble Size",
+    "value": 40,
+    "type": "slider",
+    "min": 10,
+    "max": 150,
+    "step": 5
+   },
+   {
+    "name": "bubbleOpacity",
+    "label": "Bubble Opacity",
+    "value": 0.8,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "bubbleDuration",
+    "label": "Bubble Duration (sec)",
+    "value": 2,
+    "type": "slider",
+    "min": 0.2,
+    "max": 5,
+    "step": 0.2
+   },
+   {
+    "name": "clickEnabled",
+    "label": "Mouse Click Effect",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "clickMode",
+    "label": "Click Mode",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "None",
+      "value": 0
+     },
+     {
+      "label": "Push",
+      "value": 1
+     },
+     {
+      "label": "Repulse",
+      "value": 2
+     },
+     {
+      "label": "Bubble",
+      "value": 3
+     },
+     {
+      "label": "Remove",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "pushCount",
+    "label": "Push Particle Count",
+    "value": 4,
+    "type": "slider",
+    "min": 1,
+    "max": 20,
+    "step": 1
+   },
+   {
+    "name": "removeCount",
+    "label": "Remove Particle Count",
+    "value": 2,
+    "type": "slider",
+    "min": 1,
+    "max": 20,
+    "step": 1
+   },
+   {
+    "name": "retinaDetect",
+    "label": "Retina Display Support",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "meokisama-attractor-dark",
+  "title": "Attractor [Dark]",
+  "author": "Marco Dell'Anna",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractor%20Dark",
+  "size": 236671,
+  "settings": []
+ },
+ {
+  "id": "meokisama-attractor",
+  "title": "Attractor",
+  "author": "Marco Dell'Anna",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Attractor%20Light",
+  "size": 197566,
+  "settings": []
+ },
+ {
+  "id": "meokisama-sparks",
+  "title": "Sparks",
+  "author": "Bennett Waisbren",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Fizzy%20Sparks",
+  "size": 1321224,
+  "settings": []
+ },
+ {
+  "id": "meokisama-otter",
+  "title": "Otter",
+  "author": "Charity",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Otter",
+  "size": 19951,
+  "settings": []
+ },
+ {
+  "id": "meokisama-paranoid-birds",
+  "title": "Paranoid Birds",
+  "author": "Karim Maaloul",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Paranoid%20Birds",
+  "size": 1017585,
+  "settings": []
+ },
+ {
+  "id": "meokisama-chill-the-lion",
+  "title": "Chill the Lion",
+  "author": "Karim Maaloul",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Chill%20The%20Lion",
+  "size": 2726545,
+  "settings": []
+ },
+ {
+  "id": "meokisama-detour",
+  "title": "Detour",
+  "author": "Tiffany Rayside",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Detour",
+  "size": 30369,
+  "settings": []
+ },
+ {
+  "id": "meokisama-zombie-ball",
+  "title": "Zombie Ball",
+  "author": "Gerard Ferrandez",
+  "license": "MIT",
+  "category": "Little animations",
+  "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Zombie%20Ball",
+  "size": 53375,
+  "settings": []
+ },
+ {
+  "id": "projectsoft-clock",
+  "title": "Clock (Часы)",
+  "author": "ProjectSoft",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/ProjectSoft-STUDIONIONS/clock-lively-wallpaper/releases/tag/1.0.4",
+  "size": 7673767,
+  "settings": [
+   {
+    "name": "transX",
+    "label": "Положение по X",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 0.01
+   },
+   {
+    "name": "transY",
+    "label": "Положение по Y",
+    "value": 50,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 0.01
+   },
+   {
+    "name": "radius",
+    "label": "Масштаб циферблата",
+    "value": 0.669,
+    "type": "slider",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.001
+   },
+   {
+    "name": "bgColor",
+    "label": "Цвет циферблата",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "bgAlpha",
+    "label": "Альфа фона циферблата",
+    "value": 0.5,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "numCheck",
+    "label": "Отображать цифры",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "nameFont",
+    "label": "Шрифт",
+    "value": "fonts/aksent.ttf",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "0000.ttf",
+      "value": "fonts/0000.ttf"
+     },
+     {
+      "label": "0001.ttf",
+      "value": "fonts/0001.ttf"
+     },
+     {
+      "label": "0002.ttf",
+      "value": "fonts/0002.ttf"
+     },
+     {
+      "label": "0003.ttf",
+      "value": "fonts/0003.ttf"
+     },
+     {
+      "label": "0004.ttf",
+      "value": "fonts/0004.ttf"
+     },
+     {
+      "label": "0005.ttf",
+      "value": "fonts/0005.ttf"
+     },
+     {
+      "label": "0006.ttf",
+      "value": "fonts/0006.ttf"
+     },
+     {
+      "label": "0007.ttf",
+      "value": "fonts/0007.ttf"
+     },
+     {
+      "label": "0008.ttf",
+      "value": "fonts/0008.ttf"
+     },
+     {
+      "label": "0009.ttf",
+      "value": "fonts/0009.ttf"
+     },
+     {
+      "label": "0010.ttf",
+      "value": "fonts/0010.ttf"
+     },
+     {
+      "label": "0011.ttf",
+      "value": "fonts/0011.ttf"
+     },
+     {
+      "label": "0012.ttf",
+      "value": "fonts/0012.ttf"
+     },
+     {
+      "label": "0013.ttf",
+      "value": "fonts/0013.ttf"
+     },
+     {
+      "label": "0014.ttf",
+      "value": "fonts/0014.ttf"
+     },
+     {
+      "label": "0015.ttf",
+      "value": "fonts/0015.ttf"
+     },
+     {
+      "label": "0016.ttf",
+      "value": "fonts/0016.ttf"
+     },
+     {
+      "label": "aksent.ttf",
+      "value": "fonts/aksent.ttf"
+     },
+     {
+      "label": "consola.ttf",
+      "value": "fonts/consola.ttf"
+     },
+     {
+      "label": "courbd.ttf",
+      "value": "fonts/courbd.ttf"
+     },
+     {
+      "label": "JetBrainsMono-Medium.ttf",
+      "value": "fonts/JetBrainsMono-Medium.ttf"
+     },
+     {
+      "label": "Roboto-Black.ttf",
+      "value": "fonts/Roboto-Black.ttf"
+     },
+     {
+      "label": "Roboto-Thin.ttf",
+      "value": "fonts/Roboto-Thin.ttf"
+     },
+     {
+      "label": "segoesc.ttf",
+      "value": "fonts/segoesc.ttf"
+     }
+    ]
+   },
+   {
+    "name": "sizeFont",
+    "label": "Размер шрифта",
+    "value": 0.28,
+    "type": "slider",
+    "min": 0.05,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "numRadius",
+    "label": "Положение Цифр",
+    "value": 1.281,
+    "type": "slider",
+    "min": 0.01,
+    "max": 3,
+    "step": 0.001
+   },
+   {
+    "name": "numColor",
+    "label": "Цвет цифр на циферблате",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "numAlpha",
+    "label": "Альфа цифр на циферблате",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "strokCheck",
+    "label": "Отображать деления",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "strokColor",
+    "label": "Цвет делений на циферблате",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "strockHourWidth",
+    "label": "Толщина Часовых делений",
+    "value": 0.01,
+    "type": "slider",
+    "min": 0.003,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "name": "lineHourWidth",
+    "label": "Длина Часовых делений",
+    "value": 0.14,
+    "type": "slider",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "strockMinuteWidth",
+    "label": "Толщина Минутных делений",
+    "value": 0.006,
+    "type": "slider",
+    "min": 0.003,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "name": "lineMinuteWidth",
+    "label": "Длина Минутных делений",
+    "value": 0.07,
+    "type": "slider",
+    "min": 0.01,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "strokAlpha",
+    "label": "Альфа делений на циферблате",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "vnRadius",
+    "label": "Внутренний радиус стрелок",
+    "value": -0.13,
+    "type": "slider",
+    "min": -0.4,
+    "max": 0.47,
+    "step": 0.01
+   },
+   {
+    "name": "imgSelect",
+    "label": "Изображение для фона",
+    "value": "wallpapers/3dhuman.jpg",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "3dhuman.jpg",
+      "value": "wallpapers/3dhuman.jpg"
+     },
+     {
+      "label": "default.jpg",
+      "value": "wallpapers/default.jpg"
+     },
+     {
+      "label": "wallpaper.jpg",
+      "value": "wallpapers/wallpaper.jpg"
+     }
+    ]
+   },
+   {
+    "name": "hourColor",
+    "label": "Цвет Часовой стрелки",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "hourWidth",
+    "label": "Толщина Часовой стрелки",
+    "value": 0.022,
+    "type": "slider",
+    "min": 0.001,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "name": "hourLength",
+    "label": "Длина Часовой стрелки",
+    "value": 0.657,
+    "type": "slider",
+    "min": 0.001,
+    "max": 1,
+    "step": 0.001
+   },
+   {
+    "name": "minuteColor",
+    "label": "Цвет Минутной стрелки",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "munuteWidth",
+    "label": "Толщина Минутной стрелки",
+    "value": 0.012,
+    "type": "slider",
+    "min": 0.001,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "name": "munuteLength",
+    "label": "Длина Минутной стрелки",
+    "value": 0.782,
+    "type": "slider",
+    "min": 0.001,
+    "max": 1,
+    "step": 0.001
+   },
+   {
+    "name": "secondColor",
+    "label": "Цвет Секундной стрелки",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "secondWidth",
+    "label": "Толщина Секундной стрелки",
+    "value": 0.007,
+    "type": "slider",
+    "min": 0.001,
+    "max": 0.05,
+    "step": 0.001
+   },
+   {
+    "name": "secondLength",
+    "label": "Длина Секундной стрелки",
+    "value": 0.859,
+    "type": "slider",
+    "min": 0.001,
+    "max": 1,
+    "step": 0.001
+   },
+   {
+    "name": "handAlpha",
+    "label": "Альфа стрелок на циферблате",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "speed",
+    "label": "Скорость минутной стрелки",
+    "value": 1000,
+    "type": "slider",
+    "min": 1,
+    "max": 1000,
+    "step": 1
+   }
+  ]
+ },
+ {
+  "id": "ob-julian-text-clock",
+  "title": "Text Clock",
+  "author": "ob-julian",
+  "license": "GPL-3.0",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/ob-julian/Clock/tree/main/src",
+  "size": 137448,
+  "settings": [
+   {
+    "name": "aditionalUI",
+    "label": "Show aditional UI elements",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "theme",
+    "label": "Theme",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "auto",
+      "value": 0
+     },
+     {
+      "label": "light",
+      "value": 1
+     },
+     {
+      "label": "dark",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "show",
+    "label": "Select what to show",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Time",
+      "value": 0
+     },
+     {
+      "label": "Seconds",
+      "value": 1
+     },
+     {
+      "label": "AM/PM",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "civermau-2b-or-not-2b",
+  "title": "2b | !2b",
+  "author": "Civermau",
+  "license": "CC BY-NC-SA 4.0",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/Civermau/Lively-Wallpapers/tree/master/2B-Or-Not2B/src",
+  "size": 158979,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background Color",
+    "value": "#f0f0f0",
+    "type": "color"
+   },
+   {
+    "name": "mainFontColor",
+    "label": "Main font color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "subFontColor",
+    "label": "Subtitle font color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "infoFontColor",
+    "label": "Info font color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "mainFontSize",
+    "label": "Main font size",
+    "value": 64,
+    "type": "slider",
+    "min": 8,
+    "max": 128,
+    "step": 1
+   },
+   {
+    "name": "subFontSize",
+    "label": "Subtitle Font Size",
+    "value": 32,
+    "type": "slider",
+    "min": 6,
+    "max": 64,
+    "step": 1
+   },
+   {
+    "name": "infoFontSize",
+    "label": "Info Font Size",
+    "value": 16,
+    "type": "slider",
+    "min": 6,
+    "max": 48,
+    "step": 1
+   },
+   {
+    "name": "use24HourFormat",
+    "label": "use 24h format",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "ottozumkeller-10-print",
+  "title": "Print Pattern",
+  "author": "ottozumkeller",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/ottozumkeller/ten-print-wallpaper",
+  "size": 119204,
+  "settings": []
+ },
+ {
+  "id": "realcyguy-lively-dots",
+  "title": "Lively Dots",
+  "author": "Cyrus Yip",
+  "license": "MIT",
+  "category": "Patterns and effects",
+  "source": "https://github.com/RealCyGuy/lively-dots",
+  "size": 19832,
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background Colour",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "theme",
+    "label": "Theme",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Custom",
+      "value": 0
+     },
+     {
+      "label": "Pastel",
+      "value": 1
+     },
+     {
+      "label": "Deep Red",
+      "value": 2
+     },
+     {
+      "label": "Forest",
+      "value": 3
+     },
+     {
+      "label": "Bigfoot Snail",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "customColors",
+    "label": "Custom Colours",
+    "value": "#a8e6cf,#dcedc1,#ffd3b6,#ffaaa5,#ff8b94",
+    "type": "textbox"
+   }
+  ]
+ },
+ {
+  "id": "toughboli-comets",
+  "title": "Comets",
+  "author": "Jayden Jayawardhena",
+  "license": "MIT",
+  "category": "Space and globes",
+  "source": "https://github.com/Toughboli/Comets-LiveWallpaper",
+  "size": 62279,
+  "settings": [
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 25,
+    "type": "slider",
+    "min": 0,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "backgroundColor",
+    "label": "Background Color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "fadeStrength",
+    "label": "Fade Strength",
+    "value": 0.05,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.05
+   },
+   {
+    "name": "cometColorMode",
+    "label": "Color Mode",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Custom Static",
+      "value": 0
+     },
+     {
+      "label": "Custom Gradient",
+      "value": 1
+     },
+     {
+      "label": "Rainbow",
+      "value": 2
+     },
+     {
+      "label": "Fire",
+      "value": 3
+     },
+     {
+      "label": "Black and White",
+      "value": 4
+     }
+    ]
+   },
+   {
+    "name": "cometColor",
+    "label": "Color",
+    "value": "#FFFFFF",
+    "type": "color"
+   },
+   {
+    "name": "customGradientVector",
+    "label": "Gradient Vectors. you can generate them at http://dev.thi.ng/gradients",
+    "value": "[[0.500 0.500 0.500] [0.500 0.500 0.500] [1.000 1.000 1.000] [0.000 0.333 0.667]]",
+    "type": "textbox"
+   },
+   {
+    "name": "sparkleCount",
+    "label": "Sparkle Count",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 1000,
+    "step": 100
+   },
+   {
+    "name": "sparkleSpeed",
+    "label": "Sparkle Speed",
+    "value": 4,
+    "type": "slider",
+    "min": 0,
+    "max": 4,
+    "step": 1
+   },
+   {
+    "name": "cometCount",
+    "label": "Comet Count",
+    "value": 20,
+    "type": "slider",
+    "min": 0,
+    "max": 300,
+    "step": 1
+   },
+   {
+    "name": "velocityX",
+    "label": "X",
+    "value": -10,
+    "type": "textbox"
+   },
+   {
+    "name": "velocityY",
+    "label": "Y",
+    "value": 10,
+    "type": "textbox"
+   },
+   {
+    "name": "accelX",
+    "label": "X",
+    "value": 0,
+    "type": "textbox"
+   },
+   {
+    "name": "accelY",
+    "label": "Y",
+    "value": 0,
+    "type": "textbox"
+   }
+  ]
+ }
+]

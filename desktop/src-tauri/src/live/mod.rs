@@ -1,10 +1,10 @@
-//! Live wallpapers. GIFs and videos play in a dedicated webview that is pinned
-//! to the desktop, so both share one hardware-accelerated renderer.
+//! Live wallpapers. GIFs, videos and web pages play in a dedicated webview that is
+//! pinned to the desktop, so they share one hardware-accelerated renderer.
 
 #[cfg(target_os = "windows")]
 mod windows;
 
-use crate::media;
+use crate::{lively, media};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
@@ -25,14 +25,24 @@ pub struct Screen {
     pub height: f64,
 }
 
+#[derive(Clone, Copy, Debug, PartialEq, Serialize)]
+#[serde(rename_all = "lowercase")]
+enum Kind {
+    Image,
+    Video,
+    Web,
+}
+
 #[derive(Clone, Debug, Serialize)]
 pub struct Playing {
     id: u64,
-    /// What the user picked: a catalog URL or a local path.
+    /// What the user picked: a catalog URL, a local path or `lively:<id>`.
     source: String,
-    /// The file on disk that is playing.
+    /// The file on disk that is playing, or the folder of a web wallpaper.
     path: String,
-    video: bool,
+    /// Address of the page, for web wallpapers.
+    page: Option<String>,
+    kind: Kind,
     screens: Vec<Screen>,
 }
 
@@ -42,6 +52,8 @@ pub struct LiveState {
     loading: Mutex<Option<oneshot::Sender<Result<(), String>>>>,
     next_id: AtomicU64,
     watching: AtomicBool,
+    /// Every screen is covered by other windows, so nobody can see the wallpaper.
+    paused: AtomicBool,
 }
 
 #[derive(Serialize, Deserialize)]
@@ -60,6 +72,7 @@ fn screens() -> Vec<Screen> {
     found
 }
 
+#[cfg(not(target_os = "linux"))]
 async fn on_main<T: Send + 'static>(
     app: &AppHandle,
     f: impl FnOnce() -> T + Send + 'static,
@@ -152,15 +165,24 @@ async fn open_window(app: &AppHandle) -> Result<(), String> {
 /// Plays `source` on the desktop and resolves once its first frame is ready.
 /// The caller must hold the wallpaper lock.
 pub async fn play(app: &AppHandle, source: &str) -> Result<(), String> {
-    let path = media::ensure_local(app, source).await?;
-    app.asset_protocol_scope().allow_file(&path).map_err(|e| e.to_string())?;
+    let (path, page, kind) = if lively::is_lively(source) {
+        lively::install(app, source).await?;
+        let id = source.rsplit(':').next().unwrap_or_default();
+        (lively::folder(app)?.join(id), Some(lively::page_url(source)?), Kind::Web)
+    } else {
+        let path = media::ensure_local(app, source).await?;
+        app.asset_protocol_scope().allow_file(&path).map_err(|e| e.to_string())?;
+        let kind = if media::extension(source) == "gif" { Kind::Image } else { Kind::Video };
+        (path, None, kind)
+    };
 
     let state = app.state::<LiveState>();
     let playing = Playing {
         id: state.next_id.fetch_add(1, Ordering::SeqCst) + 1,
         source: source.to_string(),
         path: path.to_string_lossy().into_owned(),
-        video: media::extension(source) != "gif",
+        page,
+        kind,
         screens: screens(),
     };
     let (tx, rx) = oneshot::channel();
@@ -191,6 +213,8 @@ pub async fn play(app: &AppHandle, source: &str) -> Result<(), String> {
         return Err(e);
     }
 
+    // A new wallpaper starts out playing; `watch` pauses it again if it is covered.
+    state.paused.store(false, Ordering::SeqCst);
     save(app, Some(source));
     let _ = app.emit("live-wallpaper-status", Some(source));
     watch(app);
@@ -209,15 +233,44 @@ pub async fn stop(app: &AppHandle) {
     save(app, None);
 }
 
-/// Follows monitor changes and survives Explorer restarts.
+/// Tells web wallpapers where the mouse is; the desktop icons sit on top and get the real events.
+#[cfg(target_os = "windows")]
+fn follow_cursor(app: &AppHandle) {
+    static FOLLOWING: AtomicBool = AtomicBool::new(false);
+    if FOLLOWING.swap(true, Ordering::SeqCst) {
+        return;
+    }
+    let app = app.clone();
+    tauri::async_runtime::spawn(async move {
+        let mut last = None;
+        loop {
+            tokio::time::sleep(Duration::from_millis(33)).await;
+            let state = app.state::<LiveState>();
+            let web = state.playing.lock().unwrap().as_ref().is_some_and(|p| p.kind == Kind::Web);
+            if !web {
+                FOLLOWING.store(false, Ordering::SeqCst);
+                return;
+            }
+            let now = windows::cursor();
+            if now != last && !state.paused.load(Ordering::SeqCst) {
+                last = now;
+                let _ = app.emit_to(WINDOW, "live-cursor", now);
+            }
+        }
+    });
+}
+
+/// Follows monitor changes, survives Explorer restarts and rests while nobody can see it.
 fn watch(app: &AppHandle) {
+    #[cfg(target_os = "windows")]
+    follow_cursor(app);
     if app.state::<LiveState>().watching.swap(true, Ordering::SeqCst) {
         return;
     }
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         loop {
-            tokio::time::sleep(Duration::from_secs(2)).await;
+            tokio::time::sleep(Duration::from_secs(1)).await;
             let _guard = crate::WALLPAPER_LOCK.lock().await;
             let state = app.state::<LiveState>();
             let Some(mut playing) = state.playing.lock().unwrap().clone() else {
@@ -235,6 +288,13 @@ fn watch(app: &AppHandle) {
             if !handle(&_window).is_ok_and(windows::is_in_place) {
                 if let Err(e) = attach(&app, &_window).await {
                     eprintln!("[CozyPixels] could not refit the live wallpaper: {e}");
+                }
+            }
+            #[cfg(target_os = "windows")]
+            {
+                let covered = windows::desktop_covered();
+                if state.paused.swap(covered, Ordering::SeqCst) != covered {
+                    let _ = app.emit_to(WINDOW, "live-paused", covered);
                 }
             }
             let now = screens();

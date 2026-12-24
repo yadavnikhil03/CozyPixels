@@ -28,9 +28,9 @@ pub fn is_remote(source: &str) -> bool {
     source.starts_with("https://") || source.starts_with("http://")
 }
 
-/// GIFs and videos need the live renderer; everything else is a still image.
+/// GIFs, videos and web pages need the live renderer; everything else is a still image.
 pub fn is_live(source: &str) -> bool {
-    LIVE_EXTENSIONS.contains(&extension(source).as_str())
+    crate::lively::is_lively(source) || LIVE_EXTENSIONS.contains(&extension(source).as_str())
 }
 
 pub fn is_supported(source: &str) -> bool {
@@ -67,11 +67,7 @@ pub fn cache_path(cache_dir: &Path, url: &str) -> PathBuf {
     cache_dir.join(format!("{hash}.{ext}"))
 }
 
-/// Downloads through a temporary file so an interrupted transfer never leaves
-/// a truncated wallpaper behind.
-pub async fn download(url: &str, dest: &Path) -> Result<(), String> {
-    static COUNTER: AtomicU64 = AtomicU64::new(0);
-
+pub async fn fetch(url: &str) -> Result<Vec<u8>, String> {
     let response = http_client()
         .get(url)
         .send()
@@ -85,6 +81,16 @@ pub async fn download(url: &str, dest: &Path) -> Result<(), String> {
     if bytes.is_empty() {
         return Err("Download failed: the file is empty".into());
     }
+    Ok(bytes.into())
+}
+
+pub async fn download(url: &str, dest: &Path) -> Result<(), String> {
+    write_file(dest, &fetch(url).await?).await
+}
+
+/// Writes through a temporary file, so an interruption never leaves half a file behind.
+pub async fn write_file(dest: &Path, bytes: &[u8]) -> Result<(), String> {
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
 
     if let Some(parent) = dest.parent() {
         tokio::fs::create_dir_all(parent)
@@ -93,7 +99,7 @@ pub async fn download(url: &str, dest: &Path) -> Result<(), String> {
     }
     let part = dest.with_extension(format!("{}.part", COUNTER.fetch_add(1, Ordering::Relaxed)));
     let result = async {
-        tokio::fs::write(&part, &bytes).await?;
+        tokio::fs::write(&part, bytes).await?;
         tokio::fs::rename(&part, dest).await
     }
     .await;

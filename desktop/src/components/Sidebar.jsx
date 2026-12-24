@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef } from 'react';
 import {
-  LuFolder, LuFolderPlus, LuHeart, LuImages, LuClapperboard, LuSettings2, LuSquare, LuX,
+  LuDownload, LuFolder, LuFolderPlus, LuHeart, LuImages, LuClapperboard, LuSettings2, LuSparkles, LuSquare, LuX,
 } from 'react-icons/lu';
 import { folderName, titleOf } from '../lib/catalog.js';
+import { livelyFor } from '../lib/lively.js';
 import { Mark } from './Brand.jsx';
 import { DoomMark, IronMark, Spider, SpiderMark } from './ThemeMarks.jsx';
 
@@ -25,7 +26,7 @@ function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   );
 }
 
-export function Sidebar({ theme, view, onView, counts, categories, folders, onAddFolder, onRemoveFolder, live, onStopLive, onSettings }) {
+export function Sidebar({ theme, view, onView, counts, categories, folders, onAddFolder, onRemoveFolder, live, onStopLive, onSettings, updateVersion, onUpdate }) {
   const item = (id, label, icon) => (
     <Item key={id} icon={icon} label={label} count={counts[id] ?? 0} active={view === id} onSelect={() => onView(id)} />
   );
@@ -53,6 +54,7 @@ export function Sidebar({ theme, view, onView, counts, categories, folders, onAd
         {item('all', 'All wallpapers', LuImages)}
         {item('favorites', 'Favorites', LuHeart)}
         {item('live', 'Live', LuClapperboard)}
+        {item('lively', 'Lively community', LuSparkles)}
 
         <h2 className="nav__heading">On this PC</h2>
         {folders.map((folder) => (
@@ -81,12 +83,21 @@ export function Sidebar({ theme, view, onView, counts, categories, folders, onAd
             <span className="now__dot" />
             <span className="now__text">
               <strong>Live wallpaper on</strong>
-              <span>{titleOf({ name: decodeURIComponent(live.split(/[\\/]/).pop()), category: 'Live' })}</span>
+              <span>{livelyFor(live)?.title ?? titleOf({ name: decodeURIComponent(live.split(/[\\/]/).pop()), category: 'Live' })}</span>
             </span>
             <button className="icon-btn" onClick={onStopLive} aria-label="Stop live wallpaper" title="Stop live wallpaper">
               <LuSquare size={14} fill="currentColor" />
             </button>
           </div>
+        )}
+        {updateVersion && (
+          <button className="update-pill" onClick={onUpdate}>
+            <LuDownload size={16} />
+            <span>
+              <strong>Update ready</strong>
+              Version {updateVersion}
+            </span>
+          </button>
         )}
         <button className="nav__item" onClick={onSettings}>
           <LuSettings2 size={17} />
