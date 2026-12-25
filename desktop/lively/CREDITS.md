@@ -83,6 +83,15 @@ The pictures in `thumbs/` are screenshots of them.
 | [Mandala](https://github.com/whhmmm/mandala-wallpaper) | whhmmm | MIT |
 | [Bubbles](https://github.com/pro-beanz/bubbles) | pro-beanz | GPL-3.0 |
 | [Color Lines](https://github.com/haxelcaribou/Lines-Wallpaper) | haxelcaribou | GPL-3.0 |
+| [Media Parallax](https://github.com/rocksdanister/audio-visualizer-wallpaper) | Rocksdanister | MIT |
+| [Ferrari 458](https://github.com/rocksdanister/audio-visualizer-wallpaper) | Rocksdanister | MIT |
+| [Simple Visualizer](https://github.com/rocksdanister/audio-visualizer-wallpaper) | Dabjulmaros | MIT |
+| [Music Tunnel](https://github.com/rocksdanister/audio-visualizer-wallpaper) | Rocksdanister | MIT |
+| [Album Art](https://github.com/alexberkowitz/lively-album-art) | Alex Berkowitz | MIT |
+| [Gradient Ribbons](https://github.com/brkeejp/lively-gradient-ribbons) | Berk Ege (brkee) | FUL-BYSA 1.0 |
+| [AM Visualizer](https://github.com/sans-script/AM-Audio-Visualizer) | Alexandre Santos | MIT |
+| [Simple System 3D](https://github.com/rocksdanister/system-stats-wallpaper) | Rocksdanister | MIT |
+| [Fluids Clock](https://github.com/robotism/lively-wallpaper-fluid-clock) | Robotism | MIT |
 | [Bird Flock](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
 | [Colored Fog](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |
 | [Above the Clouds](https://github.com/tengbao/vanta) | Teng Bao (Vanta.js) | MIT |

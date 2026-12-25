@@ -28,17 +28,17 @@ CozyPixels is a hand-picked collection of more than 1,300 wallpapers, and three 
 - **Five themes.** Light, Dark, Doomsday, Spider-Man and Iron Man.
 - **Stays out of the way.** It lives in the system tray, can start at login, and updates from inside the app.
 
-### Lively community wallpapers
+### Community wallpapers
 
-<img src="docs/images/lively.webp" alt="The Lively community section with interactive wallpapers" width="100%">
+<img src="docs/images/lively.webp" alt="The community section with interactive wallpapers" width="100%">
 
-The app includes 100 interactive wallpapers: 88 openly licensed ones by the [Lively Wallpaper](https://github.com/lively-community/lively) community and other authors, and 12 of our own. There are moving planets, falling snow, clocks and more. Many react to your mouse, and most can be customized.
+The app includes 112 interactive wallpapers: 97 openly licensed ones by the [Lively Wallpaper](https://github.com/lively-community/lively) community and other authors, and 15 of our own. Many react to your mouse, and most can be customized. On Windows some move with your music, show the song that is playing or draw how busy your computer is.
 
 <img src="docs/images/customize.webp" alt="Customizing the Snow wallpaper while it runs" width="100%">
 
-Already use Lively? Choose **Import from Lively** and pick your library or one wallpaper folder, or import a zip file.
+**Add your own.** Choose **Add wallpaper** and paste a GitHub link, or pick a zip file, a folder or your whole Lively library. You can also drop a file on the window. To offer one to everybody, choose **Submit yours**.
 
-Each wallpaper downloads the first time you open it and is checked against the version we reviewed. It then runs in a sandbox, without access to your files or the internet. Wallpapers that need sound or system information aren't included. Every author and license is listed in the [credits](desktop/lively/CREDITS.md).
+Each wallpaper downloads the first time you open it and is checked against the version we reviewed. It then runs in a sandbox, without access to your files or the internet. Sound is only measured while a wallpaper that uses it is on screen, and is never recorded. New wallpapers can join the list without an app update. Every author and license is listed in the [credits](desktop/lively/CREDITS.md).
 
 ### Install
 
@@ -54,11 +54,13 @@ Get the file for your system from the [latest release](https://github.com/yadavn
 
 ## Browser extension
 
-Cozy Engine shows a wallpaper on every new tab, changes it on a timer and keeps images offline so tabs open instantly.
+Cozy Engine turns every new tab into one of our 15 live scenes, a picture from the collection, or your own video or GIF. It has a clock, search, a goal for the day, focus sessions, a plant that grows when you finish them, and quiet sounds that some scenes move to. The scenes work offline.
 
 1. On the [website](https://cozy-pixels.vercel.app/), choose **Download the extension** and unzip the download.
 2. Open `chrome://extensions` and turn on **Developer mode**.
 3. Choose **Load unpacked** and select the unzipped folder.
+
+For Firefox 121 or newer, use `cozy-engine-firefox.zip` from the website and load it from `about:debugging`. Firefox forgets extensions loaded this way when it closes.
 
 ## Website
 

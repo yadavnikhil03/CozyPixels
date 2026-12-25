@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- {"title":"Record Player","category":"Music visualizers","settings":{"wood":["Table color","#6b3f2a"],"clock":["Show the time",true]}} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Record Player</title>
+<style>
+:root{--u:min(1vw,1.7vh);--wood:#6b3f2a}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);color:#f7ecdc;font-family:Georgia,'Times New Roman',serif}
+#grain{position:fixed;inset:0;width:100%;height:100%}
+.deck{position:absolute;left:50%;top:50%;width:calc(var(--u)*82);height:calc(var(--u)*46);transform:translate(-50%,-52%);display:flex;align-items:center;gap:calc(var(--u)*5)}
+.player{position:relative;flex:none;width:calc(var(--u)*46);height:calc(var(--u)*40);border-radius:calc(var(--u)*1);background:#e9dfcd;box-shadow:0 calc(var(--u)*.5) 0 #b5a88f,0 calc(var(--u)*2) calc(var(--u)*3) rgb(0 0 0/.4)}
+.plate,.disc{position:absolute;border-radius:50%}
+.plate{left:calc(var(--u)*2);top:calc(var(--u)*2);width:calc(var(--u)*36);height:calc(var(--u)*36);background:#2b2826}
+#disc{left:calc(var(--u)*2.8);top:calc(var(--u)*2.8);width:calc(var(--u)*34.4);height:calc(var(--u)*34.4)}
+#arm{position:absolute;right:calc(var(--u)*4);top:calc(var(--u)*5);width:calc(var(--u)*1);height:calc(var(--u)*27);background:#8d8a85;transform-origin:50% calc(var(--u)*1);transition:transform 1.4s cubic-bezier(.4,0,.2,1);transform:rotate(0)}
+#arm::before{content:'';position:absolute;left:calc(var(--u)*-1.7);top:calc(var(--u)*-1.2);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:#4a4744}
+#arm::after{content:'';position:absolute;left:calc(var(--u)*-.6);bottom:0;width:calc(var(--u)*2.2);height:calc(var(--u)*4);background:#36322f}
+.playing #arm{transform:rotate(24deg)}
+.knob{position:absolute;right:calc(var(--u)*3);bottom:calc(var(--u)*3);width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:#c8432b}
+.text{flex:1;min-width:0}
+h1{margin:0;font-size:calc(var(--u)*3.8);line-height:1.12;font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+p{margin:calc(var(--u)*1.2) 0 0;font-size:calc(var(--u)*1.9);opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#time{position:fixed;right:4vw;bottom:9vh;margin:0;font-size:calc(var(--u)*3)}
+</style>
+</head>
+<body>
+<canvas id="grain"></canvas>
+<div class="deck" id="deck">
+  <div class="player"><div class="plate"></div><canvas class="disc" id="disc" width="900" height="900"></canvas><div id="arm"></div><div class="knob"></div></div>
+  <div class="text"><h1 id="title"></h1><p id="artist"></p><p id="album"></p></div>
+</div>
+<p id="time"></p>
+<script>
+// CozyPixels original wallpaper. MIT License.
+// Plays whatever this computer plays: the cover becomes the label of the record.
+const settings = { wood: '#6b3f2a', clock: true, speed: 1 };
+const $ = (id) => document.getElementById(id);
+const disc = $('disc'), g = disc.getContext('2d');
+let angle = 0, playing = false, paused = false, velocity = 0, level = 0, cover = null;
+
+function press() {
+  const c = 450;
+  g.clearRect(0, 0, 900, 900);
+  g.fillStyle = '#131212';
+  g.beginPath(); g.arc(c, c, 448, 0, 7); g.fill();
+  for (let r = 190; r < 440; r += 4) {
+    g.strokeStyle = r % 56 < 6 ? '#0a0909' : `rgb(255 255 255 / ${0.035 + 0.03 * Math.sin(r * 1.7)})`;
+    g.lineWidth = 1.5;
+    g.beginPath(); g.arc(c, c, r, 0, 7); g.stroke();
+  }
+  g.save();
+  g.beginPath(); g.arc(c, c, 172, 0, 7); g.clip();
+  if (cover) {
+    const side = Math.min(cover.width, cover.height);
+    g.drawImage(cover, (cover.width - side) / 2, (cover.height - side) / 2, side, side, c - 172, c - 172, 344, 344);
+  } else {
+    g.fillStyle = '#d99a3d'; g.fillRect(0, 0, 900, 900);
+    g.fillStyle = '#7a2d1d'; g.fillRect(0, c + 26, 900, 400);
+    g.fillStyle = '#f7ecdc'; g.beginPath(); g.arc(c, c + 26, 70, Math.PI, 0); g.fill();
+  }
+  g.restore();
+  g.fillStyle = '#e9dfcd';
+  g.beginPath(); g.arc(c, c, 11, 0, 7); g.fill();
+}
+
+function table() {
+  const canvas = $('grain'), t = canvas.getContext('2d');
+  canvas.width = innerWidth; canvas.height = innerHeight;
+  let seed = 9;
+  const r = () => ((seed = (seed * 16807) % 2147483647) & 0xfffff) / 0x100000;
+  t.fillStyle = settings.wood; t.fillRect(0, 0, canvas.width, canvas.height);
+  const plank = innerHeight / 5;
+  for (let p = 0; p < 5; p++) {
+    t.fillStyle = `rgb(0 0 0 / ${r() * 0.12})`; t.fillRect(0, p * plank, canvas.width, plank);
+    for (let i = 0; i < 34; i++) {
+      const y = p * plank + r() * plank, bend = (r() - 0.5) * 16;
+      t.strokeStyle = r() > 0.4 ? `rgb(0 0 0 / ${r() * 0.16})` : `rgb(255 220 180 / ${r() * 0.07})`;
+      t.lineWidth = 0.6 + r() * 1.8;
+      t.beginPath(); t.moveTo(0, y); t.bezierCurveTo(innerWidth / 3, y + bend, innerWidth / 1.5, y - bend, innerWidth, y); t.stroke();
+    }
+    t.fillStyle = 'rgb(0 0 0 / 0.4)'; t.fillRect(0, p * plank, canvas.width, 2);
+  }
+}
+
+function show(track) {
+  playing = !!track && track.PlaybackType !== 'Paused';
+  $('deck').className = playing ? 'deck playing' : 'deck';
+  $('title').textContent = track?.Title || 'Nothing playing';
+  $('artist').textContent = track ? track.Artist || '' : 'Start some music and it shows up here';
+  $('album').textContent = track && track.AlbumTitle !== track.Title ? track.AlbumTitle || '' : '';
+  cover = null;
+  press();
+  if (!track?.Thumbnail) return;
+  const image = new Image();
+  image.onload = () => { cover = image; press(); };
+  image.src = track.Thumbnail.startsWith('data:') ? track.Thumbnail : `data:image/png;base64,${track.Thumbnail}`;
+}
+window.livelyCurrentTrack = (data) => show(JSON.parse(data));
+window.livelyAudioListener = (bands) => { level = Math.max(level, Math.min(1, bands[0] + bands[1])); };
+window.livelyWallpaperPlaybackChanged = (data) => { paused = JSON.parse(data).IsPaused; };
+window.livelyPropertyListener = (name, value) => { settings[name] = value; if (name === 'wood') table(); };
+
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (paused) return void (last = now);
+  const dt = Math.min(0.1, (now - last) / 1000);
+  last = now;
+  // 33 turns a minute, with the weight of a real platter.
+  velocity += ((playing ? 200 * settings.speed : 0) - velocity) * Math.min(1, dt * 1.6);
+  angle = (angle + velocity * dt) % 360;
+  level *= Math.exp(-dt * 6);
+  disc.style.transform = `rotate(${angle}deg) scale(${1 + level * 0.008})`;
+  $('time').textContent = settings.clock ? new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+}
+addEventListener('resize', table);
+table();
+show(null);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

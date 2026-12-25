@@ -1,6 +1,6 @@
 # CozyPixels
 
-CozyPixels is a free, open-source collection of about 1,280 still wallpapers and 100 live ones. Many of the still ones match the Catppuccin, Nord and One Dark color themes.
+CozyPixels is a free, open-source collection of about 1,280 still wallpapers and 112 live ones. Many of the still ones match the Catppuccin, Nord and One Dark color themes.
 
 ## Where to use it
 - **Website**: https://cozy-pixels.vercel.app. Try live wallpapers in the browser, browse and download the still ones.

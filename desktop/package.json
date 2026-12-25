@@ -1,7 +1,7 @@
 {
   "name": "cozypixels-desktop",
   "private": true,
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "CozyPixels Desktop App - A curated collection of minimalist, serene, and high-resolution wallpapers.",
   "keywords": [
     "cozypixels",
@@ -24,7 +24,7 @@
     "tauri": "tauri"
   },
   "dependencies": {
-    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource-variable/pixelify-sans": "^5.3.1",
     "@fontsource/barlow-condensed": "^5.3.1",
     "@fontsource/chakra-petch": "^5.3.1",
     "@fontsource/saira-condensed": "^5.3.1",

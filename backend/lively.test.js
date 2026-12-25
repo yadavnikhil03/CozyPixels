@@ -2,7 +2,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const test = require('node:test');
-const { label, originals } = require('./lively');
+const { label, originals, extensionFiles } = require('./lively');
 
 const read = (file) => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
 
@@ -11,6 +11,12 @@ test('the app and the website have the latest version of our own wallpapers', ()
   for (const { id, files: [page] } of originals()) {
     assert.equal(files[id].files[0].sha256, page.sha256, `Run node backend/lively.js after changing ${id}`);
     assert.equal(read(`frontend/public/live/${id}.html`).replaceAll('\r\n', '\n'), page.text);
+  }
+});
+
+test('the extension has the latest version of our own wallpapers', () => {
+  for (const [name, text] of extensionFiles(originals())) {
+    assert.equal(read(`extension/live/${name}`).replaceAll('\r\n', '\n'), text, `Run node backend/lively.js after changing ${name}`);
   }
 });
 

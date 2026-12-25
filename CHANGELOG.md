@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.9.0] - 2026-12-25
+
+### Added
+
+- Community wallpapers can follow your music, show the current song and read how busy the computer is, on Windows. Clicks on the empty desktop reach them too.
+- 12 more community wallpapers, three of them ours: **Pixel Signal**, **Record Player** and **Pixel Greenhouse**.
+- Add a wallpaper from a GitHub link, a zip address or by dropping a file on the window. An archive with several wallpapers adds them all.
+- Filter the community by what wallpapers react to or what is on your PC, sort it, remove downloads, save an imported wallpaper as a zip, and suggest one for everybody.
+- The community list updates by itself, without a new version of the app.
+- Downloaded wallpapers play when you point at them in the gallery.
+- Extension: 15 live scenes, focus sessions, a wallpaper picker, sounds you can mix, and a Firefox package.
+
+### Changed
+
+- New look for the app, and calmer Doomsday, Spider-Man and Iron Man themes with nothing drawn behind text.
+- The extension's new tab is rebuilt. Your settings, files and sites carry over. It uses the search engine set in your browser, and only asks for your history if you want your most visited sites.
+- The **Live** section is gone. Its GIFs are in **Animated** and web wallpapers in **Community**.
+
+### Fixed
+
+- Files named "nologo" were titled "Nologo".
+- Extension: the plant stopped with an error when it grew, GIF previews were blank, and unused permissions were requested.
+
 ## [1.8.0] - 2026-12-25
 
 ### Added

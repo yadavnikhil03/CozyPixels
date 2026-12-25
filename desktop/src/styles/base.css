@@ -1,41 +1,50 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/*
+ * The frame around the pictures is a plain grey, so their colors read true. What makes it ours
+ * are the pixels: corners step instead of curving, and headings are set in a pixel face.
+ */
 :root, [data-theme='dark'] {
   color-scheme: dark;
-  --bg: #10121f;
-  --surface: #171a2b;
-  --raised: #21253b;
-  --line: rgb(196 200 255 / 0.1);
-  --hover: rgb(196 200 255 / 0.07);
-  --text: #eeecf5;
-  --muted: #a3a5bf;
-  --accent: #ffb784;
-  --on-accent: #2b1408;
-  --danger: #ff8f86;
-  --on-danger: #3b0704;
-  --shadow: 0 24px 60px rgb(4 5 14 / 0.55);
+  --bg: #161618;
+  --surface: #1f1f22;
+  --raised: #2b2b2f;
+  --line: rgb(255 255 255 / 0.09);
+  --hover: rgb(255 255 255 / 0.065);
+  --text: #f0eeea;
+  --muted: #a5a3a0;
+  --accent: #ffa05c;
+  --on-accent: #2a1205;
+  --danger: #ff8a7a;
+  --on-danger: #360803;
+  --shadow: 0 18px 40px rgb(0 0 0 / 0.5);
 }
 
 [data-theme='light'] {
   color-scheme: light;
-  --bg: #f0eff7;
-  --surface: #faf9fd;
+  --bg: #e4e6e8;
+  --surface: #f4f5f6;
   --raised: #ffffff;
-  --line: rgb(40 40 96 / 0.12);
-  --hover: rgb(40 40 96 / 0.06);
-  --text: #1c1e38;
-  --muted: #5f6180;
-  --accent: #48468c;
+  --line: rgb(20 28 36 / 0.13);
+  --hover: rgb(20 28 36 / 0.06);
+  --text: #1b2127;
+  --muted: #545e68;
+  --accent: #b0431a;
   --on-accent: #ffffff;
   --danger: #b3261e;
   --on-danger: #ffffff;
-  --shadow: 0 24px 60px rgb(40 40 96 / 0.22);
+  --shadow: 0 18px 40px rgb(20 28 36 / 0.22);
 }
 
-:root { --ease: cubic-bezier(0.2, 0, 0, 1); }
+:root {
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --display: 'Pixelify Sans Variable', system-ui, sans-serif;
+  --notch: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  --nick: polygon(0 2px, 2px 2px, 2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px, 100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px), calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px), 0 calc(100% - 2px));
+}
 
 body {
-  font-family: 'Instrument Sans Variable', system-ui, sans-serif;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.45;
   background: var(--bg);
@@ -49,6 +58,9 @@ button, input, select { font: inherit; color: inherit; }
 button { background: none; border: 0; cursor: pointer; }
 button:disabled { cursor: default; opacity: 0.45; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* These have stepped corners, which would cut an outline outside them off */
+:is(.btn, .icon-btn, .chip, .nav__item, .card__open, .card__btn, .card__fav, .hero__open, .preview__nav, .select, .segments button, .update-pill):focus-visible { outline-offset: -3px; }
+:is(.btn--primary, .btn--danger, .card__btn--set, .update-pill):focus-visible { outline-color: var(--on-accent); }
 
 .crash {
   height: 100vh;
@@ -66,26 +78,25 @@ button:disabled { cursor: default; opacity: 0.45; }
   align-items: center;
   justify-content: center;
   gap: 8px;
-  height: 38px;
+  height: 36px;
   padding: 0 16px;
-  border-radius: 10px;
+  clip-path: var(--nick);
   font-weight: 600;
   white-space: nowrap;
   background: var(--hover);
   transition: background 0.15s, filter 0.15s, transform 0.15s var(--ease);
 }
 .btn:hover:not(:disabled) { background: color-mix(in srgb, var(--text) 13%, transparent); }
-.btn:active:not(:disabled) { transform: scale(0.98); }
-.btn--small { height: 32px; padding: 0 12px; font-size: 13px; border-radius: 8px; }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn--small { height: 32px; padding: 0 12px; font-size: 13px; }
 .btn--primary, .btn--primary:hover:not(:disabled) { background: var(--accent); color: var(--on-accent); }
 .btn--danger, .btn--danger:hover:not(:disabled) { background: var(--danger); color: var(--on-danger); }
 .btn--primary:hover:not(:disabled), .btn--danger:hover:not(:disabled) { filter: brightness(1.08); }
 .btn--glass, .btn--glass:hover:not(:disabled) {
   color: #fff;
-  background: rgb(16 18 31 / 0.55);
-  backdrop-filter: blur(16px);
+  background: rgb(18 18 20 / 0.82);
 }
-.btn--glass:hover:not(:disabled) { background: rgb(16 18 31 / 0.75); }
+.btn--glass:hover:not(:disabled) { background: rgb(18 18 20 / 0.96); }
 
 .icon-btn {
   display: grid;
@@ -93,7 +104,7 @@ button:disabled { cursor: default; opacity: 0.45; }
   width: 34px;
   height: 34px;
   flex: none;
-  border-radius: 9px;
+  clip-path: var(--nick);
   color: var(--muted);
   transition: background 0.15s, color 0.15s;
 }

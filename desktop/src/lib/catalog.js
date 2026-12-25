@@ -19,7 +19,7 @@ export const sourceOf = (w) => w.realPath ?? imageUrl(w);
 export const isLive = (w) => LIVE_PATTERN.test(w.name) || isLively(w);
 export const isVideo = (w) => VIDEO_PATTERN.test(w.name);
 
-const NOISE = /^(ign|od|wallhaven|wallpaperflare(\.com)?|unknown|untitled)\b/i;
+const NOISE = /^(no ?logo|ign|od|wallhaven|wallpaperflare(\.com)?|unknown|untitled)\b/i;
 
 /** Readable words from a file name, or null for camera-style and hashed names. */
 function wordsIn(w) {
@@ -47,7 +47,11 @@ export function titleOf(w) {
 }
 
 function makeTitle(w) {
-  const code = () => w.name.replace(/\.[^.]+$/, '').replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase();
+  const code = () => {
+    const end = w.name.replace(/\.[^.]+$/, '').replace(/[^a-z0-9]/gi, '').slice(-4).toUpperCase();
+    // "nologo" would end in "LOGO", so names without a digit get a number that never changes.
+    return /\d/.test(end) ? end : 1 + ([...w.path].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % 999);
+  };
   return wordsIn(w) ?? `${w.category} ${code()}`.trim();
 }
 
@@ -92,7 +96,7 @@ export const folderName = (path) => path.replace(/\\/g, '/').split('/').filter(B
 export function viewTitle(view) {
   if (view.startsWith('category:')) return view.slice('category:'.length);
   if (view.startsWith('folder:')) return folderName(view.slice('folder:'.length));
-  return { all: 'All wallpapers', favorites: 'Favorites', live: 'Live', lively: 'Lively community' }[view] ?? 'All wallpapers';
+  return { all: 'All wallpapers', favorites: 'Favorites', live: 'Live', lively: 'Community' }[view] ?? 'All wallpapers';
 }
 
 const PICK_CATEGORIES = new Set(['Nature', 'Space', 'Japanese', 'Pastel', 'Gruvbox', 'Tokyo Night']);

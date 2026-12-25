@@ -22,7 +22,7 @@ export function spiderman(width, height) {
   const sag = (i, r) => {
     const [ax, ay] = point(i, r);
     const [bx, by] = point(i + 1, r);
-    return [center.x + ((ax + bx) / 2 - center.x) * 0.86, center.y + ((ay + by) / 2 - center.y) * 0.86];
+    return [center.x + ((ax + bx) / 2 - center.x) * 0.93, center.y + ((ay + by) / 2 - center.y) * 0.93];
   };
 
   const cells = [];

@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- {"title":"Record Player","category":"Music visualizers","settings":{"wood":["Table color","#6b3f2a"],"clock":["Show the time",true]}} -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Record Player</title>
+<script src="bridge.js"></script>
+<style>
+:root{--u:min(1vw,1.7vh);--wood:#6b3f2a}
+html,body{margin:0;height:100%;overflow:hidden;background:var(--wood);color:#f7ecdc;font-family:Georgia,'Times New Roman',serif}
+#grain{position:fixed;inset:0;width:100%;height:100%}
+.deck{position:absolute;left:50%;top:50%;width:calc(var(--u)*82);height:calc(var(--u)*46);transform:translate(-50%,-52%);display:flex;align-items:center;gap:calc(var(--u)*5)}
+.player{position:relative;flex:none;width:calc(var(--u)*46);height:calc(var(--u)*40);border-radius:calc(var(--u)*1);background:#e9dfcd;box-shadow:0 calc(var(--u)*.5) 0 #b5a88f,0 calc(var(--u)*2) calc(var(--u)*3) rgb(0 0 0/.4)}
+.plate,.disc{position:absolute;border-radius:50%}
+.plate{left:calc(var(--u)*2);top:calc(var(--u)*2);width:calc(var(--u)*36);height:calc(var(--u)*36);background:#2b2826}
+#disc{left:calc(var(--u)*2.8);top:calc(var(--u)*2.8);width:calc(var(--u)*34.4);height:calc(var(--u)*34.4)}
+#arm{position:absolute;right:calc(var(--u)*4);top:calc(var(--u)*5);width:calc(var(--u)*1);height:calc(var(--u)*27);background:#8d8a85;transform-origin:50% calc(var(--u)*1);transition:transform 1.4s cubic-bezier(.4,0,.2,1);transform:rotate(0)}
+#arm::before{content:'';position:absolute;left:calc(var(--u)*-1.7);top:calc(var(--u)*-1.2);width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);border-radius:50%;background:#4a4744}
+#arm::after{content:'';position:absolute;left:calc(var(--u)*-.6);bottom:0;width:calc(var(--u)*2.2);height:calc(var(--u)*4);background:#36322f}
+.playing #arm{transform:rotate(24deg)}
+.knob{position:absolute;right:calc(var(--u)*3);bottom:calc(var(--u)*3);width:calc(var(--u)*3);height:calc(var(--u)*3);border-radius:50%;background:#c8432b}
+.text{flex:1;min-width:0}
+h1{margin:0;font-size:calc(var(--u)*3.8);line-height:1.12;font-weight:400;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+p{margin:calc(var(--u)*1.2) 0 0;font-size:calc(var(--u)*1.9);opacity:.82;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#time{position:fixed;right:4vw;bottom:9vh;margin:0;font-size:calc(var(--u)*3)}
+</style>
+</head>
+<body>
+<canvas id="grain"></canvas>
+<div class="deck" id="deck">
+  <div class="player"><div class="plate"></div><canvas class="disc" id="disc" width="900" height="900"></canvas><div id="arm"></div><div class="knob"></div></div>
+  <div class="text"><h1 id="title"></h1><p id="artist"></p><p id="album"></p></div>
+</div>
+<p id="time"></p>
+<script src="cozy-record-player.js"></script>
+</body>
+</html>

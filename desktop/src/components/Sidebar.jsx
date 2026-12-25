@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
 import {
-  LuDownload, LuFolder, LuFolderPlus, LuHeart, LuImages, LuClapperboard, LuSettings2, LuSparkles, LuSquare, LuX,
+  LuDownload, LuFolder, LuFolderPlus, LuHeart, LuImages, LuSettings2, LuSquare, LuUsersRound, LuX,
 } from 'react-icons/lu';
 import { folderName, titleOf } from '../lib/catalog.js';
 import { livelyFor } from '../lib/lively.js';
-import { Mark } from './Brand.jsx';
+import { Skyline } from './Skyline.jsx';
 import { DoomMark, IronMark, Spider, SpiderMark } from './ThemeMarks.jsx';
 
 const MARKS = { doomsday: DoomMark, spiderman: SpiderMark, ironman: IronMark };
@@ -41,7 +41,7 @@ export function Sidebar({ theme, view, onView, counts, categories, folders, onAd
   return (
     <aside className="sidebar">
       <div className="brand">
-        {ThemeMark ? <ThemeMark /> : <Mark size={30} />}
+        {ThemeMark ? <ThemeMark /> : <Skyline />}
         <span>CozyPixels</span>
       </div>
 
@@ -53,8 +53,7 @@ export function Sidebar({ theme, view, onView, counts, categories, folders, onAd
         )}
         {item('all', 'All wallpapers', LuImages)}
         {item('favorites', 'Favorites', LuHeart)}
-        {item('live', 'Live', LuClapperboard)}
-        {item('lively', 'Lively community', LuSparkles)}
+        {item('lively', 'Community', LuUsersRound)}
 
         <h2 className="nav__heading">On this PC</h2>
         {folders.map((folder) => (

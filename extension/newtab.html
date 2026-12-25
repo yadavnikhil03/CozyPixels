@@ -3,360 +3,130 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cozy Sanctuary</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>New tab</title>
   <link rel="stylesheet" href="newtab.css">
 </head>
 <body>
-  <!-- Zen Mode Indicator -->
-  <div id="zen-indicator">Zen Mode Active. Press Esc or Double-Click to exit.</div>
+  <div id="backdrop" aria-hidden="true"></div>
+  <div id="dim" aria-hidden="true"></div>
 
-  <!-- Full screen background image -->
-  <div id="sanctuary-bg"></div>
+  <main id="desk">
+    <section class="now">
+      <h1 id="clock" hidden></h1>
+      <p id="greeting" hidden></p>
+      <form id="goal-form" hidden>
+        <input id="goal-input" class="line" placeholder="One thing to get done today" aria-label="One thing to get done today" autocomplete="off" maxlength="120">
+      </form>
+      <div id="goal" hidden>
+        <input type="checkbox" id="goal-done" aria-label="Done">
+        <label for="goal-done" id="goal-text"></label>
+        <button id="goal-clear" class="plain">Clear</button>
+      </div>
+    </section>
 
-  <!-- Live wallpaper layer: sits on top of #sanctuary-bg (same stacking
-       context, later in DOM order), shown only when a live wallpaper is
-       enabled. Only one of these three is ever visible at a time,
-       controlled entirely by live-wallpaper.js. -->
-  <div id="live-wallpaper-layer">
-    <video id="live-video" autoplay muted loop playsinline></video>
-    <iframe id="live-web" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Live web wallpaper"></iframe>
-    <div id="live-gif-bg"></div>
-  </div>
-  
-  <!-- Configurable overlay dimmer -->
-  <div id="bg-dimmer-overlay"></div>
+    <section class="find">
+      <form id="search" role="search" hidden>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 1h5v1h2v2h1v5h-1v2h1v1h1v1h1v2h-2v-1h-1v-1h-1v-1h-1v-1H9v1H4v-1H2V9H1V4h1V2h3zm0 2v1H4v1H3v3h1v1h1v1h4V9h1V8h1V5h-1V4H9V3z"/></svg>
+        <input id="query" type="search" placeholder="Search, or just start typing" aria-label="Search the web" autocomplete="off">
+      </form>
+      <nav id="sites" aria-label="Sites"></nav>
+    </section>
+  </main>
 
-  <!-- Primary Centered Interface -->
-  <div class="overlay">
-    <div class="center-content">
-      <!-- Clock Widget -->
-      <div id="clock-widget" class="widget-fade">
-        <div id="clock">00:00</div>
-        <span id="clock-ampm"></span>
-      </div>
-      
-      <!-- Greeting Widget -->
-      <div id="greeting-widget" class="widget-fade">
-        <div id="greeting">Breathe in, breathe out.</div>
-        <div id="quote-container" class="quote-card">
-          <span id="quote-text">"Take a deep breath. You are doing enough."</span>
-          <span id="quote-author">— Calming Thought</span>
-        </div>
-      </div>
+  <footer id="dock">
+    <p id="wallpaper-name"></p>
+    <button data-do="shuffle" title="Another wallpaper" aria-label="Another wallpaper"><svg viewBox="0 0 16 16"><path d="M10 1h2v2h2v2h-2v2h-2V5H8v2H6V5H5v2H4v2H3v2H1V9h1V7h1V5h1V3h6zM6 15H4v-2H2v-2h2V9h2v2h2V9h2v2h1V9h1V7h1V5h2v2h-1v2h-1v2h-1v2H6z"/></svg></button>
+    <button data-do="favorite" title="Keep this one" aria-label="Keep this one" aria-pressed="false"><svg viewBox="0 0 16 16"><path d="M2 3h1V2h4v1h2V2h4v1h1v1h1v4h-1v2h-1v1h-1v1h-1v1h-1v1H9v1H7v-1H6v-1H5v-1H4v-1H3v-1H2V8H1V4h1z"/></svg></button>
+    <button data-do="download" title="Download" aria-label="Download"><svg viewBox="0 0 16 16"><path d="M7 1h2v7h2V7h2v2h-1v1h-1v1h-1v1H6v-1H5v-1H4V9H3V7h2v1h2zM1 12h2v2h10v-2h2v4H1z"/></svg></button>
+    <span class="gap"></span>
+    <button data-panel="wallpapers">Wallpapers</button>
+    <button data-panel="sounds">Sounds</button>
+    <button data-panel="focus"><span id="timer-label">Focus</span></button>
+    <button data-panel="settings">Settings</button>
+  </footer>
 
-      <!-- Google Search Widget -->
-      <div id="search-widget" class="widget-fade">
-        <form id="search-form" action="https://www.google.com/search" method="get">
-          <div class="search-bar-container">
-            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" name="q" id="search-input" placeholder="Search the web..." autocomplete="off" required>
-          </div>
-        </form>
-      </div>
+  <aside id="panel" hidden>
+    <header><h2 id="panel-title"></h2><button id="panel-close" class="plain">Close</button></header>
 
-      <!-- Daily Focus Goal Widget -->
-      <div id="focus-widget" class="widget-fade">
-        <div id="focus-prompt">What is your focus for today?</div>
-        <div id="focus-setup-container">
-          <input type="text" id="focus-input" placeholder="Enter your daily goal..." autocomplete="off">
-        </div>
-        <div id="focus-display-container" style="display: none;">
-          <label class="focus-checkbox-label">
-            <input type="checkbox" id="focus-checkbox">
-            <span class="custom-checkbox"></span>
-            <span id="focus-text">My focus item</span>
-          </label>
-          <button id="focus-clear-btn" title="Clear Goal">
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-          </button>
-        </div>
+    <div data-page="wallpapers">
+      <h3>Live scenes</h3>
+      <div id="scenes" class="tiles"></div>
+      <div id="scene-settings"></div>
+      <h3>Pictures</h3>
+      <div class="row">
+        <label for="category">From</label>
+        <select id="category"><option value="">Everything</option></select>
       </div>
-
-      <!-- Most Visited Websites Widget -->
-      <div id="most-visited-widget" class="widget-fade">
-        <div id="most-visited-list" class="most-visited-list" role="toolbar" aria-label="Most visited websites">
-          <!-- Populated dynamically by newtab.js -->
-        </div>
+      <div id="pictures" class="tiles"></div>
+      <button id="more" class="button wide" hidden>Show more</button>
+      <h3>Yours</h3>
+      <p class="note">Videos and GIFs stay in this browser. You can also drop them anywhere on the page.</p>
+      <div class="row">
+        <button id="add-file" class="button">Add a file</button>
+        <input type="file" id="file" accept="video/mp4,video/webm,video/ogg,image/gif" multiple hidden>
       </div>
-    </div>
-  </div>
-
-  <!-- Bottom-Left Wallpaper Info & Actions -->
-  <div class="bottom-left-panel">
-    <div class="vibe-card">
-      <div class="vibe-text-group">
-        <span class="vibe-label">CURRENT VIBE</span>
-        <h3 id="wallpaper-name">Cozy Sanctuary</h3>
-      </div>
-      <div class="vibe-actions">
-        <!-- Next random vibe button -->
-        <button id="next-vibe-btn" class="icon-btn-accent" title="Next Random Vibe">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>
-        </button>
-        <!-- Favorite toggle button -->
-        <button id="favorite-vibe-btn" class="icon-btn-accent" title="Favorite Vibe">
-          <svg class="heart-outline" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          <svg class="heart-filled" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-        </button>
-        <!-- Download wallpaper button -->
-        <button id="download-vibe-btn" class="icon-btn-accent" title="Download Wallpaper">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom-Right Floating Controls (Soundscapes & Settings) -->
-  <div class="bottom-right-panel">
-    <!-- Soundscapes controls -->
-    <div id="soundscape-widget" class="soundscape-container">
-      <button id="soundscape-toggle-btn" class="floating-trigger" title="Ambient Soundscapes">
-        <svg class="icon-speaker" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <svg class="icon-mute" style="display:none;" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
-      </button>
-      
-      <!-- Popover menu for soundscape selections -->
-      <div id="soundscape-popover" class="glass-panel popover">
-        <h4>Soundscapes</h4>
-        <div class="soundscape-option" data-sound="rain">
-          <span>Rainfall</span>
-          <button class="sound-play-btn">Play</button>
-        </div>
-        <div class="soundscape-option" data-sound="fire">
-          <span>Fireplace</span>
-          <button class="sound-play-btn">Play</button>
-        </div>
-        <div class="soundscape-option" data-sound="waves">
-          <span>Ocean Waves</span>
-          <button class="sound-play-btn">Play</button>
-        </div>
-        <div class="soundscape-option" data-sound="brown">
-          <span>Deep Focus (Brown)</span>
-          <button class="sound-play-btn">Play</button>
-        </div>
-        <div class="soundscape-volume-container">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-          <input type="range" id="soundscape-volume" min="0" max="1" step="0.05" value="0.5">
-        </div>
-      </div>
+      <form id="add-link" class="row">
+        <input id="link" type="url" placeholder="https:// video, GIF or web page" aria-label="Link to a video, GIF or web page" required>
+        <button class="button">Add</button>
+      </form>
+      <div id="yours" class="tiles"></div>
     </div>
 
-    <!-- Zen Garden widget -->
-    <div id="zen-garden-widget" class="soundscape-container">
-      <button id="zen-garden-toggle-btn" class="floating-trigger" title="Zen Garden">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V12M12 12c-4 0-6-3-6-6M12 12c4 0 6-3 6-6M12 17c-2 0-3-2-3-4M12 17c2 0 3-2 3-4"/></svg>
-      </button>
-      
-      <!-- Popover menu for Zen Garden -->
-      <div id="zen-garden-popover" class="glass-panel popover">
-        <div class="zen-garden-header">
-          <h4>Zen Garden</h4>
-          <span id="plant-stage-label" class="stage-badge">Sprout</span>
-        </div>
-        
-        <div class="plant-display" id="plant-svg-container"></div>
-        
-        <div class="zen-garden-status">
-          <div class="progress-bar-label">
-            <span>Growth</span>
-            <span id="plant-growth-percent">0%</span>
-          </div>
-          <div class="progress-bar-bg">
-            <div id="plant-progress-fill" style="width: 0%;"></div>
-          </div>
-        </div>
-        
-        <div class="zen-garden-actions">
-          <button id="water-plant-btn" class="btn btn-water" disabled>
-            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
-            <span>Water (+5)</span>
-          </button>
-          <span id="water-cooldown-label">Ready</span>
-        </div>
-      </div>
+    <div data-page="sounds">
+      <p class="note">Mix as many as you like. Live scenes that follow music move with them.</p>
+      <div id="sounds"></div>
+      <div class="row"><label for="volume">Volume</label><input type="range" id="volume" min="0" max="1" step="0.05"></div>
     </div>
 
-    <!-- Main Settings Button -->
-    <button id="settings-toggle-btn" class="floating-trigger" title="Sanctuary Settings">
-      <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-    </button>
-  </div>
-
-  <!-- Settings Slide-out Drawer -->
-  <div id="settings-drawer" class="glass-panel drawer">
-    <div class="drawer-header">
-      <h3>Settings</h3>
-      <button id="drawer-close-btn" class="icon-btn" title="Close Panel">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
+    <div data-page="focus">
+      <canvas id="plant" width="96" height="80" role="img"></canvas>
+      <p id="plant-text"></p>
+      <button id="water" class="button wide">Water it</button>
+      <h3>Focus session</h3>
+      <p class="note">The clock counts down and the rest of the page steps back. Finishing one helps the plant grow.</p>
+      <div class="row" id="lengths">
+        <button class="button" data-minutes="15">15 min</button>
+        <button class="button" data-minutes="25">25 min</button>
+        <button class="button" data-minutes="50">50 min</button>
+      </div>
+      <button id="stop" class="button wide" hidden>Stop the session</button>
     </div>
-    
-    <div class="drawer-body">
-      <!-- General Personalization Section -->
-      <div class="settings-section">
-        <h4>Personalization</h4>
-        <div class="setting-item">
-          <label for="settings-username">Your Name</label>
-          <input type="text" id="settings-username" placeholder="What should we call you?" autocomplete="off">
-        </div>
+
+    <div data-page="settings">
+      <div class="row"><label for="name">Your name</label><input id="name" autocomplete="off" maxlength="40"></div>
+      <h3>On the page</h3>
+      <div class="row"><label for="show-clock">Clock</label><input type="checkbox" id="show-clock" data-key="toggleClock"></div>
+      <div class="row"><label for="twelve">12-hour clock</label><input type="checkbox" id="twelve" data-key="toggle12h"></div>
+      <div class="row"><label for="show-greeting">Greeting</label><input type="checkbox" id="show-greeting" data-key="toggleGreeting"></div>
+      <div class="row"><label for="show-goal">Goal for today</label><input type="checkbox" id="show-goal" data-key="toggleFocus"></div>
+      <div class="row"><label for="show-search">Search</label><input type="checkbox" id="show-search" data-key="toggleSearch"></div>
+      <h3>Wallpaper</h3>
+      <div class="row"><label for="dimmer">Darken</label><input type="range" id="dimmer" min="0" max="80" step="5"></div>
+      <div class="row"><label for="blur">Blur pictures</label><input type="range" id="blur" min="0" max="20" step="1"></div>
+      <div class="row"><label for="interval">New picture</label>
+        <select id="interval">
+          <option value="1">Every minute</option><option value="15">Every 15 minutes</option><option value="30">Every 30 minutes</option>
+          <option value="60">Every hour</option><option value="180">Every 3 hours</option><option value="360">Every 6 hours</option><option value="1440">Every day</option>
+        </select>
       </div>
-
-      <!-- Display & Widgets Customization -->
-      <div class="settings-section">
-        <h4>Widgets Display</h4>
-        <div class="setting-item-toggle">
-          <span>Show Clock</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-clock" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-item-toggle" id="clock-format-row">
-          <span>12-Hour Clock Format</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-12h" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-item-toggle">
-          <span>Show Greeting</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-greeting" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-item-toggle">
-          <span>Show Daily Focus Goal</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-focus" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-        <div class="setting-item-toggle">
-          <span>Show Search Bar</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-search" checked>
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-
-      <!-- Background Visuals -->
-      <div class="settings-section">
-        <h4>Sanctuary Ambience</h4>
-        <div class="setting-item">
-          <div class="slider-label-group">
-            <label for="dimmer-slider">Background Dimmer</label>
-            <span id="dimmer-value">20%</span>
-          </div>
-          <input type="range" id="dimmer-slider" min="0" max="80" step="5" value="20">
-        </div>
-        <div class="setting-item">
-          <div class="slider-label-group">
-            <label for="blur-slider">Background Blur</label>
-            <span id="blur-value">0px</span>
-          </div>
-          <input type="range" id="blur-slider" min="0" max="20" step="1" value="0">
-          <span class="setting-description">Softens the wallpaper into a dreamy, out-of-focus backdrop - a little goes a long way.</span>
-        </div>
-        <div class="setting-item-toggle">
-          <span>Cycle Favorites Only</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-cycle-favorites">
-            <span class="slider"></span>
-          </label>
-        </div>
-      </div>
-
-
-      <!-- Most Visited Ranking -->
-      <div class="settings-section">
-        <h4>Most Visited</h4>
-        <div class="setting-item">
-          <label>Most Visited Ranking</label>
-          <div class="segmented-control" role="radiogroup" aria-label="Most visited ranking period">
-            <button type="button" id="mv-mode-daily" class="segmented-btn" role="radio" aria-checked="false">Daily</button>
-            <button type="button" id="mv-mode-weekly" class="segmented-btn active" role="radio" aria-checked="true">Weekly</button>
-          </div>
-          <span class="setting-description">Choose how the extension ranks your most visited websites. Daily shows today's top sites, Weekly shows the last 7 days.</span>
-        </div>
-        <div class="setting-item-toggle">
-          <span>Frosted Glass Look</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-mv-glass">
-            <span class="slider"></span>
-          </label>
-        </div>
-        <span class="setting-description">Makes the Most Visited chips more translucent so your wallpaper shows through.</span>
-
-        <div class="setting-item-toggle">
-          <span>Choose My Own Sites</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-mv-manual">
-            <span class="slider"></span>
-          </label>
-        </div>
-        <span class="setting-description">Add specific sites yourself. They always show first, ahead of your auto-ranked history.</span>
-
-        <div id="mv-manual-add-panel" class="mv-manual-add-panel" hidden>
-          <div class="mv-add-row">
-            <input type="text" id="mv-add-input" class="mv-add-input" placeholder="e.g. spotify.com" aria-label="Site to add">
-            <button type="button" id="mv-add-confirm" class="mv-add-confirm-btn">Add</button>
-          </div>
-          <div id="mv-add-error" class="mv-add-error" role="alert"></div>
-        </div>
-      </div>
-
-      <!-- Live Wallpapers Section -->
-      <div class="settings-section">
-        <h4>Live Wallpapers</h4>
-        <div class="setting-item-toggle">
-          <span>Enable Live Wallpaper</span>
-          <label class="switch">
-            <input type="checkbox" id="toggle-live-wallpaper">
-            <span class="slider"></span>
-          </label>
-        </div>
-        <span class="setting-description">Your own video/GIF files stay on this device only — nothing is ever uploaded.</span>
-
-        <div class="live-wp-add-row">
-          <button id="live-wp-add-file-btn" class="live-wp-btn">+ Add Video / GIF</button>
-          <input type="file" id="live-wp-file-input" accept="video/mp4,video/webm,video/ogg,image/gif" multiple hidden>
-        </div>
-        <div class="live-wp-add-row">
-          <input type="text" id="live-wp-web-url" placeholder="https:// a web wallpaper URL" autocomplete="off">
-          <button id="live-wp-add-web-btn" class="live-wp-btn">Add</button>
-        </div>
-        <span id="live-wp-status" class="live-wp-status"></span>
-
-        <div id="live-wp-empty" class="live-wp-empty" style="display:none;">
-          No live wallpapers yet. Add a video, GIF, or web wallpaper above.
-        </div>
-        <div id="live-wp-grid" class="live-wp-grid"></div>
-        <span id="live-wp-storage" class="live-wp-storage" style="display:none;"></span>
-      </div>
-
-      <!-- Links & Info -->
-      <div class="settings-footer-info">
-        <a href="https://cozy-pixels.vercel.app" target="_blank" class="accent-link">Visit Cozy Sanctuary Website</a>
-        <div class="drawer-version">Cozy Engine v1.3.4</div>
-      </div>
+      <div class="row"><label for="only-favorites">Only ones I kept</label><input type="checkbox" id="only-favorites" data-key="toggleCycleFavorites" data-off></div>
+      <h3>Sites</h3>
+      <form id="add-site" class="row"><input id="site" placeholder="github.com" aria-label="Address of a site to add" autocomplete="off" required><button class="button">Add</button></form>
+      <div class="row"><label for="often">Add the ones I visit most</label><input type="checkbox" id="often"></div>
+      <div class="row" id="often-period" hidden><label for="period">Counted over</label><select id="period"><option value="daily">Today</option><option value="weekly">The last 7 days</option></select></div>
+      <p class="note">Your browser asks before sharing your history. It never leaves this computer.</p>
+      <p class="note"><a href="https://cozy-pixels.vercel.app/">CozyPixels website</a> <span id="version"></span></p>
     </div>
-  </div>
+  </aside>
 
-  <div id="drag-drop-overlay" class="drag-drop-overlay">
-    <div class="drag-drop-content">
-      <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.2 15c.7-1.2 1-2.5.7-3.9-.6-2-2.4-3.5-4.4-3.5h-1.2c-.7-3-3.2-5.2-6.2-5.6-3-.3-5.9 1.3-7.3 4-1.2 2.5-1 6.5.5 8.8m8.7-1.6V21"/><path d="M16 16l-4-4-4 4"/></svg>
-      <h2>Drop to apply Live Wallpaper</h2>
-      <p>Supports MP4, WebM, OGG, and GIF</p>
-    </div>
-  </div>
+  <div id="drop" hidden>Drop a video or GIF to use it as your wallpaper</div>
+  <p id="toast" role="status" hidden></p>
 
   <script src="idb.js"></script>
-  <script src="live-wallpaper.js"></script>
+  <script src="live/scenes.js"></script>
+  <script src="sounds.js"></script>
+  <script src="plant.js"></script>
+  <script src="wallpaper.js"></script>
   <script src="newtab.js"></script>
 </body>
 </html>

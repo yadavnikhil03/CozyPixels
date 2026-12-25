@@ -8,7 +8,7 @@ use sha2::{Digest, Sha256};
 use std::io::{Read, Seek};
 use std::path::{Component, Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
-use tauri::{AppHandle, Manager};
+use tauri::{AppHandle, Emitter, Manager};
 
 const PREFIX: &str = "my-";
 const ABOUT: &str = "cozypixels.json";
@@ -98,20 +98,38 @@ impl Budget {
     }
 }
 
-fn unpack(archive: impl Read + Seek, to: &Path) -> Result<(), String> {
-    let mut zip = zip::ZipArchive::new(archive).map_err(|_| "This isn't a zip file that can be read")?;
-    let info = (0..zip.len())
+fn open_zip(file: &Path) -> Result<zip::ZipArchive<impl Read + Seek>, String> {
+    let file = std::fs::File::open(file).map_err(|e| format!("Could not open the file: {e}"))?;
+    zip::ZipArchive::new(std::io::BufReader::new(file)).map_err(|_| "This isn't a zip file that can be read".into())
+}
+
+/// The folders in a zip file that hold a wallpaper, such as `` or `Pond/`. Folders inside
+/// another wallpaper belong to it.
+fn folders_in(file: &Path) -> Result<Vec<String>, String> {
+    let zip = open_zip(file)?;
+    let mut found: Vec<String> = (0..zip.len())
         .filter_map(|i| zip.name_for_index(i).map(|n| n.replace('\\', "/")))
         .filter(|n| n.to_lowercase().rsplit('/').next() == Some(INFO))
-        .min_by_key(String::len)
-        .ok_or("There is no Lively wallpaper in this zip file")?;
-    // Some archives keep everything inside one folder.
-    let prefix = info[..info.len() - INFO.len()].to_string();
+        .map(|n| n[..n.len() - INFO.len()].to_string())
+        .collect();
+    found.sort_by_key(String::len);
+    let mut folders: Vec<String> = Vec::new();
+    for folder in found {
+        if !folders.iter().any(|outer| folder.starts_with(outer.as_str())) {
+            folders.push(folder);
+        }
+    }
+    folders.sort();
+    Ok(folders)
+}
+
+fn unpack(archive: &Path, prefix: &str, to: &Path) -> Result<(), String> {
+    let mut zip = open_zip(archive)?;
     let mut budget = Budget::default();
     for i in 0..zip.len() {
         let mut file = zip.by_index(i).map_err(|e| format!("This zip file is damaged: {e}"))?;
         let name = file.name().replace('\\', "/");
-        let Some(name) = name.strip_prefix(&prefix) else { continue };
+        let Some(name) = name.strip_prefix(prefix) else { continue };
         if file.is_dir() || name.is_empty() {
             continue;
         }
@@ -223,19 +241,28 @@ fn describe(root: &Path, copied_from: Option<&Path>) -> Result<Imported, String>
     Ok(imported)
 }
 
+/// One wallpaper to import: a folder, or a folder inside a zip file.
+enum Source {
+    Folder(PathBuf),
+    Zip(PathBuf, String),
+}
+
 /// Copies one wallpaper to a scratch folder first, so a failure leaves nothing behind.
-fn import_one(library: &Path, from: &Path) -> Result<Imported, String> {
+fn import_one(library: &Path, from: &Source) -> Result<Imported, String> {
     static COUNTER: AtomicU64 = AtomicU64::new(0);
     let scratch = library.join(format!(".new-{}-{}", std::process::id(), COUNTER.fetch_add(1, Ordering::Relaxed)));
     std::fs::create_dir_all(&scratch).map_err(|e| format!("Could not create folder: {e}"))?;
     let result = (|| {
-        if from.is_file() {
-            let file = std::fs::File::open(from).map_err(|e| format!("Could not open the file: {e}"))?;
-            unpack(std::io::BufReader::new(file), &scratch)?;
-        } else {
-            copy_folder(from, &scratch, &mut Budget::default())?;
-        }
-        let imported = describe(&scratch, from.is_dir().then_some(from))?;
+        let imported = match from {
+            Source::Zip(file, prefix) => {
+                unpack(file, prefix, &scratch)?;
+                describe(&scratch, None)?
+            }
+            Source::Folder(folder) => {
+                copy_folder(folder, &scratch, &mut Budget::default())?;
+                describe(&scratch, Some(folder))?
+            }
+        };
         let home = library.join(&imported.id);
         if home.exists() {
             std::fs::remove_dir_all(&home).map_err(|e| format!("Could not replace the earlier copy: {e}"))?;
@@ -273,12 +300,20 @@ pub struct Report {
 }
 
 fn import(library: &Path, from: &Path) -> Result<Report, String> {
-    let sources = if from.is_dir() { wallpapers_in(from) } else { vec![from.to_path_buf()] };
+    let (sources, place): (Vec<Source>, _) = if from.is_dir() {
+        (wallpapers_in(from).into_iter().map(Source::Folder).collect(), "folder")
+    } else {
+        (folders_in(from)?.into_iter().map(|prefix| Source::Zip(from.to_path_buf(), prefix)).collect(), "zip file")
+    };
     if sources.is_empty() {
-        return Err("There are no Lively wallpapers in this folder".into());
+        return Err(format!("There are no Lively wallpapers in this {place}"));
     }
+    import_all(library, &sources)
+}
+
+fn import_all(library: &Path, sources: &[Source]) -> Result<Report, String> {
     let mut report = Report { added: Vec::new(), skipped: Vec::new() };
-    for source in &sources {
+    for source in sources {
         match import_one(library, source) {
             Ok(w) => report.added.push(w),
             Err(e) => report.skipped.push(e),
@@ -299,6 +334,90 @@ async fn blocking<T: Send + 'static>(work: impl FnOnce() -> Result<T, String> + 
 pub async fn import_lively(app: AppHandle, path: String) -> Result<Report, String> {
     let library = folder(&app)?;
     blocking(move || import(&library, Path::new(&path))).await
+}
+
+/// Where to download what a link points to, and the folder in it that was meant.
+fn download_address(link: &str) -> Result<(String, Option<String>), String> {
+    const HELP: &str = "Paste a link to a wallpaper on GitHub, or to a .zip file";
+    let link = link.trim();
+    let link = if link.contains("://") { link.to_string() } else { format!("https://{link}") };
+    let url = url::Url::parse(&link).map_err(|_| HELP)?;
+    if url.scheme() != "https" {
+        return Err(HELP.into());
+    }
+    if url.path().to_lowercase().ends_with(".zip") {
+        return Ok((url.into(), None));
+    }
+    if !matches!(url.host_str(), Some("github.com" | "www.github.com")) {
+        return Err(HELP.into());
+    }
+    let parts: Vec<&str> = url.path_segments().into_iter().flatten().filter(|p| !p.is_empty()).collect();
+    let (address, folder) = match parts[..] {
+        [owner, repo] => (format!("{owner}/{}/zip/HEAD", repo.trim_end_matches(".git")), None),
+        [owner, repo, "tree", branch, ref folder @ ..] => (format!("{owner}/{repo}/zip/{branch}"), (!folder.is_empty()).then(|| folder.join("/"))),
+        [_, _, "releases", ..] => return Err("Open the release and copy the link of its .zip file".into()),
+        _ => return Err(HELP.into()),
+    };
+    // Folder names in links are percent-encoded, names in the zip aren't.
+    let folder = folder.map(|f| url::form_urlencoded::parse(format!("p={}", f.replace('+', "%2B")).as_bytes()).next().map(|(_, v)| v.into_owned()).unwrap_or_default());
+    Ok((format!("https://codeload.github.com/{address}"), folder))
+}
+
+/// Keeps only the wallpapers in the folder that a GitHub link points at.
+fn within(folders: Vec<String>, wanted: &str) -> Vec<String> {
+    let wanted = format!("{}/", wanted.trim_matches('/'));
+    // GitHub puts everything in one folder named after the repository.
+    folders.into_iter().filter(|f| f.split_once('/').is_some_and(|(_, rest)| rest.starts_with(&wanted))).collect()
+}
+
+/// Downloads and imports from a GitHub link or the address of a zip file.
+#[tauri::command]
+pub async fn import_link(app: AppHandle, link: String) -> Result<Report, String> {
+    static COUNTER: AtomicU64 = AtomicU64::new(0);
+    let (address, wanted) = download_address(&link)?;
+    let library = folder(&app)?;
+    let file = library.join(format!(".download-{}-{}.zip", std::process::id(), COUNTER.fetch_add(1, Ordering::Relaxed)));
+    let progress = app.clone();
+    let result = match media::download_large(&address, &file, MAX_BYTES, move |p| drop(progress.emit("import-progress", p))).await {
+        Ok(()) => {
+            let file = file.clone();
+            blocking(move || {
+                let Some(wanted) = wanted else { return import(&library, &file) };
+                let sources: Vec<Source> = within(folders_in(&file)?, &wanted).into_iter().map(|prefix| Source::Zip(file.clone(), prefix)).collect();
+                if sources.is_empty() {
+                    return Err("There are no Lively wallpapers in this folder".into());
+                }
+                import_all(&library, &sources)
+            })
+            .await
+        }
+        Err(e) => Err(e),
+    };
+    let _ = tokio::fs::remove_file(&file).await;
+    result
+}
+
+/// Packs an imported wallpaper into a zip file that Lively and CozyPixels can open.
+fn pack(home: &Path, to: &Path) -> Result<(), String> {
+    let failed = |e: std::io::Error| format!("Could not write the zip file: {e}");
+    let mut names = Vec::new();
+    list(home, "", &mut names);
+    let mut zip = zip::ZipWriter::new(std::io::BufWriter::new(std::fs::File::create(to).map_err(failed)?));
+    for name in names.iter().filter(|n| *n != ABOUT && *n != PLAYER) {
+        zip.start_file(name.as_str(), zip::write::SimpleFileOptions::default()).map_err(|e| e.to_string())?;
+        std::io::copy(&mut std::fs::File::open(home.join(name)).map_err(failed)?, &mut zip).map_err(failed)?;
+    }
+    zip.finish().map_err(|e| e.to_string())?;
+    Ok(())
+}
+
+#[tauri::command]
+pub async fn share_lively(app: AppHandle, id: String, dest: String) -> Result<(), String> {
+    if !is_id(&id) {
+        return Err("Only imported wallpapers can be packed".into());
+    }
+    let home = folder(&app)?.join(id);
+    blocking(move || pack(&home, Path::new(&dest))).await
 }
 
 #[tauri::command]
@@ -374,6 +493,38 @@ mod tests {
         assert_eq!(first.files, ["LivelyInfo.json", "index.html", "t.jpg"]);
         assert_eq!(import(&library, &zip).unwrap().added[0].id, first.id);
         assert_eq!(std::fs::read_dir(&library).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn imports_every_wallpaper_in_a_repository_or_only_the_linked_folder() {
+        let dir = Scratch::new("repo");
+        let info = |title: &str| format!("{{\"Title\":\"{title}\",\"FileName\":\"index.html\",\"Type\":1}}");
+        let (rain, lake) = (info("Rain"), info("Lake"));
+        let zip = dir.zip(
+            "repo.zip",
+            &[("walls-main/My Rain/LivelyInfo.json", &rain), ("walls-main/My Rain/index.html", ""), ("walls-main/lake/LivelyInfo.json", &lake), ("walls-main/lake/index.html", ""), ("walls-main/lake/old/LivelyInfo.json", &lake)],
+        );
+        assert_eq!(folders_in(&zip).unwrap(), ["walls-main/My Rain/", "walls-main/lake/"]);
+        assert_eq!(within(folders_in(&zip).unwrap(), "lake"), ["walls-main/lake/"]);
+        let library = dir.0.join("library");
+        assert_eq!(import(&library, &zip).unwrap().added.len(), 2);
+
+        // What was packed can be imported again.
+        let rain = import(&library, &zip).unwrap().added.remove(0);
+        let packed = dir.0.join("packed.zip");
+        pack(&library.join(&rain.id), &packed).unwrap();
+        assert_eq!(import(&library, &packed).unwrap().added[0].id, rain.id);
+    }
+
+    #[test]
+    fn understands_links() {
+        let address = |link: &str| download_address(link).map(|(a, f)| format!("{a} {}", f.unwrap_or_default()));
+        assert_eq!(address("github.com/me/walls").unwrap(), "https://codeload.github.com/me/walls/zip/HEAD ");
+        assert_eq!(address("https://github.com/me/walls/tree/main/src/My%20Rain").unwrap(), "https://codeload.github.com/me/walls/zip/main src/My Rain");
+        assert_eq!(address("https://example.com/a/pond.ZIP").unwrap(), "https://example.com/a/pond.ZIP ");
+        for bad in ["", "http://github.com/me/walls", "file:///C:/a.zip", "https://example.com/pond", "https://github.com/me", "https://github.com/me/walls/releases/tag/v1"] {
+            assert!(address(bad).is_err(), "{bad}");
+        }
     }
 
     #[test]

@@ -1,127 +1,36 @@
-/*
- * Doomsday, colored after the film poster: a black figure in front of leaded glass
- * that is lit in toxic yellow-green, with brushed steel letters edged in electric green.
- */
+/* Doomsday: black, unpolished iron, and one leaded window lit in the poster's yellow-green. */
 [data-theme='doomsday'] {
   color-scheme: dark;
-  --bg: #050705;
-  --surface: #0c110d;
-  --raised: #172019;
-  --line: rgb(178 222 160 / 0.14);
-  --hover: rgb(178 222 160 / 0.09);
-  --text: #eaf0ea;
-  --muted: #97a698;
-  --accent: #35d84f;
-  --on-accent: #021006;
-  --danger: #ff7f6e;
+  --bg: #0b0d0b;
+  --surface: #141714;
+  --raised: #222722;
+  --line: rgb(214 226 208 / 0.12);
+  --hover: rgb(214 226 208 / 0.07);
+  --text: #e6e9e2;
+  --muted: #9ba297;
+  --accent: #9fd04a;
+  --on-accent: #111a04;
+  --danger: #ff8a76;
   --on-danger: #2c0500;
-  --shadow: 0 24px 60px rgb(0 0 0 / 0.8);
-  --steel: linear-gradient(176deg, #f6faf7 12%, #a9b5ae 46%, #67736c 54%, #d5ded8 88%);
+  --shadow: 0 18px 40px rgb(0 0 0 / 0.7);
+  --display: 'Chakra Petch', sans-serif;
+  --notch: inset(0);
+  --nick: inset(0);
 }
-
-/* Brushed steel lettering */
-[data-theme='doomsday'] :is(.brand span, .topbar h1, .sheet__header h2, .dialog h2, .empty h2), .scene[data-scene='doomsday'] .splash__title {
-  font-family: 'Chakra Petch', sans-serif;
-  font-weight: 700;
-  font-style: italic;
-  letter-spacing: 0;
-}
-[data-theme='doomsday'] :is(.brand span, .topbar h1, .sheet__header h2, .empty h2) {
-  color: transparent;
-  background: var(--steel);
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 1px 0 rgb(53 216 79 / 0.75));
-  padding-right: 4px;
-}
-[data-theme='doomsday'] .brand span { font-size: 21px; }
-[data-theme='doomsday'] .topbar h1 { font-size: 27px; }
-[data-theme='doomsday'] .hero h2 { font-family: 'Chakra Petch', sans-serif; font-style: italic; font-weight: 700; letter-spacing: -0.01em; }
-
-/* Sidebar: the leaded window, with the light behind it drifting */
-[data-theme='doomsday'] .sidebar { position: relative; isolation: isolate; background: #060a06; border-right-color: #000; }
-[data-theme='doomsday'] .sidebar::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: url('../assets/glass.svg') 0 0 / 248px;
-  mask: radial-gradient(100% 40% at 50% 0, #000, rgb(0 0 0 / 0.3) 80%);
-  animation: backlight 9s ease-in-out infinite alternate;
-}
-@keyframes backlight {
-  to { opacity: 0.6; }
-}
-[data-theme='doomsday'] .sidebar::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(rgb(4 8 4 / 0.12), rgb(4 8 4 / 0.6) 24%, rgb(4 8 4 / 0.8));
-}
-[data-theme='doomsday'] .nav__item { color: #c3cfc4; border-radius: 4px; transition: color 0.12s, background 0.12s; }
-[data-theme='doomsday'] :is(.nav__heading, .nav__count) { color: #a7b6a8; }
-[data-theme='doomsday'] .nav__item[aria-current] { color: var(--text); background: linear-gradient(90deg, rgb(53 216 79 / 0.34), rgb(53 216 79 / 0.07)); }
-[data-theme='doomsday'] .nav__marker::after {
-  content: '';
-  position: absolute;
-  inset: 3px auto 3px 12px;
-  width: 3px;
-  background: #b6ff9e;
-  box-shadow: 0 0 12px 2px #35d84f;
-}
-[data-theme='doomsday'] .now { background: rgb(8 14 9 / 0.86); border-radius: 4px; box-shadow: inset 0 0 0 1px var(--line); }
-[data-theme='doomsday'] .now__dot { box-shadow: 0 0 10px var(--accent); }
-
-/* Light falls in from the window above */
-[data-theme='doomsday'] .main { background: radial-gradient(70% 42% at 62% -8%, rgb(128 180 76 / 0.32), transparent), var(--bg); }
-
-[data-theme='doomsday'] :is(.btn, .icon-btn, .search, .select, .segments, .segments button, .toast, .dialog, .preview__bar, .preview__nav, .nav__remove, .card__btn, .card__fav, .card__live) { border-radius: 4px; }
-[data-theme='doomsday'] :is(.btn--primary, .btn--primary:hover:not(:disabled), .card__btn--set) {
-  color: var(--on-accent);
-  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.75) 50%, transparent 62%) 120% 0 / 220% 100% no-repeat,
-    linear-gradient(#62ee74, #22b83c);
-  box-shadow: 0 0 22px rgb(53 216 79 / 0.3);
-}
-[data-theme='doomsday'] :is(.btn--primary, .card__btn--set):hover:not(:disabled) { animation: shine 0.6s var(--ease); }
-[data-theme='doomsday'] :is(.btn--glass, .btn--glass:hover:not(:disabled), .preview__nav) { background: rgb(5 9 6 / 0.7); }
-
-[data-theme='doomsday'] .hero { border-radius: 6px; background: #0a120b; box-shadow: 0 0 0 1px #000, 0 0 0 2px rgb(53 216 79 / 0.22); }
-[data-theme='doomsday'] .hero::after { background: linear-gradient(75deg, rgb(3 7 3 / 0.92), rgb(3 7 3 / 0.35) 48%, transparent 72%); }
-
-/* Cards are panes: light runs along the lead and across the glass */
-[data-theme='doomsday'] .card { border-radius: 5px; }
-[data-theme='doomsday'] .card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgb(178 222 160 / 0.16);
-  background: linear-gradient(112deg, transparent 42%, rgb(222 255 190 / 0.42) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat;
-  transition: box-shadow 0.2s;
-}
-[data-theme='doomsday'] .card:is(:hover, :focus-within)::after {
-  box-shadow: inset 0 0 0 2px var(--accent), inset 0 0 26px rgb(53 216 79 / 0.34);
-  background-position: -60% 0;
-  transition: background-position 0.75s var(--ease), box-shadow 0.2s;
-}
-[data-theme='doomsday'] .card__fav[aria-pressed='true'] { color: var(--accent); }
-
-[data-theme='doomsday'] .sheet { background: radial-gradient(80% 26% at 60% 0, rgb(120 168 74 / 0.2), transparent), var(--surface); box-shadow: -1px 0 rgb(53 216 79 / 0.35), var(--shadow); }
-[data-theme='doomsday'] :is(.scrim) { background: rgb(1 3 1 / 0.7); }
-[data-theme='doomsday'] .preview { background: #030503; }
-
-/* Switch: a steel slab that lights up when it slides home */
-[data-theme='doomsday'] .switch { border-radius: 3px; background: #1d271f; }
-[data-theme='doomsday'] .switch::after { border-radius: 2px; background: linear-gradient(#eef3ef, #8d9a92); }
-[data-theme='doomsday'] .switch[aria-checked='true'] { background: #1a7a2c; box-shadow: 0 0 14px rgb(53 216 79 / 0.55); }
+[data-theme='doomsday'] :is(.brand span, .topbar h1, .hero h2, .sheet__header h2, .dialog h2, .empty h2, .customize h2), .scene[data-scene='doomsday'] .splash__title { font-weight: 700; letter-spacing: 0; }
+[data-theme='doomsday'] .brand { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+[data-theme='doomsday'] .brand { background: linear-gradient(90deg, #0b0d0b 34%, rgb(11 13 11 / 0.5)), url('../assets/glass.svg') 0 -150px / 248px, #0b0d0b; border-bottom: 3px solid #000; }
+[data-theme='doomsday'] .brand span { font-size: 22px; }
+[data-theme='doomsday'] .sidebar { background: #0f120f; }
+[data-theme='doomsday'] .nav__marker::after { content: ''; position: absolute; inset: 0 auto 0 12px; width: 3px; background: var(--accent); }
+/* Cards are panes set in lead */
+[data-theme='doomsday'] .grid { gap: 6px; }
+[data-theme='doomsday'] .card::after { content: ''; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 0 var(--accent); transition: box-shadow 0.12s; }
+[data-theme='doomsday'] .card:is(:hover, :focus-within)::after { box-shadow: inset 0 0 0 3px var(--accent); }
 
 /* Loader: three panes lighting up */
-:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels { gap: 3px; height: 16px; align-items: stretch; color: #b6ff9e; }
+:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels { gap: 3px; height: 16px; align-items: stretch; }
 :is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i { width: 6px; height: auto; border-radius: 3px 3px 0 0; animation: pane 1.05s ease-in-out infinite; }
-:is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i:nth-child(1) { animation-delay: 0s; }
 :is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i:nth-child(2) { animation-delay: 0.16s; }
 :is([data-theme='doomsday'], [data-scene='doomsday']) .pixels i:nth-child(3) { animation-delay: 0.32s; }
-[data-theme='doomsday'] :is(.btn--primary, .card__btn--set) .pixels { color: var(--on-accent); }
 @keyframes pane { 0%, 75%, 100% { opacity: 0.22; } 35% { opacity: 1; } }

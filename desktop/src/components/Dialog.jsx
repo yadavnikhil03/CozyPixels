@@ -2,7 +2,7 @@ import { motion } from 'motion/react';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
 import { PixelLoader } from './Brand.jsx';
 
-function Dialog({ title, onClose, children }) {
+export function Dialog({ title, onClose, children }) {
   const ref = useFocusTrap(onClose);
   return (
     <motion.div

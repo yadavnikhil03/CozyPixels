@@ -1,204 +1,57 @@
-/*
- * Iron Man: candy red and gold metal against a midnight blue sky. The blue-white of the
- * arc reactor marks everything that is powered: selection, focus, targets and progress.
- */
+/* Iron Man: hot-rod red and flat gold plate, in the grey of the workshop. Only the reactor is blue. */
 [data-theme='ironman'] {
   color-scheme: dark;
-  --bg: #040a1a;
-  --surface: #0a1428;
-  --raised: #142440;
-  --line: rgb(143 212 255 / 0.15);
-  --hover: rgb(143 212 255 / 0.09);
-  --text: #f1f5fb;
-  --muted: #9aacc6;
-  --accent: #7fdcff;
-  --on-accent: #03202f;
+  --bg: #17181a;
+  --surface: #222427;
+  --raised: #303337;
+  --line: rgb(255 255 255 / 0.11);
+  --hover: rgb(255 255 255 / 0.07);
+  --text: #f3f1ec;
+  --muted: #a9a9a7;
+  --accent: #e0ab45;
+  --on-accent: #251703;
   --danger: #ff8d76;
   --on-danger: #310701;
-  --shadow: 0 24px 60px rgb(0 2 10 / 0.8);
-  --gold: linear-gradient(178deg, #fff3c6 10%, #eebf5c 34%, #a8701f 54%, #f2cd7b 74%, #b9822f);
-  --cut: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+  --shadow: 0 18px 40px rgb(0 0 0 / 0.6);
+  --display: 'Saira Condensed', sans-serif;
+  --notch: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  --nick: polygon(7px 0, 100% 0, 100% calc(100% - 7px), calc(100% - 7px) 100%, 0 100%, 0 7px);
 }
+[data-theme='ironman'] :is(.brand span, .topbar h1, .hero h2, .sheet__header h2, .dialog h2, .empty h2, .customize h2), .scene[data-scene='ironman'] .splash__title { font-weight: 700; letter-spacing: 0.01em; }
+[data-theme='ironman'] .brand { display: flex; align-items: center; gap: 12px; padding: 0 16px; }
+[data-theme='ironman'] :is(.topbar h1, .sheet__header h2) { font-size: 30px; }
+[data-theme='ironman'] .brand { background: #a11d21; border-bottom: 4px solid #e0ab45; }
+[data-theme='ironman'] .brand .mark { flex: none; width: 58px; height: 72px; }
+[data-theme='ironman'] .brand span { font-size: 27px; }
+[data-theme='ironman'] .sidebar { background: #741418; border-right: 0; }
+[data-theme='ironman'] .nav { padding-left: 30px; }
+[data-theme='ironman'] .nav__item { color: #fbe9e3; }
+[data-theme='ironman'] :is(.nav__heading, .nav__count) { color: #ecc0b8; }
+[data-theme='ironman'] .nav__item[aria-current], [data-theme='ironman'] .now { background: #4d0b0f; }
+[data-theme='ironman'] .now__text > span { color: #ecc0b8; }
+[data-theme='ironman'] .now__dot { width: 16px; height: 16px; background: url('../assets/reactor.svg') center / contain; }
+[data-theme='ironman'] .nav__marker::after { content: ''; position: absolute; left: 5px; top: 6px; width: 20px; height: 20px; background: url('../assets/reactor.svg') center / contain; }
 
-/* Beveled gold lettering */
-[data-theme='ironman'] :is(.brand span, .topbar h1, .hero h2, .sheet__header h2, .dialog h2, .empty h2), .scene[data-scene='ironman'] .splash__title {
-  font-family: 'Saira Condensed', sans-serif;
-  font-weight: 700;
-  letter-spacing: 0.035em;
-  text-transform: uppercase;
-}
-[data-theme='ironman'] :is(.topbar h1, .sheet__header h2, .empty h2) {
-  color: transparent;
-  background: var(--gold);
-  -webkit-background-clip: text;
-  background-clip: text;
-  filter: drop-shadow(0 1px 0 rgb(0 0 0 / 0.8));
-}
-[data-theme='ironman'] .brand span { font-size: 23px; line-height: 1; color: #ffe6a6; text-shadow: 0 1px 0 #3c0407, 0 2px 5px rgb(0 0 0 / 0.55); }
-[data-theme='ironman'] .topbar h1 { font-size: 29px; }
-[data-theme='ironman'] .hero h2 { font-size: 40px; line-height: 1.02; letter-spacing: 0.02em; }
-[data-theme='ironman'] :is(.sheet__header h2, .empty h2) { font-size: 27px; }
-[data-theme='ironman'] .dialog h2 { font-size: 22px; }
-
-/* Sidebar: a plate of armor with a highlight that travels over the paint */
-[data-theme='ironman'] .sidebar {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border-right: 0;
-  box-shadow: 1px 0 #1c0406, 3px 0 #c8923b, 4px 0 #5e3c0e, 14px 0 30px rgb(0 0 0 / 0.5);
-  background: linear-gradient(94deg, #3d060a, #8c1518 16%, #a81c1e 27%, #7a1013 52%, #5a090d 78%, #35050a);
-}
-[data-theme='ironman'] .sidebar::before {
+/* Target lock: brackets close on the card you point at */
+[data-theme='ironman'] .card::after {
+  --b: linear-gradient(#d9f4ff, #d9f4ff);
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: url('../assets/armor.svg') top / 248px auto no-repeat, linear-gradient(transparent 30%, rgb(16 1 5 / 0.62));
-}
-[data-theme='ironman'] .sidebar::after {
-  content: '';
-  position: absolute;
-  inset: 0 -100%;
-  z-index: -1;
-  background: linear-gradient(105deg, transparent 44%, rgb(255 205 180 / 0.2) 49%, rgb(255 230 214 / 0.32) 50%, transparent 56%);
-  transform: translateX(-70%);
-  animation: polish 8s ease-in-out infinite;
-}
-@keyframes polish { 0%, 55% { transform: translateX(-70%); } 85%, 100% { transform: translateX(70%); } }
-[data-theme='ironman'] .nav { padding-left: 26px; }
-[data-theme='ironman'] .nav__item { color: #ffeae2; border-radius: 0; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%); }
-[data-theme='ironman'] .nav__item:hover { background: rgb(0 0 0 / 0.28); color: #fff; }
-[data-theme='ironman'] :is(.nav__heading, .nav__count) { color: #f7cdbf; }
-[data-theme='ironman'] .nav__item[aria-current] { color: #2a1602; background: var(--gold); }
-[data-theme='ironman'] .nav__item[aria-current] :is(svg, .nav__count) { color: #2a1602; }
-[data-theme='ironman'] .nav__item:focus-visible { outline-offset: -3px; }
-[data-theme='ironman'] .sidebar__footer { border-top-color: rgb(0 0 0 / 0.5); }
-[data-theme='ironman'] .now { border-radius: 0; background: rgb(12 3 8 / 0.74); }
-[data-theme='ironman'] .now__text > span { color: #eec4b7; }
-[data-theme='ironman'] .now__dot { width: 16px; height: 16px; background: url('../assets/reactor.svg') center / contain; box-shadow: 0 0 10px #58c8ff; border-radius: 50%; }
-
-/* An arc reactor slides to the selected item and surges when it arrives */
-[data-theme='ironman'] .nav__marker::after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 7px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background: url('../assets/reactor.svg') center / contain;
-  box-shadow: 0 0 12px 2px rgb(88 200 255 / 0.85);
-  animation: reactor 2.6s ease-in-out infinite;
-}
-@keyframes reactor { 50% { transform: scale(1.14); } }
-
-/* Sky, with the display turning slowly behind the gallery */
-[data-theme='ironman'] .main {
-  position: relative;
-  isolation: isolate;
-  background: radial-gradient(60% 46% at 88% -4%, rgb(44 128 205 / 0.42), transparent), radial-gradient(50% 40% at 0 100%, rgb(126 22 20 / 0.22), transparent), var(--bg);
-}
-[data-theme='ironman'] .main::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -190px;
-  right: -150px;
-  width: 560px;
-  height: 560px;
-  background: url('../assets/hud.svg') center / contain;
-  opacity: 0.16;
-  animation: turn 90s linear infinite;
-}
-[data-theme='ironman'] .main { overflow: hidden; }
-@keyframes turn { to { rotate: 360deg; } }
-
-[data-theme='ironman'] .search { border-radius: 0; clip-path: var(--cut); border: 0; box-shadow: inset 0 -2px rgb(127 220 255 / 0.4); }
-[data-theme='ironman'] .search:focus-within { box-shadow: inset 0 -2px var(--accent), inset 0 -18px 22px -16px rgb(127 220 255 / 0.6); }
-
-/* Buttons are cut plate; the main one is gold */
-[data-theme='ironman'] :is(.btn, .icon-btn, .card__btn, .card__fav, .select, .segments, .segments button, .nav__remove) { border-radius: 2px; }
-[data-theme='ironman'] :is(.btn--primary, .btn--primary:hover:not(:disabled)) {
-  color: #2a1602;
-  clip-path: var(--cut);
-  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.9) 50%, transparent 62%) 120% 0 / 220% 100% no-repeat, var(--gold);
-}
-[data-theme='ironman'] .btn--primary:focus-visible { outline: 0; box-shadow: inset 0 0 0 2px #04283c, inset 0 0 0 4px #7fdcff; }
-[data-theme='ironman'] .card__btn--set, [data-theme='ironman'] .card__btn--set:hover {
-  color: #2a1602;
-  background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.9) 50%, transparent 62%) 120% 0 / 220% 100% no-repeat, var(--gold);
-}
-[data-theme='ironman'] :is(.btn--primary, .card__btn--set):hover:not(:disabled) { animation: shine 0.6s var(--ease); }
-[data-theme='ironman'] :is(.btn--glass, .btn--glass:hover:not(:disabled), .preview__nav) { border-radius: 2px; background: rgb(6 18 40 / 0.7); box-shadow: inset 0 0 0 1px rgb(127 220 255 / 0.35); }
-
-/* The daily pick, seen through the visor */
-[data-theme='ironman'] .hero { border-radius: 0; background: #0a1a33; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
-[data-theme='ironman'] .hero::after { background: linear-gradient(75deg, rgb(3 9 24 / 0.93), rgb(3 9 24 / 0.34) 48%, transparent 72%); }
-[data-theme='ironman'] .hero::before {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  right: 6%;
-  top: 50%;
-  height: 84%;
-  aspect-ratio: 1;
-  translate: 0 -50%;
-  background: url('../assets/hud.svg') center / contain;
-  opacity: 0.5;
-  pointer-events: none;
-  animation: turn 40s linear infinite;
-}
-
-/* Target lock: brackets snap onto the card you point at, and a scan line passes over it */
-[data-theme='ironman'] .card { border-radius: 3px; }
-[data-theme='ironman'] .card::after {
-  --b: linear-gradient(var(--accent), var(--accent));
-  content: '';
-  position: absolute;
-  inset: -16px;
   pointer-events: none;
   opacity: 0;
   background:
-    var(--b) 0 0 / 28px 3px, var(--b) 0 0 / 3px 28px, var(--b) 100% 0 / 28px 3px, var(--b) 100% 0 / 3px 28px,
-    var(--b) 0 100% / 28px 3px, var(--b) 0 100% / 3px 28px, var(--b) 100% 100% / 28px 3px, var(--b) 100% 100% / 3px 28px;
+    var(--b) 0 0 / 22px 2px, var(--b) 0 0 / 2px 22px, var(--b) 100% 0 / 22px 2px, var(--b) 100% 0 / 2px 22px,
+    var(--b) 0 100% / 22px 2px, var(--b) 0 100% / 2px 22px, var(--b) 100% 100% / 22px 2px, var(--b) 100% 100% / 2px 22px;
   background-repeat: no-repeat;
-  filter: drop-shadow(0 0 5px #46bdff);
-  transition: inset 0.28s cubic-bezier(0.3, 1.7, 0.5, 1), opacity 0.12s;
+  transition: inset 0.2s var(--ease), opacity 0.1s;
 }
-[data-theme='ironman'] .card:is(:hover, :focus-within)::after { inset: 7px; opacity: 1; }
-[data-theme='ironman'] .card__open::after {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 46%;
-  opacity: 0;
-  border-bottom: 2px solid #b9f0ff;
-  background: linear-gradient(transparent, rgb(100 205 255 / 0.34));
-}
-[data-theme='ironman'] .card { overflow: hidden; }
-[data-theme='ironman'] .card:hover .card__open::after { animation: scan 0.75s var(--ease); }
-@keyframes scan { from { opacity: 1; transform: translateY(-100%); } 80% { opacity: 1; } to { opacity: 0; transform: translateY(220%); } }
-[data-theme='ironman'] .card__open { overflow: hidden; }
-[data-theme='ironman'] .card__bar { padding: 38px 16px 15px 20px; }
-[data-theme='ironman'] .card__fav { top: 15px; right: 15px; background: rgb(4 12 30 / 0.7); }
-[data-theme='ironman'] .card__fav[aria-pressed='true'] { color: #ffd277; }
-[data-theme='ironman'] :is(.card__live, .card__check) { top: 16px; left: 16px; border-radius: 2px; background: rgb(4 12 30 / 0.74); }
-
-[data-theme='ironman'] .sheet {
-  background: url('../assets/hud.svg') calc(100% + 130px) -130px / 380px no-repeat, linear-gradient(200deg, rgb(20 62 108 / 0.62), transparent 40%), var(--surface);
-  box-shadow: -1px 0 #5e3c0e, -3px 0 #c8923b, var(--shadow);
-}
-[data-theme='ironman'] .sheet__header .icon-btn { background: var(--raised); color: #fff; }
-[data-theme='ironman'] .scrim { background: rgb(1 4 14 / 0.7); }
-[data-theme='ironman'] :is(.dialog, .preview__bar, .toast) { border-radius: 3px; box-shadow: inset 0 2px #c8923b, var(--shadow); }
-[data-theme='ironman'] .preview { background: #030816; }
-
-/* Switch: a reactor that powers up */
-[data-theme='ironman'] .switch { background: #1a2942; }
-[data-theme='ironman'] .switch::after { background: url('../assets/reactor.svg') center / contain; filter: grayscale(1) brightness(0.62); transition: transform 0.2s var(--ease), filter 0.3s 0.12s; }
-[data-theme='ironman'] .switch[aria-checked='true'] { background: linear-gradient(#b52022, #7d1013); }
-[data-theme='ironman'] .switch[aria-checked='true']::after { background: url('../assets/reactor.svg') center / contain; filter: brightness(1.15) drop-shadow(0 0 5px #63cfff); }
+[data-theme='ironman'] .card:is(:hover, :focus-within)::after { inset: 16px 16px 60px; opacity: 1; }
+[data-theme='ironman'] .card__bar { padding-right: 16px; }
+[data-theme='ironman'] :is(.card__live, .card__check) { left: 16px; }
+[data-theme='ironman'] .switch::after { background: url('../assets/reactor.svg') center / contain; filter: grayscale(1) brightness(0.8); }
+[data-theme='ironman'] .switch[aria-checked='true'] { background: #a11d21; }
+[data-theme='ironman'] .switch[aria-checked='true']::after { background: url('../assets/reactor.svg') center / contain; filter: none; }
 
 /* Loader: the reactor spinning up */
 :is([data-theme='ironman'], [data-scene='ironman']) .pixels { position: relative; width: 20px; height: 20px; }
@@ -206,5 +59,6 @@
 :is([data-theme='ironman'], [data-scene='ironman']) .pixels i:nth-child(1) { border: 2.5px dashed currentColor; }
 :is([data-theme='ironman'], [data-scene='ironman']) .pixels i:nth-child(2) { inset: 6px; background: currentColor; animation: pane 1.1s ease-in-out infinite; }
 :is([data-theme='ironman'], [data-scene='ironman']) .pixels i:nth-child(3) { display: none; }
-[data-scene='ironman'] .pixels { color: #a5e9ff; filter: drop-shadow(0 0 6px #46bdff); }
-.scene[data-scene='ironman'] .splash__title { color: #ffe3a0; bottom: 4%; }
+@keyframes turn { to { rotate: 360deg; } }
+.scene[data-scene='ironman'] .pixels { color: #a5e9ff; }
+.scene[data-scene='ironman'] .splash__title { color: #f0c46a; bottom: 4%; }

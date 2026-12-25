@@ -7,13 +7,37 @@ const thumbs = import.meta.glob('../../lively/thumbs/*.webp', { eager: true, que
 export const isLively = (w) => w.path.startsWith('lively:');
 export const isImported = (w) => w.path.startsWith('lively:my-');
 
-/** Live web wallpapers in the same shape as the rest of the library. */
-export const LIVELY = catalog.map((w) => ({
-  ...w,
-  name: w.title,
-  path: `lively:${w.id}`,
-  thumb: thumbs[`../../lively/thumbs/${w.id}.webp`],
-}));
+const THUMBS = 'https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/desktop/lively/thumbs';
+const card = (w) => ({ ...w, name: w.title, path: `lively:${w.id}`, thumb: thumbs[`../../lively/thumbs/${w.id}.webp`] ?? `${THUMBS}/${w.id}.webp` });
+
+/** Live web wallpapers that come with the app, in the same shape as the rest of the library. */
+export const LIVELY = catalog.map(card);
+
+/** Things a wallpaper can respond to, by the names the app's feeds use. */
+export const REACTS = { audio: 'Moves with music', track: 'Shows the song', system: 'Shows system load' };
+
+/** Adds what the online list has beyond the built-in one and hides what was taken down. */
+export function mergeCommunity(extra) {
+  if (!extra) return LIVELY;
+  const added = extra.added.map((w) => ({ ...card(w), isNew: true }));
+  for (const w of added) byPath.set(w.path, w);
+  const withdrawn = new Set(extra.withdrawn);
+  return [...added, ...LIVELY].filter((w) => !withdrawn.has(w.id));
+}
+
+/** Applies the choices above the community gallery: { kind, only, sort }. */
+export function filterCommunity(list, { kind, only, sort }, downloaded) {
+  const shown = list.filter(
+    (w) => (!kind || w.category === kind) && (!only || (only === 'downloaded' ? downloaded.has(w.path) || isImported(w) : w.reacts?.includes(only))),
+  );
+  const by = {
+    name: (a, b) => a.title.localeCompare(b.title),
+    author: (a, b) => (a.author ?? '~').localeCompare(b.author ?? '~') || a.title.localeCompare(b.title),
+    small: (a, b) => a.size - b.size,
+  }[sort];
+  return by ? shown.sort(by) : shown;
+}
+
 const byPath = new Map(LIVELY.map((w) => [w.path, w]));
 export const livelyFor = (path) => byPath.get(path);
 

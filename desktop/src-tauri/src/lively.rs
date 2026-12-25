@@ -10,7 +10,7 @@ use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
 use std::path::{Component, Path, PathBuf};
-use std::sync::{Arc, OnceLock};
+use std::sync::{Arc, OnceLock, RwLock};
 use tauri::http::{header, Request, Response, StatusCode};
 use tauri::{AppHandle, Emitter, Manager};
 
@@ -29,7 +29,7 @@ pub const ORIGIN: &str = "lively://localhost";
 /// Serialises installs, so a preview and "set as wallpaper" don't write the same files.
 static INSTALL_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
-#[derive(Deserialize)]
+#[derive(Deserialize, Serialize)]
 struct Package {
     /// Changes whenever a file does.
     version: String,
@@ -39,14 +39,16 @@ struct Package {
     files: Vec<File>,
 }
 
-#[derive(Clone, Deserialize)]
+#[derive(Clone, Deserialize, Serialize)]
 struct File {
     path: String,
     size: u64,
     sha256: String,
     /// Fetched from this npm package instead of the repository.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     npm: Option<String>,
     /// Small pages of our own come with the app.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     text: Option<String>,
 }
 
@@ -55,6 +57,120 @@ fn manifest() -> &'static HashMap<String, Package> {
     MANIFEST.get_or_init(|| {
         serde_json::from_str(include_str!("../../lively/files.json")).expect("lively/files.json is valid")
     })
+}
+
+/// Wallpapers added to the community list after this version of the app was made.
+static ADDED: RwLock<Option<HashMap<String, &'static Package>>> = RwLock::new(None);
+
+/// Holds a list from the internet to the same rules the tests check for the built-in one.
+fn is_sound(id: &str, package: &Package) -> bool {
+    let plain = |p: &str| !p.is_empty() && !p.contains(['\\', ':', '\0']) && Path::new(p).components().all(|c| matches!(c, Component::Normal(_)));
+    let pinned = |base: &str| {
+        let commit = base.split_once('@').map(|(_, rest)| rest.split('/').next().unwrap_or_default());
+        commit.is_some_and(|c| c.len() == 40 && c.bytes().all(|b| b.is_ascii_hexdigit())) && !base.contains("..")
+    };
+    !id.is_empty()
+        && id.bytes().all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
+        && !imported::is_id(id)
+        && package.files.iter().any(|f| f.path == package.entry)
+        && package.files.iter().all(|f| plain(&f.path) && f.sha256.len() == 64)
+        && package.base.as_deref().map_or(true, pinned)
+}
+
+#[derive(Default, Deserialize, Serialize)]
+struct Community {
+    /// Cards for the gallery, in the same shape as `catalog.json`.
+    catalog: Vec<serde_json::Value>,
+    files: HashMap<String, Package>,
+    /// Taken down since, for example because the author asked.
+    withdrawn: Vec<String>,
+}
+
+#[derive(Serialize)]
+pub struct Extra {
+    added: Vec<serde_json::Value>,
+    withdrawn: Vec<String>,
+}
+
+/// Keeps what is new and sound, and makes it installable.
+fn adopt(mut community: Community) -> (Community, Extra) {
+    let known = manifest();
+    community.files.retain(|id, package| !known.contains_key(id) && is_sound(id, package));
+    let id_in = |card: &serde_json::Value| card["id"].as_str().unwrap_or_default().to_string();
+    community.catalog.retain(|card| {
+        let complete = ["title", "author", "license", "category", "source"].iter().all(|k| card[k].is_string());
+        complete && card["settings"].is_array() && card["source"].as_str().is_some_and(|s| s.starts_with("https://")) && community.files.contains_key(&id_in(card))
+    });
+    let mut added = ADDED.write().unwrap();
+    let added = added.get_or_insert_with(HashMap::new);
+    for (id, package) in &community.files {
+        if added.get(id).map(|p| &p.version) != Some(&package.version) {
+            // Lives as long as the app, like the built-in list. There are few of these.
+            let copy: Package = serde_json::from_value(serde_json::to_value(package).expect("plain data")).expect("plain data");
+            added.insert(id.clone(), Box::leak(Box::new(copy)));
+        }
+    }
+    let extra = Extra { added: community.catalog.clone(), withdrawn: community.withdrawn.clone() };
+    (community, extra)
+}
+
+const REPOSITORY: [&str; 2] = [
+    "https://raw.githubusercontent.com/yadavnikhil03/CozyPixels/main/desktop/lively",
+    "https://cdn.jsdelivr.net/gh/yadavnikhil03/CozyPixels@main/desktop/lively",
+];
+
+async fn latest<T: serde::de::DeserializeOwned>(file: &str) -> Result<T, String> {
+    let mut last = String::new();
+    for base in REPOSITORY {
+        match media::fetch(&format!("{base}/{file}")).await {
+            Ok(bytes) => return serde_json::from_slice(&bytes).map_err(|e| format!("The community list could not be read: {e}")),
+            Err(e) => last = e,
+        }
+    }
+    Err(last)
+}
+
+/// What the community list has beyond the one built into the app: the copy saved last time, or
+/// with `refresh` the one on GitHub right now.
+#[tauri::command]
+pub async fn community_updates(app: AppHandle, refresh: bool) -> Result<Extra, String> {
+    let saved = app.path().app_data_dir().map_err(|e| e.to_string())?.join("community.json");
+    if !refresh {
+        let community = tokio::fs::read(&saved).await.ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or_default();
+        return Ok(adopt(community).1);
+    }
+    let (catalog, files, withdrawn) = tokio::join!(latest("catalog.json"), latest("files.json"), latest::<Vec<String>>("withdrawn.json"));
+    let (community, extra) = adopt(Community { catalog: catalog?, files: files?, withdrawn: withdrawn.unwrap_or_default() });
+    let json = serde_json::to_vec(&community).map_err(|e| e.to_string())?;
+    media::write_file(&saved, &json).await?;
+    Ok(extra)
+}
+
+/// Community wallpapers that are on this computer and ready without the internet.
+#[tauri::command]
+pub async fn downloaded_lively(app: AppHandle) -> Result<Vec<String>, String> {
+    let folder = folder(&app)?;
+    tokio::task::spawn_blocking(move || {
+        let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
+        entries.filter(|e| e.path().join(".complete").is_file()).map(|e| e.file_name().to_string_lossy().into_owned()).collect()
+    })
+    .await
+    .map_err(|e| e.to_string())
+}
+
+/// Frees the space a downloaded community wallpaper takes. It can be downloaded again.
+#[tauri::command]
+pub async fn remove_download(app: AppHandle, source: String) -> Result<(), String> {
+    let (id, _) = package(&source)?;
+    let home = folder(&app)?.join(id);
+    if crate::live::playing_path(&app).as_ref() == Some(&home) {
+        return Err("This wallpaper is on your desktop. Set another one first".into());
+    }
+    let _guard = INSTALL_LOCK.lock().await;
+    match tokio::fs::remove_dir_all(home).await {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("Could not remove the download: {e}")),
+        _ => Ok(()),
+    }
 }
 
 pub fn is_lively(source: &str) -> bool {
@@ -66,9 +182,15 @@ fn id_of(source: &str) -> &str {
 }
 
 fn package(source: &str) -> Result<(&'static str, &'static Package), String> {
-    manifest()
-        .get_key_value(id_of(source))
-        .map(|(id, package)| (id.as_str(), package))
+    let id = id_of(source);
+    if let Some((id, package)) = manifest().get_key_value(id) {
+        return Ok((id.as_str(), package));
+    }
+    let added = ADDED.read().unwrap();
+    added
+        .as_ref()
+        .and_then(|added| added.get_key_value(id))
+        .map(|(id, package)| (&*id.clone().leak(), *package))
         .ok_or_else(|| "This community wallpaper is no longer available".into())
 }
 
@@ -313,6 +435,37 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn the_built_in_list_follows_the_rules_for_updates() {
+        for (id, package) in manifest() {
+            assert!(is_sound(id, package), "{id}");
+        }
+    }
+
+    #[test]
+    fn only_sound_new_wallpapers_are_adopted() {
+        let commit = "a".repeat(40);
+        let files = |path: &str, base: &str| serde_json::json!({ "version": "1", "base": base, "entry": path, "files": [{ "path": path, "size": 1, "sha256": "0".repeat(64) }] });
+        let card = |id: &str| serde_json::json!({ "id": id, "title": "T", "author": "A", "license": "MIT", "category": "C", "source": "https://github.com/a/b", "settings": [] });
+        let community: Community = serde_json::from_value(serde_json::json!({
+            "catalog": [card("new-pond"), card("escapes"), card("floating"), card("rocksdanister-snow"), card("no-files")],
+            "files": {
+                "new-pond": files("index.html", &format!("a/b@{commit}/x")),
+                "escapes": files("../index.html", &format!("a/b@{commit}")),
+                "floating": files("index.html", "a/b@main"),
+                "rocksdanister-snow": files("index.html", &format!("a/b@{commit}")),
+            },
+            "withdrawn": ["old-one"],
+        }))
+        .unwrap();
+        let (_, extra) = adopt(community);
+        assert_eq!(extra.added.iter().map(|c| c["id"].as_str().unwrap()).collect::<Vec<_>>(), ["new-pond"]);
+        assert_eq!(extra.withdrawn, ["old-one"]);
+        assert!(package("lively:new-pond").is_ok());
+        // The built-in one wins over a newer entry with the same name.
+        assert!(package("lively:rocksdanister-snow").unwrap().1.files.len() > 1);
     }
 
     #[test]

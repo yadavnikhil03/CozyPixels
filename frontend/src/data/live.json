@@ -56,6 +56,22 @@
   "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
  },
  {
+  "id": "cozy-pixel-greenhouse",
+  "title": "Pixel Greenhouse",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-pixel-signal",
+  "title": "Pixel Signal",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
   "id": "cozy-pixel-town",
   "title": "Pixel Town",
   "author": "CozyPixels",
@@ -69,6 +85,14 @@
   "author": "CozyPixels",
   "license": "MIT",
   "category": "Scenes and weather",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
+ },
+ {
+  "id": "cozy-record-player",
+  "title": "Record Player",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Music visualizers",
   "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals"
  },
  {
@@ -702,6 +726,78 @@
   "license": "GPL-3.0",
   "category": "Patterns and effects",
   "source": "https://github.com/haxelcaribou/Lines-Wallpaper"
+ },
+ {
+  "id": "rocksdanister-media-parallax",
+  "title": "Media Parallax",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper"
+ },
+ {
+  "id": "rocksdanister-ferrari-458",
+  "title": "Ferrari 458",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper"
+ },
+ {
+  "id": "rocksdanister-simple-visualizer",
+  "title": "Simple Visualizer",
+  "author": "Dabjulmaros",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper"
+ },
+ {
+  "id": "rocksdanister-music-tunnel",
+  "title": "Music Tunnel",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper"
+ },
+ {
+  "id": "alexberkowitz-album-art",
+  "title": "Album Art",
+  "author": "Alex Berkowitz",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/alexberkowitz/lively-album-art"
+ },
+ {
+  "id": "brkee-gradient-ribbons",
+  "title": "Gradient Ribbons",
+  "author": "Berk Ege (brkee)",
+  "license": "FUL-BYSA 1.0",
+  "category": "Music visualizers",
+  "source": "https://github.com/brkeejp/lively-gradient-ribbons"
+ },
+ {
+  "id": "sans-script-am-visualizer",
+  "title": "AM Visualizer",
+  "author": "Alexandre Santos",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/sans-script/AM-Audio-Visualizer"
+ },
+ {
+  "id": "rocksdanister-simple-system-3d",
+  "title": "Simple System 3D",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/rocksdanister/system-stats-wallpaper"
+ },
+ {
+  "id": "robotism-fluids-clock",
+  "title": "Fluids Clock",
+  "author": "Robotism",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/robotism/lively-wallpaper-fluid-clock"
  },
  {
   "id": "vanta-birds",
