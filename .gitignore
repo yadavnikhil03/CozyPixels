@@ -26,3 +26,16 @@ desktop/tauri-release.key.pub
 .DS_Store
 Thumbs.db
 .agents/
+
+# Local research, notes, and generated reports (do not push)
+research/
+pr-body.md
+GRAPH_REPORT.md
+NATIVE_VIDEO_ENGINE_RESEARCH.md
+*_REPORT.md
+*_AUDIT.md
+*_ANALYSIS.md
+*_ARCHITECTURE.md
+*_DESIGN_SYSTEM.md
+*_ASSET_LICENSES.md
+*_KNOWN_LIMITATIONS.md

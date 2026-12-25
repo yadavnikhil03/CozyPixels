@@ -53,6 +53,9 @@
   "bundle": {
     "active": true,
     "createUpdaterArtifacts": true,
+    "resources": [
+      "WebView2Loader.dll"
+    ],
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -62,6 +65,7 @@
     ],
     "windows": {
       "nsis": {
+        "compression": "lzma",
         "installerHooks": "./windows/hooks.nsh"
       }
     }
