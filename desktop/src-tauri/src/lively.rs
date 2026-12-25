@@ -74,7 +74,7 @@ fn is_sound(id: &str, package: &Package) -> bool {
         && !imported::is_id(id)
         && package.files.iter().any(|f| f.path == package.entry)
         && package.files.iter().all(|f| plain(&f.path) && f.sha256.len() == 64)
-        && package.base.as_deref().is_none_or(pinned)
+        && package.base.as_deref().map_or(true, pinned)
 }
 
 #[derive(Default, Deserialize, Serialize)]

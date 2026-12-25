@@ -50,7 +50,7 @@ pub struct Spectrum {
 
 impl Spectrum {
     pub fn new(rate: u32) -> Self {
-        Self { rate: rate as f32, samples: std::iter::repeat_n(0.0, SIZE).collect(), levels: [0.0; BANDS] }
+        Self { rate: rate as f32, samples: std::iter::repeat(0.0).take(SIZE).collect(), levels: [0.0; BANDS] }
     }
 
     pub fn push(&mut self, sample: f32) {
