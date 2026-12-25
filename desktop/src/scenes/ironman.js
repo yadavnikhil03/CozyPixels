@@ -180,7 +180,8 @@ export function ironman(width, height) {
     const [left, top, w, h] = ART;
     ctx.save();
     ctx.translate(cx, cy + 6 * size);
-    ctx.scale(size, size);
+    // The render is a little too narrow for the helmet in the films.
+    ctx.scale(size * 1.07, size * 0.93);
     // The shell closes from both sides. Each half keeps its own lighting, so nothing is mirrored.
     for (const side of [-1, 1]) {
       const half = SHELL_ART.naturalWidth / 2;

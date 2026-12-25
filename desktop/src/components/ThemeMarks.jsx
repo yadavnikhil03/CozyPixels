@@ -34,9 +34,11 @@ export function SpiderMark({ size = 34 }) {
 
 export function IronMark({ size = 40 }) {
   return (
-    <svg className="mark" width={size} height={size} viewBox="-240 -330 480 656" aria-hidden="true">
-      <image href={ironUrl} x="-240" y="-330" width="480" height="656" />
-      {both(<path className="mark__eye mark__eye--arc" fill="#eafcff" d="M40-26 56-35 137-60 142-50 131-28 112-16 63-11z" />)}
+    <svg className="mark" width={size} height={size} viewBox="-257 -307 514 610" aria-hidden="true">
+      <g transform="scale(1.07 0.93)">
+        <image href={ironUrl} x="-240" y="-330" width="480" height="656" />
+        {both(<path className="mark__eye mark__eye--arc" fill="#eafcff" d="M40-26 56-35 137-60 142-50 131-28 112-16 63-11z" />)}
+      </g>
     </svg>
   );
 }
