@@ -17,6 +17,7 @@ const path = require('node:path');
 
 const LIVELY = path.join(__dirname, '../desktop/lively');
 const WEBSITE = path.join(__dirname, '../frontend');
+const EXTENSION = path.join(__dirname, '../extension/live');
 const ORIGINALS = path.join(LIVELY, 'originals');
 const OURS = 'https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals';
 const NPM = { three: 'three@0.134.0/build/three.min.js', p5: 'p5@1.1.9/lib/p5.min.js', vanta: 'vanta@0.5.24/dist' };
@@ -114,6 +115,23 @@ function originals() {
       return { id: `cozy-${path.parse(file).name}`, title: about.title, author: 'CozyPixels', license: 'MIT', category: about.category, source: OURS, reacts: reactsTo(page), settings: ownSettings(settings), entry: 'index.html', files: [inline(page)] };
     });
 }
+/**
+ * The same scenes for new tabs. Extension pages may not contain scripts, so each gets its own
+ * file, next to the bridge that passes on settings, the mouse and sound.
+ */
+function extensionFiles(wallpapers) {
+  const files = new Map([['bridge.js', read('bridge.js').replaceAll('\r\n', '\n')]]);
+  const scenes = [];
+  for (const { id, title, reacts, settings, files: [page] } of wallpapers) {
+    const scripts = [...page.text.matchAll(/<script>\n?([\s\S]*?)<\/script>/g)];
+    if (scripts.length !== 1) throw new Error(`${id} should have one script`);
+    files.set(`${id}.js`, scripts[0][1]);
+    files.set(`${id}.html`, page.text.replace(scripts[0][0], () => `<script src="${id}.js"></script>`).replace('</title>', '</title>\n<script src="bridge.js"></script>'));
+    scenes.push({ id, title, reacts, settings });
+  }
+  files.set('scenes.js', `// Written by backend/lively.js\nconst SCENES = ${JSON.stringify(scenes, null, 1)};\n`);
+  return files;
+}
 const inline = (text) => ({ path: 'index.html', size: Buffer.byteLength(text), sha256: sha256(text), text });
 
 const downloads = new Map();
@@ -171,6 +189,11 @@ async function main([root, screenshots]) {
   fs.writeFileSync(path.join(LIVELY, 'files.json'), `${JSON.stringify(packages)}\n`);
   if (screenshots) await pictures(wallpapers, screenshots);
 
+  fs.mkdirSync(EXTENSION, { recursive: true });
+  const ours = originals();
+  for (const [name, text] of extensionFiles(ours)) fs.writeFileSync(path.join(EXTENSION, name), text);
+  for (const { id } of ours) fs.copyFileSync(path.join(WEBSITE, 'public/live', `${id}.webp`), path.join(EXTENSION, `${id}.webp`));
+
   // The website runs our own scenes and shows a picture of the others.
   fs.mkdirSync(path.join(WEBSITE, 'public/live'), { recursive: true });
   for (const { id, base, files } of wallpapers) if (!base && files.length === 1) fs.writeFileSync(path.join(WEBSITE, 'public/live', `${id}.html`), files[0].text);
@@ -200,4 +223,4 @@ async function main([root, screenshots]) {
 }
 
 if (require.main === module) main(process.argv.slice(2));
-module.exports = { label, originals };
+module.exports = { label, originals, extensionFiles };

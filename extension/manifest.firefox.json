@@ -1,13 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Cozy Engine",
-  "version": "1.3.7",
-  "description": "Your serene digital sanctuary in every new tab.",
-  "permissions": ["storage", "alarms", "history", "tabs", "favicon", "unlimitedStorage"],
+  "version": "1.4.0",
+  "description": "Live pixel scenes and hand-picked wallpapers in every new tab, with a clock, quiet sounds and a focus timer.",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "alarms",
+    "search"
+  ],
+  "optional_permissions": [
+    "history"
+  ],
   "host_permissions": [
     "https://cozy-pixels.vercel.app/*",
-    "https://cdn.jsdelivr.net/*",
-    "http://localhost:3001/*"
+    "https://cdn.jsdelivr.net/*"
   ],
   "chrome_url_overrides": {
     "newtab": "newtab.html"
@@ -28,12 +35,20 @@
     "128": "icons/icon128.png"
   },
   "background": {
-    "scripts": ["background.js"]
+    "scripts": [
+      "idb.js",
+      "background.js"
+    ]
   },
   "browser_specific_settings": {
     "gecko": {
       "id": "cozy-engine@cozypixels.eu.org",
-      "strict_min_version": "109.0"
+      "strict_min_version": "121.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
     }
   }
 }

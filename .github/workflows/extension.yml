@@ -20,20 +20,23 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Zip extension directory
+      - name: Zip the extension for Chrome and Firefox
         run: |
           cd extension
-          zip -r ../cozy-engine.zip .
+          zip -r ../cozy-engine.zip . -x manifest.firefox.json
+          mv manifest.firefox.json manifest.json
+          zip -r ../cozy-engine-firefox.zip .
           cd ..
+          git checkout -- extension
 
       - name: Move zip to frontend/public
         run: |
           mkdir -p frontend/public
-          mv cozy-engine.zip frontend/public/cozy-engine.zip
+          mv cozy-engine.zip cozy-engine-firefox.zip frontend/public/
 
       - name: Commit and push changes
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add frontend/public/cozy-engine.zip
+          git add frontend/public/cozy-engine.zip frontend/public/cozy-engine-firefox.zip
           git diff-index --quiet HEAD || (git commit -m "chore: auto-build extension zip [skip ci]" && git push)
