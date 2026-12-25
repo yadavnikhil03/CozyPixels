@@ -8,6 +8,7 @@ import './styles/scenes.css';
 import './styles/doomsday.css';
 import './styles/spiderman.css';
 import './styles/ironman.css';
+import './styles/venom.css';
 import { PixelLoader } from './components/Brand.jsx';
 import { AddWallpaperDialog, CommunityBar } from './components/Community.jsx';
 import { ConfirmDialog, UpdateDialog } from './components/Dialog.jsx';
@@ -34,6 +35,7 @@ import { filterCommunity, IMPORTED, isImported, kindsIn } from './lib/lively.js'
 import { errorText, invoke, isTauri, subscribe } from './lib/tauri.js';
 import { ClickEffects } from './scenes/ClickEffects.jsx';
 import { hasScene, ThemeScene } from './scenes/ThemeScene.jsx';
+import { VenomThemeTransition } from './components/VenomThemeTransition.jsx';
 
 const PAGE = 48;
 const EVERYTHING = { kind: null, only: '', sort: 'picked' };
@@ -83,6 +85,8 @@ export default function App() {
   const [introDone, setIntroDone] = useState(false);
   const scroller = useRef(null);
   const searchInput = useRef(null);
+  const venomRef = useRef(null);
+  const [venomEyes, setVenomEyes] = useState(false);
 
   const favorites = useMemo(() => new Set(favoriteList), [favoriteList]);
   const lively = useMemo(() => [...imported, ...community], [imported, community]);
@@ -112,6 +116,17 @@ export default function App() {
 
   const changeTheme = (next) => {
     if (next === theme || scene) return;
+    // Play braided WebGL2 symbiote tendrils + white curved eyes flash for Venom.
+    if (next === 'venom' && animations && venomRef.current) {
+      setVenomEyes(true);
+      venomRef.current.trigger(
+        'venom',
+        { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 },
+        () => setTheme('venom'),
+        () => setVenomEyes(false),
+      );
+      return;
+    }
     // The theme with a scene plays it, whether you are entering or leaving it.
     const kind = [next, theme].find(hasScene);
     if (kind && animations) setScene({ kind, next });
@@ -505,7 +520,24 @@ export default function App() {
         <AnimatePresence>
           {(loading || !introDone) && !hasScene(theme) && !scene && <Splash key="splash" />}
         </AnimatePresence>
-        {animations && hasScene(theme) && <ClickEffects theme={theme} />}
+        {animations && (hasScene(theme) || theme === 'venom') && <ClickEffects theme={theme} />}
+        <VenomThemeTransition ref={venomRef} />
+        {venomEyes && (
+          <div className="venom-eyes-flash" aria-hidden="true">
+            <svg viewBox="0 0 1000 600" fill="none">
+              <path
+                d="M150,210 C255,212 375,260 448,370 C362,380 248,342 185,274 Z"
+                fill="#f8fafc"
+                filter="drop-shadow(0 0 18px rgba(255,255,255,0.65))"
+              />
+              <path
+                d="M850,210 C745,212 625,260 552,370 C638,380 752,342 815,274 Z"
+                fill="#f8fafc"
+                filter="drop-shadow(0 0 18px rgba(255,255,255,0.65))"
+              />
+            </svg>
+          </div>
+        )}
         {scene && (
           <ThemeScene
             {...scene}

@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.9.1] - 2026-12-25
+
+### Added
+
+- **Venom** theme with a slimmed procedural WebGL2 tendril face transition, glossy obsidian styling, sidebar `VenomMark`, and symbiote click effect.
+- Safe theme validation fallback in `useTheme.js` for unknown saved theme values.
+- Bundled `WebView2Loader.dll` on Windows builds via `tauri.windows.conf.json`.
+
+### Changed
+
+- Optimized Rust release profile (`opt-level = "z"`, full LTO, `codegen-units = 1`, `panic = "abort"`, `strip = true`) and NSIS `lzma` compression for significantly smaller installers and executables.
+
 ## [1.9.0] - 2026-12-25
 
 ### Added
