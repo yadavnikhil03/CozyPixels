@@ -7,8 +7,8 @@
  * fixed commit; this records which files to fetch and their checksums, so the app only ever runs
  * exactly what was reviewed. Our own (`originals/`) are small pages that ship with the app.
  *
- * Everything listed was tried in the app's sandbox, without sound, system data or internet
- * access, and has a license that allows sharing.
+ * Everything listed was tried in the app's sandbox, without internet access, and has a license
+ * that allows sharing. Those that react to music, the current song or system load say so.
  */
 const { execFileSync } = require('node:child_process');
 const crypto = require('node:crypto');
@@ -71,7 +71,14 @@ function fromRepository(source, root, { parse, readSettings }) {
   const kept = [...files]
     .filter(([name]) => !NOT_NEEDED.test(name) && name !== info.Preview && !(skip && new RegExp(skip).test(name)))
     .map(([name, data]) => ({ path: name, size: data.length, sha256: sha256(data) }));
-  return { id, ...about, settings: readSettings(json('livelyproperties.json'), names, label), entry: entry ?? info.FileName, base: `${repo}@${commit}${dir ? `/${dir}` : ''}`, files: kept };
+  const text = [...files].filter(([name]) => /\.(html?|m?js)$/i.test(name)).map(([, data]) => data.toString('utf8')).join('\n');
+  return { id, ...about, reacts: reactsTo(text), settings: readSettings(json('livelyproperties.json'), names, label), entry: entry ?? info.FileName, base: `${repo}@${commit}${dir ? `/${dir}` : ''}`, files: kept };
+}
+
+/** Which of Lively's live data a page has a function for, by the names the app uses. */
+function reactsTo(text) {
+  const feeds = { audio: 'livelyAudioListener', track: 'livelyCurrentTrack', system: 'livelySystemInformation' };
+  return Object.keys(feeds).filter((feed) => new RegExp(`(function\\s+|window\\.|\\b)${feeds[feed]}\\s*(\\(|=[^=])`).test(text));
 }
 
 /** `name: [label, value, min, max]` as used in `originals/`. */
@@ -82,6 +89,7 @@ const ownSettings = (settings) =>
     if (typeof value === 'boolean') return { ...base, type: 'checkbox' };
     return { ...base, type: 'slider', min, max, step: Number.isInteger(value) && Number.isInteger(min) && max - min > 3 ? 1 : 0.05 };
   });
+const TEMPLATES = ['shader.html', 'vanta.html'];
 const SPEED = { speed: ['Speed', 1, 0, 3] };
 const fill = (template, values) => Object.entries(values).reduce((text, [key, value]) => text.replace(`%${key}%`, () => value), template);
 const defaults = (settings) => JSON.stringify(Object.fromEntries(Object.entries(settings).map(([name, [, value]]) => [name, value])));
@@ -90,7 +98,7 @@ const defaults = (settings) => JSON.stringify(Object.fromEntries(Object.entries(
 function originals() {
   return fs
     .readdirSync(ORIGINALS)
-    .filter((f) => f.endsWith('.frag') || f === 'pixel-town.html')
+    .filter((f) => f.endsWith('.frag') || (f.endsWith('.html') && !TEMPLATES.includes(f)))
     .map((file) => {
       const source = read(`originals/${file}`).replaceAll('\r\n', '\n');
       const about = JSON.parse(source.match(/(?:\/\/|<!--) (\{.*\})/)[1]);
@@ -103,7 +111,7 @@ function originals() {
             UNIFORMS: Object.entries(about.settings).map(([name, [, value]]) => `uniform ${typeof value === 'string' ? 'vec3' : 'float'} ${name};`).join('\n'),
             SHADER: source.slice(source.indexOf('\n') + 1),
           });
-      return { id: `cozy-${path.parse(file).name}`, title: about.title, author: 'CozyPixels', license: 'MIT', category: about.category, source: OURS, settings: ownSettings(settings), entry: 'index.html', files: [inline(page)] };
+      return { id: `cozy-${path.parse(file).name}`, title: about.title, author: 'CozyPixels', license: 'MIT', category: about.category, source: OURS, reacts: reactsTo(page), settings: ownSettings(settings), entry: 'index.html', files: [inline(page)] };
     });
 }
 const inline = (text) => ({ path: 'index.html', size: Buffer.byteLength(text), sha256: sha256(text), text });
@@ -137,6 +145,8 @@ async function pictures(wallpapers, screenshots) {
   const sharp = require('sharp');
   fs.mkdirSync(path.join(WEBSITE, 'public/live'), { recursive: true });
   for (const { id } of wallpapers) {
+    // Pictures of the others stay as they are.
+    if (!fs.existsSync(path.join(screenshots, `${id}.png`))) continue;
     const picture = sharp(path.join(screenshots, `${id}.png`));
     await picture.clone().resize(640, 400).webp({ quality: 78 }).toFile(path.join(LIVELY, 'thumbs', `${id}.webp`));
     await picture.clone().resize(480, 300).webp({ quality: 72 }).toFile(path.join(WEBSITE, 'public/live', `${id}.webp`));
@@ -154,8 +164,8 @@ async function main([root, screenshots]) {
     if (!files.some((f) => f.path === entry)) throw new Error(`${id} has no page ${entry}`);
     packages[id] = { version: sha256(JSON.stringify([entry, files])).slice(0, 16), base, entry, files };
   }
-  const catalog = wallpapers.map(({ id, title, author, license, category, source, files, settings }) => ({
-    id, title, author, license, category, source, size: files.reduce((sum, f) => sum + f.size, 0), settings,
+  const catalog = wallpapers.map(({ id, title, author, license, category, source, reacts, files, settings }) => ({
+    id, title, author, license, category, source, size: files.reduce((sum, f) => sum + f.size, 0), ...(reacts?.length ? { reacts } : {}), settings,
   }));
   fs.writeFileSync(path.join(LIVELY, 'catalog.json'), `${JSON.stringify(catalog, null, 1)}\n`);
   fs.writeFileSync(path.join(LIVELY, 'files.json'), `${JSON.stringify(packages)}\n`);

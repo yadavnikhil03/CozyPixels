@@ -284,6 +284,85 @@
   ]
  },
  {
+  "id": "cozy-pixel-greenhouse",
+  "title": "Pixel Greenhouse",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 6386,
+  "reacts": [
+   "system"
+  ],
+  "settings": [
+   {
+    "name": "glass",
+    "label": "Evening color",
+    "value": "#2f4a5c",
+    "type": "color"
+   },
+   {
+    "name": "labels",
+    "label": "Show the numbers",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-pixel-signal",
+  "title": "Pixel Signal",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 5646,
+  "reacts": [
+   "audio"
+  ],
+  "settings": [
+   {
+    "name": "strength",
+    "label": "Strength",
+    "value": 1,
+    "type": "slider",
+    "min": 0.3,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "scheme",
+    "label": "Night color",
+    "value": "#2a2559",
+    "type": "color"
+   },
+   {
+    "name": "lights",
+    "label": "Window color",
+    "value": "#ffc45e",
+    "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
   "id": "cozy-pixel-town",
   "title": "Pixel Town",
   "author": "CozyPixels",
@@ -353,6 +432,42 @@
     "label": "Signs",
     "value": "#4aa8ff",
     "type": "color"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 3,
+    "step": 0.05
+   }
+  ]
+ },
+ {
+  "id": "cozy-record-player",
+  "title": "Record Player",
+  "author": "CozyPixels",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/yadavnikhil03/CozyPixels/tree/main/desktop/lively/originals",
+  "size": 6703,
+  "reacts": [
+   "audio",
+   "track"
+  ],
+  "settings": [
+   {
+    "name": "wood",
+    "label": "Table color",
+    "value": "#6b3f2a",
+    "type": "color"
+   },
+   {
+    "name": "clock",
+    "label": "Show the time",
+    "value": true,
+    "type": "checkbox"
    },
    {
     "name": "speed",
@@ -1458,6 +1573,9 @@
   "category": "Clocks and dashboards",
   "source": "https://github.com/SukunDev/white-oak",
   "size": 2211076,
+  "reacts": [
+   "system"
+  ],
   "settings": []
  },
  {
@@ -2310,6 +2428,9 @@
   "category": "Clocks and dashboards",
   "source": "https://github.com/ProjectSoft-STUDIONIONS/clock-lively-wallpaper/releases/tag/1.0.4",
   "size": 7673767,
+  "reacts": [
+   "track"
+  ],
   "settings": [
    {
     "name": "transX",
@@ -3031,6 +3152,9 @@
   "category": "Music visualizers",
   "source": "https://github.com/meokisama/Lively-Wallpaper/tree/master/Fluids%20v2",
   "size": 448516,
+  "reacts": [
+   "audio"
+  ],
   "settings": [
    {
     "name": "audioReact",
@@ -6347,6 +6471,851 @@
   "source": "https://github.com/haxelcaribou/Lines-Wallpaper",
   "size": 131371,
   "settings": []
+ },
+ {
+  "id": "rocksdanister-media-parallax",
+  "title": "Media Parallax",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper",
+  "size": 2256803,
+  "reacts": [
+   "audio",
+   "track"
+  ],
+  "settings": [
+   {
+    "name": "parallaxToggle",
+    "label": "Parallax",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "verticalScale",
+    "label": "Amplitude",
+    "value": 8,
+    "type": "slider",
+    "min": 0,
+    "max": 50,
+    "step": 0.1
+   },
+   {
+    "name": "dotScale",
+    "label": "Dot size",
+    "value": 0.5,
+    "type": "slider",
+    "min": 0,
+    "max": 5,
+    "step": 0.1
+   },
+   {
+    "name": "sortingMode",
+    "label": "Spectrum mode",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Concentrated",
+      "value": 0
+     },
+     {
+      "label": "Center-split",
+      "value": 1
+     },
+     {
+      "label": "Keep original",
+      "value": 2
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "rocksdanister-ferrari-458",
+  "title": "Ferrari 458",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper",
+  "size": 6372607,
+  "reacts": [
+   "audio"
+  ],
+  "settings": [
+   {
+    "name": "bodyColor",
+    "label": "Body",
+    "value": "#ff0000",
+    "type": "color"
+   },
+   {
+    "name": "datailColor",
+    "label": "Detail",
+    "value": "#ffffff",
+    "type": "color"
+   },
+   {
+    "name": "floorColor",
+    "label": "Floor",
+    "value": "#333333",
+    "type": "color"
+   },
+   {
+    "name": "cameraConfig",
+    "label": "Camera",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Fixed",
+      "value": 0
+     },
+     {
+      "label": "Rotate",
+      "value": 1
+     },
+     {
+      "label": "Free",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "30fps",
+    "label": "30 FPS",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "rocksdanister-simple-visualizer",
+  "title": "Simple Visualizer",
+  "author": "Dabjulmaros",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper",
+  "size": 12195,
+  "reacts": [
+   "audio"
+  ],
+  "settings": [
+   {
+    "name": "lineColor",
+    "label": "Lines",
+    "value": "#FF0000",
+    "type": "color"
+   },
+   {
+    "name": "backgroundColor",
+    "label": "Background",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "square",
+    "label": "Square",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "rocksdanister-music-tunnel",
+  "title": "Music Tunnel",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/rocksdanister/audio-visualizer-wallpaper",
+  "size": 1456693,
+  "reacts": [
+   "track"
+  ],
+  "settings": [
+   {
+    "name": "isSquare",
+    "label": "Square",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "speed",
+    "label": "Speed",
+    "value": 0.1,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "colorRadius",
+    "label": "Album Backdrop",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 2,
+    "step": 0.01
+   },
+   {
+    "name": "blurIntensity",
+    "label": "Blur",
+    "value": 5,
+    "type": "slider",
+    "min": 0,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "parallaxIntensity",
+    "label": "Parallax",
+    "value": 1,
+    "type": "slider",
+    "min": 0,
+    "max": 5,
+    "step": 1
+   },
+   {
+    "name": "displayScaling",
+    "label": "Scaling",
+    "value": 1,
+    "type": "slider",
+    "min": 0.1,
+    "max": 1,
+    "step": 0.01
+   },
+   {
+    "name": "fpsLock",
+    "label": "30FPS Lock",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "alexberkowitz-album-art",
+  "title": "Album Art",
+  "author": "Alex Berkowitz",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/alexberkowitz/lively-album-art",
+  "size": 1263845,
+  "reacts": [
+   "track"
+  ],
+  "settings": [
+   {
+    "name": "showAlbumArt",
+    "label": "Show Centered Album Art",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "albumSize",
+    "label": "Album Size",
+    "value": 60,
+    "type": "slider",
+    "min": 5,
+    "max": 100,
+    "step": 5
+   },
+   {
+    "name": "albumCornerRadius",
+    "label": "Album Corner Radius",
+    "value": 20,
+    "type": "slider",
+    "min": 0,
+    "max": 512,
+    "step": 1
+   },
+   {
+    "name": "showTrackName",
+    "label": "Show Track Name",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showArtistName",
+    "label": "Show Artist Name",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "trackInfoAlignment",
+    "label": "Track Info Alignment",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Centered",
+      "value": 0
+     },
+     {
+      "label": "Left",
+      "value": 1
+     },
+     {
+      "label": "Right",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "trackInfoFont",
+    "label": "Track Info Font",
+    "value": "Segoe UI",
+    "type": "textbox"
+   },
+   {
+    "name": "trackInfoSize",
+    "label": "Track Info Size",
+    "value": 1.5,
+    "type": "slider",
+    "min": 1,
+    "max": 10,
+    "step": 0.25
+   },
+   {
+    "name": "trackInfoBrightness",
+    "label": "Track Info Brightness",
+    "value": 0.7,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.1
+   },
+   {
+    "name": "bgImage",
+    "label": "Background Image",
+    "value": "backgrounds/jupiter.jpg",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "jupiter.jpg",
+      "value": "backgrounds/jupiter.jpg"
+     },
+     {
+      "label": "nebula.jpg",
+      "value": "backgrounds/nebula.jpg"
+     }
+    ]
+   },
+   {
+    "name": "dimBackgroundWhilePlaying",
+    "label": "Dim Background While Playing",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "blurBackgroundWhilePlaying",
+    "label": "Blur Background While Playing",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showAlbumArtBg",
+    "label": "Show Album Art Background While Playing",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "bgBrightness",
+    "label": "Background Brightness",
+    "value": 0.4,
+    "type": "slider",
+    "min": 0,
+    "max": 1,
+    "step": 0.1
+   },
+   {
+    "name": "bgBlur",
+    "label": "Background Blur",
+    "value": 20,
+    "type": "slider",
+    "min": 0,
+    "max": 50,
+    "step": 5
+   }
+  ]
+ },
+ {
+  "id": "brkee-gradient-ribbons",
+  "title": "Gradient Ribbons",
+  "author": "Berk Ege (brkee)",
+  "license": "FUL-BYSA 1.0",
+  "category": "Music visualizers",
+  "source": "https://github.com/brkeejp/lively-gradient-ribbons",
+  "size": 37071,
+  "reacts": [
+   "audio",
+   "track"
+  ],
+  "settings": [
+   {
+    "name": "backgroundColor",
+    "label": "Background Color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "ribbonsCount",
+    "label": "Ribbons Count",
+    "value": 6,
+    "type": "slider",
+    "min": 0,
+    "max": 30,
+    "step": 1
+   },
+   {
+    "name": "ribbonsDiversity",
+    "label": "Ribbons Diversity",
+    "value": 1.2,
+    "type": "slider",
+    "min": 0,
+    "max": 2,
+    "step": 0.05
+   },
+   {
+    "name": "showCenter",
+    "label": "Display information center",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showClock",
+    "label": "Display clock widget",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "clockType",
+    "label": "Type",
+    "value": 1,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Date & Clock with seconds",
+      "value": 0
+     },
+     {
+      "label": "Date & Clock",
+      "value": 1
+     },
+     {
+      "label": "Clock",
+      "value": 2
+     }
+    ]
+   },
+   {
+    "name": "animateSeconds",
+    "label": "Animate colon for seconds",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showWeather",
+    "label": "Display weather widget",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "weatherIcon",
+    "label": "Display weather icon",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "showMedia",
+    "label": "Display media widget",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "mediaCover",
+    "label": "Display media cover",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "mediaTextSlide",
+    "label": "Slide long texts",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "mediaTextSlideDuration",
+    "label": "Text Slide Duration",
+    "value": 12,
+    "type": "slider",
+    "min": 0,
+    "max": 30,
+    "step": 0.5
+   },
+   {
+    "name": "weatherApiKey",
+    "label": "OpenWeather API Key",
+    "value": "",
+    "type": "textbox"
+   }
+  ]
+ },
+ {
+  "id": "sans-script-am-visualizer",
+  "title": "AM Visualizer",
+  "author": "Alexandre Santos",
+  "license": "MIT",
+  "category": "Music visualizers",
+  "source": "https://github.com/sans-script/AM-Audio-Visualizer",
+  "size": 167588,
+  "reacts": [
+   "audio"
+  ],
+  "settings": []
+ },
+ {
+  "id": "rocksdanister-simple-system-3d",
+  "title": "Simple System 3D",
+  "author": "Rocksdanister",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/rocksdanister/system-stats-wallpaper",
+  "size": 25942740,
+  "reacts": [
+   "audio",
+   "track",
+   "system"
+  ],
+  "settings": [
+   {
+    "name": "xAngleCamera",
+    "label": "Vertical",
+    "value": -5,
+    "type": "slider",
+    "min": -30,
+    "max": 30,
+    "step": 1
+   },
+   {
+    "name": "yAngleCamera",
+    "label": "Horizontal",
+    "value": 20,
+    "type": "slider",
+    "min": -60,
+    "max": 60,
+    "step": 1
+   },
+   {
+    "name": "zoomCamera",
+    "label": "Zoom",
+    "value": 0,
+    "type": "slider",
+    "min": -10,
+    "max": 10,
+    "step": 0.1
+   },
+   {
+    "name": "userColor",
+    "label": "Color",
+    "value": "#FF0000",
+    "type": "color"
+   },
+   {
+    "name": "cycleRGB",
+    "label": "Rainbow",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "audioRGB",
+    "label": "Audio",
+    "value": true,
+    "type": "checkbox"
+   }
+  ]
+ },
+ {
+  "id": "robotism-fluids-clock",
+  "title": "Fluids Clock",
+  "author": "Robotism",
+  "license": "MIT",
+  "category": "Clocks and dashboards",
+  "source": "https://github.com/robotism/lively-wallpaper-fluid-clock",
+  "size": 31472791,
+  "reacts": [
+   "audio"
+  ],
+  "settings": [
+   {
+    "name": "audioReact",
+    "label": "Visualiser",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "randomSplats",
+    "label": "Random Splats",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "quality",
+    "label": "Quality",
+    "value": 0,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "High",
+      "value": 0
+     },
+     {
+      "label": "Medium",
+      "value": 1
+     },
+     {
+      "label": "Low",
+      "value": 2
+     },
+     {
+      "label": "Very Low",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "simResolution",
+    "label": "Sim Resolution",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "32",
+      "value": 0
+     },
+     {
+      "label": "64",
+      "value": 1
+     },
+     {
+      "label": "128",
+      "value": 2
+     },
+     {
+      "label": "256",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "colorLeft",
+    "label": "Left",
+    "value": "#FF0000",
+    "type": "color"
+   },
+   {
+    "name": "colorRight",
+    "label": "Right",
+    "value": "#FFFF00",
+    "type": "color"
+   },
+   {
+    "name": "customColor",
+    "label": "Enable",
+    "value": false,
+    "type": "checkbox"
+   },
+   {
+    "name": "densityDiffusion",
+    "label": "Density Diffusion",
+    "value": 10,
+    "type": "slider",
+    "min": 0,
+    "max": 40,
+    "step": 1
+   },
+   {
+    "name": "velocityDiffusion",
+    "label": "Velocity Diffusion",
+    "value": 100,
+    "type": "slider",
+    "min": 0,
+    "max": 400,
+    "step": 1
+   },
+   {
+    "name": "pressure",
+    "label": "Pressure",
+    "value": 10,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "vorticity",
+    "label": "Vorticity",
+    "value": 20,
+    "type": "slider",
+    "min": 0,
+    "max": 50,
+    "step": 1
+   },
+   {
+    "name": "splatRadius",
+    "label": "Splat Radius",
+    "value": 20,
+    "type": "slider",
+    "min": 1,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "shading",
+    "label": "Shading",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "colorful",
+    "label": "Colorful",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "bloomEnable",
+    "label": "Bloom",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "bloomIntensity",
+    "label": "Bloom Intensity",
+    "value": 15,
+    "type": "slider",
+    "min": 10,
+    "max": 200,
+    "step": 1
+   },
+   {
+    "name": "bloomThreshold",
+    "label": "Bloom Threshold",
+    "value": 75,
+    "type": "slider",
+    "min": 0,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "sunRaysEnable",
+    "label": "Sunrays",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "sunRaysWeight",
+    "label": "Sunray Weight",
+    "value": 40,
+    "type": "slider",
+    "min": 30,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "backgroundColor",
+    "label": "Color",
+    "value": "#000000",
+    "type": "color"
+   },
+   {
+    "name": "backgroundSrc",
+    "label": "Image/WebM Video",
+    "value": "wallpapers/pexels-neosiam-601798.jpg",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "1488910834157.webm",
+      "value": "wallpapers/1488910834157.webm"
+     },
+     {
+      "label": "20240305051953170958719341231.jpg",
+      "value": "wallpapers/20240305051953170958719341231.jpg"
+     },
+     {
+      "label": "20241024000445172969948570536.png",
+      "value": "wallpapers/20241024000445172969948570536.png"
+     },
+     {
+      "label": "20241024043418172971565810210.jpg",
+      "value": "wallpapers/20241024043418172971565810210.jpg"
+     },
+     {
+      "label": "black.png",
+      "value": "wallpapers/black.png"
+     },
+     {
+      "label": "mountain-surrounded-with-fog-1772973.jpg",
+      "value": "wallpapers/mountain-surrounded-with-fog-1772973.jpg"
+     }
+    ]
+   },
+   {
+    "name": "backgroundFit",
+    "label": "Choose a Fit",
+    "value": 2,
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "Contain",
+      "value": 0
+     },
+     {
+      "label": "Cover",
+      "value": 1
+     },
+     {
+      "label": "Fill",
+      "value": 2
+     },
+     {
+      "label": "None",
+      "value": 3
+     }
+    ]
+   },
+   {
+    "name": "backgroundEnabled",
+    "label": "BG Enable",
+    "value": true,
+    "type": "checkbox"
+   },
+   {
+    "name": "overlaySrc",
+    "label": "Image",
+    "value": "overlays/icon-lively-300.png",
+    "type": "dropdown",
+    "options": [
+     {
+      "label": "icon-lively-300.png",
+      "value": "overlays/icon-lively-300.png"
+     }
+    ]
+   },
+   {
+    "name": "overlaySize",
+    "label": "Size",
+    "value": 25,
+    "type": "slider",
+    "min": 5,
+    "max": 100,
+    "step": 1
+   },
+   {
+    "name": "overlayEnabled",
+    "label": "Enable",
+    "value": false,
+    "type": "checkbox"
+   }
+  ]
  },
  {
   "id": "vanta-birds",
