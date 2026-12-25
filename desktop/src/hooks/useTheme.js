@@ -3,7 +3,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke, isTauri } from '../lib/tauri.js';
 import { useStoredState } from './useStoredState.js';
 
-const TITLEBAR = { dark: [16, 18, 31], light: [240, 239, 247], doomsday: [10, 18, 10], spiderman: [110, 8, 18], ironman: [92, 11, 15] };
+const TITLEBAR = { dark: [22, 22, 24], light: [228, 230, 232], doomsday: [10, 18, 10], spiderman: [110, 8, 18], ironman: [92, 11, 15] };
 
 /** The window frame only knows light and dark. */
 const FRAME = { system: null, light: 'light', dark: 'dark', doomsday: 'dark', spiderman: 'dark', ironman: 'dark' };

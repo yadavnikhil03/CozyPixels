@@ -134,9 +134,10 @@ describe('App', () => {
     });
     open.mockResolvedValue('C:\\pond.zip');
     render(<App />);
-    fireEvent.click(await screen.findByText('Lively community'));
-    fireEvent.click(await screen.findByText('Import a zip'));
-    await screen.findByText('Imported Home Pond');
+    fireEvent.click(await screen.findByText('Community'));
+    fireEvent.click(await screen.findByText('Add wallpaper'));
+    fireEvent.click(await screen.findByText('Zip file'));
+    await screen.findByText('Added Home Pond');
     expect(calls('import_lively')).toEqual([{ path: 'C:\\pond.zip' }]);
     // Only the imported ones are left on screen.
     await waitFor(() => expect(screen.queryByLabelText('Preview Northern Lights')).toBeNull());
@@ -150,9 +151,47 @@ describe('App', () => {
     expect(await screen.findByLabelText('Preview Northern Lights')).toBeInTheDocument();
   });
 
+  it('adds a wallpaper from a link', async () => {
+    invoke.mockImplementation(async (command) => (command === 'import_link' ? { added: [], skipped: ['Its page is missing'] } : null));
+    render(<App />);
+    fireEvent.click(await screen.findByText('Community'));
+    fireEvent.click(await screen.findByText('Add wallpaper'));
+    fireEvent.change(await screen.findByLabelText(/^Link to/), { target: { value: 'github.com/ann/pond' } });
+    fireEvent.click(screen.getByText('Add'));
+    expect(await screen.findByText(/Its page is missing/)).toBeInTheDocument();
+    expect(calls('import_link')).toEqual([{ link: 'github.com/ann/pond' }]);
+  });
+
+  it('shows what was added to the community list online and hides what was withdrawn', async () => {
+    const extra = {
+      added: [{ id: 'ann-pond', title: 'New Pond', author: 'Ann', license: 'MIT', category: 'Scenes and weather', source: 'https://github.com/ann/pond', size: 1, settings: [] }],
+      withdrawn: ['rocksdanister-snow'],
+    };
+    invoke.mockImplementation(async (command) => (command === 'community_updates' ? extra : null));
+    render(<App />);
+    fireEvent.click(await screen.findByText('Community'));
+    expect(await screen.findByLabelText('Preview New Pond')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Search wallpapers'), { target: { value: 'rocksdanister' } });
+    await waitFor(() => expect(screen.queryByLabelText('Preview New Pond')).toBeNull());
+    expect(screen.queryByLabelText('Preview Snow')).toBeNull();
+  });
+
+  it('measures sound only for the wallpaper that asks for it', async () => {
+    invoke.mockImplementation(async (command) => (command === 'prepare_lively' ? 'http://lively.localhost/snow/index.html' : null));
+    render(<App />);
+    fireEvent.change(await screen.findByLabelText('Search wallpapers'), { target: { value: 'rocksdanister' } });
+    fireEvent.click(await screen.findByLabelText('Preview Snow'));
+    const frame = await screen.findByTitle('Community wallpaper');
+    const say = (source, value) => fireEvent(window, new MessageEvent('message', { source, data: { type: 'wants', value } }));
+    say(window, ['audio']);
+    expect(calls('live_feeds')).toEqual([]);
+    say(frame.contentWindow, ['audio', 'files']);
+    await waitFor(() => expect(calls('live_feeds')).toEqual([{ feeds: ['audio'] }]));
+  });
+
   it('narrows live wallpapers down by kind', async () => {
     render(<App />);
-    fireEvent.click(await screen.findByText('Lively community'));
+    fireEvent.click(await screen.findByText('Community'));
     fireEvent.click(await screen.findByRole('button', { name: 'Clocks and dashboards' }));
     expect(screen.getByLabelText('Preview Periodic Table')).toBeInTheDocument();
     expect(screen.queryByLabelText('Preview Northern Lights')).toBeNull();

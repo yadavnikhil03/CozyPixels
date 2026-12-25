@@ -1,12 +1,34 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { LuCheck, LuDownload, LuHeart, LuImageOff, LuMonitor, LuPlay, LuTrash2 } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
 import { useThumbnail } from '../hooks/useThumbnail.js';
-import { isImported, isLively } from '../lib/lively.js';
+import { isImported, isLively, REACTS, settingsFor } from '../lib/lively.js';
+import { invoke } from '../lib/tauri.js';
 import { PixelLoader } from './Brand.jsx';
+import { WebWallpaper } from './WebWallpaper.jsx';
+
+const HOVER_MS = 450;
+
+/** The wallpaper itself, small, once you have pointed at its card for a moment. */
+function LivePeek({ wallpaper }) {
+  const [page, setPage] = useState(null);
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    let mounted = true;
+    const timer = setTimeout(() => {
+      invoke('prepare_lively', { source: wallpaper.path }).then((url) => mounted && setPage(url)).catch(() => {});
+    }, HOVER_MS);
+    return () => {
+      mounted = false;
+      clearTimeout(timer);
+    };
+  }, [wallpaper]);
+  if (!page) return null;
+  return <WebWallpaper className="card__peek" data-ready={ready} page={page} settings={settingsFor(wallpaper.path)} still tabIndex={-1} onReady={() => setReady(true)} />;
+}
 
 export const WallpaperCard = React.memo(function WallpaperCard({
-  wallpaper, favorite, setting, selecting, selected, actions,
+  wallpaper, favorite, setting, selecting, selected, downloaded = false, actions,
 }) {
   const [state, setState] = useState('loading');
   const [hovered, setHovered] = useState(false);
@@ -47,6 +69,8 @@ export const WallpaperCard = React.memo(function WallpaperCard({
         <img {...media} alt="" loading="lazy" decoding="async" onLoad={() => setState('ready')} />
       )}
 
+      {hovered && downloaded && !selecting && <LivePeek wallpaper={wallpaper} />}
+
       <button
         className="card__open"
         onClick={() => (selecting ? actions.select(wallpaper) : actions.preview(wallpaper))}
@@ -57,7 +81,15 @@ export const WallpaperCard = React.memo(function WallpaperCard({
       {selecting && <span className="card__check">{selected && <LuCheck size={14} strokeWidth={3} />}</span>}
       {isLive(wallpaper) && !selecting && (
         <span className="card__live">
-          <LuPlay size={10} fill="currentColor" /> Live
+          {wallpaper.isNew ? (
+            'New'
+          ) : wallpaper.reacts?.length ? (
+            REACTS[wallpaper.reacts[0]]
+          ) : isLively(wallpaper) ? null : (
+            <>
+              <LuPlay size={10} fill="currentColor" /> Live
+            </>
+          )}
         </span>
       )}
 

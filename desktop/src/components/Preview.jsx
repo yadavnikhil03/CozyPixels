@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuDownload, LuExternalLink, LuHeart, LuLock, LuMonitor, LuSlidersHorizontal, LuTrash2 } from 'react-icons/lu';
+import { LuArrowLeft, LuChevronLeft, LuChevronRight, LuDownload, LuExternalLink, LuHeart, LuLock, LuPackage, LuHardDriveDownload, LuMonitor, LuSlidersHorizontal, LuTrash2 } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
-import { isImported, isLively, saveSettings, settingsFor } from '../lib/lively.js';
+import { isImported, isLively, REACTS, saveSettings, settingsFor } from '../lib/lively.js';
 import { errorText, invoke, isWindows, subscribe } from '../lib/tauri.js';
 import { useCachedImage } from '../hooks/useCachedImage.js';
 import { useFocusTrap } from '../hooks/useFocusTrap.js';
@@ -15,7 +15,7 @@ const megabytes = (bytes) => (bytes < 1e6 ? 'under 1 MB' : `${Math.round(bytes /
 const credit = ({ author, license }) => [author && `by ${author}`, license].filter(Boolean).join(', ') || 'Imported';
 
 /** Fetches the wallpaper on first use, then runs it. */
-function LivelyStage({ wallpaper, settings }) {
+function LivelyStage({ wallpaper, settings, onPrepared }) {
   const [page, setPage] = useState(null);
   const [progress, setProgress] = useState(0);
   const [error, setError] = useState('');
@@ -24,13 +24,17 @@ function LivelyStage({ wallpaper, settings }) {
     let mounted = true;
     const off = subscribe('lively-progress', (p) => mounted && p.id === wallpaper.id && setProgress(p.progress));
     invoke('prepare_lively', { source: wallpaper.path })
-      .then((url) => mounted && setPage(url))
+      .then((url) => {
+        if (!mounted) return;
+        setPage(url);
+        onPrepared?.();
+      })
       .catch((err) => mounted && setError(errorText(err)));
     return () => {
       mounted = false;
       off();
     };
-  }, [wallpaper]);
+  }, [wallpaper, onPrepared]);
 
   return (
     <>
@@ -77,7 +81,7 @@ function Stage({ wallpaper }) {
 }
 
 /** Fills the window so the wallpaper is seen the way it will look on the desktop. */
-export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious, actions }) {
+export function Preview({ wallpaper, favorite, busy, downloaded, onClose, onNext, onPrevious, actions }) {
   const ref = useFocusTrap(onClose);
   const title = titleOf(wallpaper);
   const lively = isLively(wallpaper);
@@ -112,7 +116,7 @@ export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious
       exit={{ opacity: 0 }}
       transition={{ duration: 0.2 }}
     >
-      {lively ? <LivelyStage key={wallpaper.path} wallpaper={wallpaper} settings={settings} /> : <Stage key={wallpaper.path} wallpaper={wallpaper} />}
+      {lively ? <LivelyStage key={wallpaper.path} wallpaper={wallpaper} settings={settings} onPrepared={actions.prepared} /> : <Stage key={wallpaper.path} wallpaper={wallpaper} />}
 
       <button className="btn btn--glass preview__back" onClick={onClose}>
         <LuArrowLeft size={16} /> Back
@@ -127,11 +131,24 @@ export function Preview({ wallpaper, favorite, busy, onClose, onNext, onPrevious
       <div className="preview__bar">
         <div className="preview__meta">
           <strong>{title}</strong>
-          <span>{lively ? credit(wallpaper) : wallpaper.category}</span>
+          <span>
+            {lively ? credit(wallpaper) : wallpaper.category}
+            {wallpaper.reacts?.length > 0 && `. ${wallpaper.reacts.map((feed) => REACTS[feed]).join(', ')}`}
+          </span>
         </div>
         <button className="icon-btn" aria-pressed={favorite} onClick={() => actions.favorite(wallpaper)} aria-label="Favorite" title="Favorite">
           <LuHeart size={18} fill={favorite ? 'currentColor' : 'none'} />
         </button>
+        {isImported(wallpaper) && (
+          <button className="icon-btn" onClick={() => actions.share(wallpaper)} aria-label="Save as a zip to share" title="Save as a zip to share">
+            <LuPackage size={18} />
+          </button>
+        )}
+        {downloaded && !isImported(wallpaper) && (
+          <button className="icon-btn" onClick={() => actions.removeDownload(wallpaper)} aria-label="Remove the download" title={`Remove the download (${megabytes(wallpaper.size)})`}>
+            <LuHardDriveDownload size={18} />
+          </button>
+        )}
         {isImported(wallpaper) ? (
           <button className="icon-btn" onClick={() => actions.remove(wallpaper)} aria-label="Remove this wallpaper" title="Remove this wallpaper">
             <LuTrash2 size={18} />

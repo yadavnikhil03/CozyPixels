@@ -1,0 +1,39 @@
+name: Suggest a live wallpaper
+description: Share a web wallpaper with everyone who uses CozyPixels
+title: "Wallpaper: "
+labels: [wallpaper]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Where is it?
+      description: A public GitHub repository, or a folder in one. It needs a LivelyInfo.json file.
+      placeholder: https://github.com/you/your-wallpaper
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: License
+      description: Without a license that allows sharing, we can't list it.
+      placeholder: MIT
+    validations:
+      required: true
+  - type: dropdown
+    id: author
+    attributes:
+      label: Did you make it?
+      options:
+        - "Yes, it's mine"
+        - No, but its license allows sharing
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before you send it
+      options:
+        - label: I added it in CozyPixels with "Add wallpaper" and it works there, without internet access
+          required: true
+        - label: The pictures, models, fonts and music in it may be shared too
+          required: true

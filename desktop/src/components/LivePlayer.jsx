@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { livelyFor, loadImported, onSettingsChange, settingsFor } from '../lib/lively.js';
+import { livelyFor, loadImported, mergeCommunity, onSettingsChange, settingsFor } from '../lib/lively.js';
 import { fileUrl, invoke, subscribe } from '../lib/tauri.js';
 import { WebWallpaper } from './WebWallpaper.jsx';
 
@@ -14,17 +14,28 @@ const cursorOn = (screen) => (move) =>
     if (x >= 0 && x <= 1 && y >= 0 && y <= 1) move({ x, y });
   });
 
+/** The same for the mouse buttons. A release is passed on wherever it happens. */
+const pressOn = (screen) => (press) =>
+  subscribe('live-press', ({ x, y, button, down }) => {
+    const at = { x: (x - screen.x) / screen.width, y: (y - screen.y) / screen.height };
+    if (!down || (at.x >= 0 && at.x <= 1 && at.y >= 0 && at.y <= 1)) press({ ...at, button, down });
+  });
+
 function WebLayer({ playing, screen, style, paused, onReady }) {
   const [settings, setSettings] = useState(() => settingsFor(playing.source));
   useEffect(() => {
     const read = () => setSettings(settingsFor(playing.source));
-    // This window doesn't know about imported wallpapers until it asks.
-    if (!livelyFor(playing.source)) loadImported().then(read).catch(console.error);
+    // This window doesn't know about imported and newly added wallpapers until it asks.
+    if (!livelyFor(playing.source)) {
+      loadImported().then(read).catch(console.error);
+      invoke('community_updates', { refresh: false }).then((extra) => extra && mergeCommunity(extra)).then(read).catch(console.error);
+    }
     return onSettingsChange(read);
   }, [playing.source]);
   const { x, y, width, height } = screen;
   const cursor = useMemo(() => cursorOn({ x, y, width, height }), [x, y, width, height]);
-  return <WebWallpaper page={playing.page} settings={settings} paused={paused} cursor={cursor} style={style} onReady={onReady} />;
+  const press = useMemo(() => pressOn({ x, y, width, height }), [x, y, width, height]);
+  return <WebWallpaper page={playing.page} settings={settings} paused={paused} cursor={cursor} press={press} style={style} onReady={onReady} />;
 }
 
 function VideoLayer({ paused, ...props }) {
