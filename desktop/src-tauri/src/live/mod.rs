@@ -232,7 +232,17 @@ pub async fn stop(app: &AppHandle) {
     save(app, None);
 }
 
-/// Tells web wallpapers where the mouse is; the desktop icons sit on top and get the real events.
+#[cfg(target_os = "windows")]
+#[derive(Clone, Serialize)]
+struct Press {
+    x: f64,
+    y: f64,
+    /// As in the browser: 0 is left, 2 is right.
+    button: u8,
+    down: bool,
+}
+
+/// Tells web wallpapers what the mouse does; the desktop icons sit on top and get the real events.
 #[cfg(target_os = "windows")]
 fn follow_cursor(app: &AppHandle) {
     static FOLLOWING: AtomicBool = AtomicBool::new(false);
@@ -242,8 +252,9 @@ fn follow_cursor(app: &AppHandle) {
     let app = app.clone();
     tauri::async_runtime::spawn(async move {
         let mut last = None;
+        let mut held = [false; 2];
         loop {
-            tokio::time::sleep(Duration::from_millis(33)).await;
+            tokio::time::sleep(Duration::from_millis(16)).await;
             let state = app.state::<LiveState>();
             let web = state.playing.lock().unwrap().as_ref().is_some_and(|p| p.kind == Kind::Web);
             if !web {
@@ -254,6 +265,17 @@ fn follow_cursor(app: &AppHandle) {
             if now != last && !state.paused.load(Ordering::SeqCst) {
                 last = now;
                 let _ = app.emit_to(WINDOW, "live-cursor", now);
+            }
+            // Clicks count only on the empty desktop, never the ones meant for a program.
+            let buttons = windows::buttons();
+            for (i, button) in [0, 2].into_iter().enumerate() {
+                let down = buttons[i] && (held[i] || windows::cursor_on_desktop());
+                if down != held[i] {
+                    held[i] = down;
+                    if let Some((x, y)) = now {
+                        let _ = app.emit_to(WINDOW, "live-press", Press { x, y, button, down });
+                    }
+                }
             }
         }
     });

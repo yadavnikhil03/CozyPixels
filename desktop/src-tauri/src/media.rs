@@ -84,6 +84,32 @@ pub async fn fetch(url: &str) -> Result<Vec<u8>, String> {
     Ok(bytes.into())
 }
 
+/// Streams a large file to disk, reporting how much has arrived: a fraction, or null when the
+/// server doesn't say how large the file is.
+pub async fn download_large(url: &str, dest: &Path, limit: u64, progress: impl Fn(Option<f64>)) -> Result<(), String> {
+    use tokio::io::AsyncWriteExt;
+    let failed = |e: reqwest::Error| if e.status().is_some_and(|s| s.as_u16() == 404) { "Nothing was found at this link".to_string() } else { format!("Download failed: {e}") };
+    let mut response = http_client().get(url).send().await.and_then(|r| r.error_for_status()).map_err(failed)?;
+    let total = response.content_length();
+    if let Some(parent) = dest.parent() {
+        tokio::fs::create_dir_all(parent).await.map_err(|e| format!("Could not create folder: {e}"))?;
+    }
+    let mut file = tokio::fs::File::create(dest).await.map_err(|e| format!("Could not save file: {e}"))?;
+    let (mut received, mut told) = (0u64, std::time::Instant::now());
+    while let Some(chunk) = response.chunk().await.map_err(|e| format!("Download interrupted: {e}"))? {
+        received += chunk.len() as u64;
+        if received > limit {
+            return Err("This download is too large".into());
+        }
+        file.write_all(&chunk).await.map_err(|e| format!("Could not save file: {e}"))?;
+        if told.elapsed() > Duration::from_millis(120) {
+            told = std::time::Instant::now();
+            progress(total.map(|t| received as f64 / t.max(1) as f64));
+        }
+    }
+    file.flush().await.map_err(|e| format!("Could not save file: {e}"))
+}
+
 pub async fn download(url: &str, dest: &Path) -> Result<(), String> {
     write_file(dest, &fetch(url).await?).await
 }

@@ -114,6 +114,27 @@ pub fn cursor() -> Option<(f64, f64)> {
     Some((x, y))
 }
 
+/// Whether the left and right mouse buttons are down, or were for a moment since the last look.
+pub fn buttons() -> [bool; 2] {
+    let swapped = unsafe { GetSystemMetrics(SM_SWAPBUTTON) } != 0;
+    let physical = if swapped { [VK_RBUTTON, VK_LBUTTON] } else { [VK_LBUTTON, VK_RBUTTON] };
+    physical.map(|key| unsafe { GetAsyncKeyState(key) } != 0)
+}
+
+/// True when nothing but the desktop is under the mouse.
+pub fn cursor_on_desktop() -> bool {
+    unsafe {
+        let mut point = POINT { x: 0, y: 0 };
+        if GetCursorPos(&mut point) == 0 {
+            return false;
+        }
+        let top = GetAncestor(WindowFromPoint(point), GA_ROOT);
+        let mut class = [0u8; 16];
+        let length = GetClassNameA(top, class.as_mut_ptr().cast(), class.len() as i32).max(0) as usize;
+        matches!(&class[..length], b"WorkerW" | b"Progman")
+    }
+}
+
 /// True when a window fills every monitor, so the desktop can't be seen anywhere.
 pub fn desktop_covered() -> bool {
     const DWMWA_CLOAKED: u32 = 14;

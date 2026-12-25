@@ -1,3 +1,4 @@
+mod feeds;
 mod library;
 mod live;
 mod imported;
@@ -150,6 +151,7 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .plugin(tauri_plugin_autostart::Builder::new().args([AUTOSTART_FLAG]).build())
         .manage(live::LiveState::default())
+        .manage(feeds::Feeds::default())
         .setup(|app| {
             build_tray(app)?;
             // The window starts hidden so a launch at login stays in the tray.
@@ -173,8 +175,14 @@ pub fn run() {
             live::live_loaded,
             live::live_failed,
             live::stop_live_wallpaper,
+            feeds::live_feeds,
             lively::prepare_lively,
+            lively::community_updates,
+            lively::downloaded_lively,
+            lively::remove_download,
             imported::import_lively,
+            imported::import_link,
+            imported::share_lively,
             imported::imported_lively,
             imported::remove_imported_lively,
             imported::lively_library,
