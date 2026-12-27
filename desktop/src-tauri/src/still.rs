@@ -2,14 +2,39 @@
 
 use std::path::Path;
 
-/// WebP support in the Windows shell depends on an optional codec, so hand it
-/// a PNG instead of risking a black desktop.
+/// Whether Windows itself has a codec for this picture.
+#[cfg(target_os = "windows")]
+fn windows_can_read(path: &Path) -> bool {
+    use windows::core::HSTRING;
+    use windows::Graphics::Imaging::BitmapDecoder;
+    use windows::Storage::{FileAccessMode, StorageFile};
+
+    let native = HSTRING::from(path.to_string_lossy().replace('/', "\\"));
+    let open = || -> windows::core::Result<()> {
+        let file = StorageFile::GetFileFromPathAsync(&native)?.get()?;
+        let stream = file.OpenAsync(FileAccessMode::Read)?.get()?;
+        BitmapDecoder::CreateAsync(&stream)?.get().map(|_| ())
+    };
+    open().is_ok()
+}
+
+/// Windows accepts any file as the wallpaper and shows a black desktop when it can't read it.
+/// WebP depends on an optional codec, so it is handed over as a PNG. This goes by what is in
+/// the file, because downloaded pictures often have the wrong extension.
 #[cfg(target_os = "windows")]
 fn shell_compatible(path: &Path, cache_dir: &Path) -> Result<std::path::PathBuf, String> {
+    use image::ImageFormat;
+    use std::io::Read;
     use sha2::{Digest, Sha256};
 
-    if crate::media::extension(&path.to_string_lossy()) != "webp" {
-        return Ok(path.to_path_buf());
+    let unreadable = |e: std::io::Error| format!("Could not read this image: {e}");
+    let mut start = Vec::new();
+    std::fs::File::open(path).map_err(unreadable)?.take(64).read_to_end(&mut start).map_err(unreadable)?;
+    match image::guess_format(&start).ok() {
+        Some(ImageFormat::Jpeg | ImageFormat::Png | ImageFormat::Bmp) => return Ok(path.to_path_buf()),
+        Some(ImageFormat::WebP) => {}
+        _ if windows_can_read(path) => return Ok(path.to_path_buf()),
+        _ => return Err("Windows can't show this image".into()),
     }
     let dir = cache_dir.join("converted");
     std::fs::create_dir_all(&dir).map_err(|e| format!("Could not create folder: {e}"))?;
@@ -17,7 +42,12 @@ fn shell_compatible(path: &Path, cache_dir: &Path) -> Result<std::path::PathBuf,
     let converted = dir.join(format!("{hash}.png"));
     if !converted.is_file() {
         let part = dir.join(format!("{hash}.part"));
-        image::open(path)
+        image::ImageReader::open(path)
+            .map_err(image::ImageError::from)
+            .and_then(|mut reader| {
+                reader.set_format(ImageFormat::WebP);
+                reader.decode()
+            })
             .and_then(|img| img.save_with_format(&part, image::ImageFormat::Png))
             .map_err(|e| format!("Could not read this image: {e}"))?;
         std::fs::rename(&part, &converted).map_err(|e| format!("Could not save file: {e}"))?;

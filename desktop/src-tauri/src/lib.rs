@@ -17,6 +17,15 @@ const AUTOSTART_FLAG: &str = "--autostart";
 /// Serialises every change to the desktop, still or live.
 pub(crate) static WALLPAPER_LOCK: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
+/// Makes sure the files of a wallpaper are on this PC. The path is empty for web wallpapers.
+pub(crate) async fn fetch(app: &AppHandle, source: &str) -> Result<std::path::PathBuf, String> {
+    if lively::is_lively(source) {
+        lively::install(app, source).await?;
+        return Ok(std::path::PathBuf::new());
+    }
+    media::ensure_local(app, source).await
+}
+
 /// Applies a still or live wallpaper. `wanted` is checked once the file is
 /// ready, so a cancelled request doesn't replace a newer choice.
 /// Returns whether the wallpaper was applied.
@@ -26,12 +35,7 @@ pub(crate) async fn apply(
     wanted: impl Fn() -> bool,
 ) -> Result<bool, String> {
     // Fetched before taking the lock, so a slow download doesn't hold up other changes.
-    let path = if lively::is_lively(source) {
-        lively::install(app, source).await?;
-        std::path::PathBuf::new()
-    } else {
-        media::ensure_local(app, source).await?
-    };
+    let path = fetch(app, source).await?;
     let _guard = WALLPAPER_LOCK.lock().await;
     if !wanted() {
         return Ok(false);

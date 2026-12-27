@@ -12,6 +12,13 @@
 
 - Optimized Rust release profile (`opt-level = "z"`, full LTO, `codegen-units = 1`, `strip = true`) and NSIS `lzma` compression for significantly smaller installers and executables.
 
+### Fixed
+
+- Scrolling a folder of your own wallpapers stuttered when it had videos in it. Videos now rest on a small still and play when you point at them, and only cards near the screen load anything.
+- The desktop could stay black after you started the PC. A live wallpaper now appears once it is ready instead of covering the desktop with black while it loads, and the app keeps trying if the desktop, the network or a drive isn't ready yet.
+- Auto-rotate waited a whole interval when a wallpaper couldn't be used, and never started if its folder was missing at login. It now moves on to the next one within seconds.
+- Pictures that Windows can't read are refused instead of leaving a black desktop, and WebP pictures saved with another extension work.
+
 ## [1.9.0] - 2026-12-25
 
 ### Added

@@ -15,6 +15,8 @@ use tokio::sync::oneshot;
 
 pub const WINDOW: &str = "live-wallpaper";
 const LOAD_TIMEOUT: Duration = Duration::from_secs(20);
+/// How often to try again to bring back the wallpaper after login, about ten minutes in all.
+const RESTORE_ATTEMPTS: u32 = 24;
 
 /// A monitor's area as fractions of the live wallpaper window.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -207,7 +209,8 @@ pub async fn play(app: &AppHandle, source: &str) -> Result<(), String> {
                 let _ = app.emit_to(WINDOW, "live-wallpaper", &previous);
                 *state.playing.lock().unwrap() = Some(previous);
             }
-            _ => stop(app).await,
+            // Still remembered, so a wallpaper that isn't ready at login gets another chance.
+            _ => clear(app).await,
         }
         return Err(e);
     }
@@ -220,8 +223,13 @@ pub async fn play(app: &AppHandle, source: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// The caller must hold the wallpaper lock.
+/// Stops for good. The caller must hold the wallpaper lock.
 pub async fn stop(app: &AppHandle) {
+    clear(app).await;
+    save(app, None);
+}
+
+async fn clear(app: &AppHandle) {
     let state = app.state::<LiveState>();
     state.loading.lock().unwrap().take();
     let was_playing = state.playing.lock().unwrap().take().is_some();
@@ -229,7 +237,6 @@ pub async fn stop(app: &AppHandle) {
         close_window(app).await;
         let _ = app.emit("live-wallpaper-status", None::<&str>);
     }
-    save(app, None);
 }
 
 #[cfg(target_os = "windows")]
@@ -349,18 +356,33 @@ fn save(app: &AppHandle, source: Option<&str>) {
     }
 }
 
-/// Brings back the live wallpaper from the previous session.
+fn saved_source(app: &AppHandle) -> Option<String> {
+    let json = std::fs::read(saved_path(app)?).ok()?;
+    Some(serde_json::from_slice::<Saved>(&json).ok()?.source)
+}
+
+/// Brings back the live wallpaper from the previous session. Right after login the desktop,
+/// the network or the drive it is on may not be ready, so this keeps trying for a while.
 pub async fn restore(app: AppHandle) {
-    let saved = saved_path(&app)
-        .and_then(|path| std::fs::read(path).ok())
-        .and_then(|json| serde_json::from_slice::<Saved>(&json).ok());
-    let Some(saved) = saved else { return };
-    let _guard = crate::WALLPAPER_LOCK.lock().await;
-    if app.state::<LiveState>().playing.lock().unwrap().is_some() {
-        return;
-    }
-    if let Err(e) = play(&app, &saved.source).await {
+    let Some(source) = saved_source(&app) else { return };
+    for attempt in 0..RESTORE_ATTEMPTS {
+        // Fetched before taking the lock, so a slow download doesn't hold up other changes.
+        let mut result = crate::fetch(&app, &source).await.map(|_| ());
+        {
+            let _guard = crate::WALLPAPER_LOCK.lock().await;
+            // Something else was chosen in the meantime.
+            if saved_source(&app).as_ref() != Some(&source)
+                || app.state::<LiveState>().playing.lock().unwrap().is_some()
+            {
+                return;
+            }
+            if result.is_ok() {
+                result = play(&app, &source).await;
+            }
+        }
+        let Err(e) = result else { return };
         eprintln!("[CozyPixels] could not restore the live wallpaper: {e}");
+        tokio::time::sleep(Duration::from_secs((2 << attempt.min(4)).min(30))).await;
     }
 }
 
@@ -381,6 +403,13 @@ pub fn live_playing(state: tauri::State<LiveState>) -> Option<Playing> {
 
 #[tauri::command]
 pub fn live_loaded(app: AppHandle, id: u64) {
+    // The window stays hidden until now: before its first frame it is only a black rectangle.
+    #[cfg(target_os = "windows")]
+    if app.state::<LiveState>().playing.lock().unwrap().as_ref().is_some_and(|p| p.id == id) {
+        if let Some(hwnd) = app.get_webview_window(WINDOW).and_then(|w| handle(&w).ok()) {
+            windows::show(hwnd);
+        }
+    }
     finish_loading(&app, id, Ok(()));
 }
 

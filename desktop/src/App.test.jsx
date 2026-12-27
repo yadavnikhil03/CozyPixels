@@ -199,6 +199,32 @@ describe('App', () => {
     expect(screen.queryByLabelText('Preview Snow')).toBeNull();
   });
 
+  it('looks again for a folder that was not there at startup', async () => {
+    localStorage.setItem('cozy_localFolders', '["D:\\\\walls"]');
+    let ready = false;
+    invoke.mockImplementation(async (command) => {
+      if (command !== 'scan_local_directory') return null;
+      if (!ready) throw new Error('Folder not found');
+      return ['D:\\walls\\pond.jpg'];
+    });
+    render(<App />);
+    await screen.findByText('Folder not found');
+    expect(screen.queryByLabelText('Preview Pond')).toBeNull();
+    ready = true;
+    expect(await screen.findByLabelText('Preview Pond', {}, { timeout: 7000 })).toBeInTheDocument();
+  }, 10_000);
+
+  it('opens a local video only while you point at it', async () => {
+    localStorage.setItem('cozy_localFolders', '["C:\\\\walls"]');
+    render(<App />);
+    const card = (await screen.findByLabelText('Preview Loop')).closest('.card');
+    expect(card.querySelector('video')).toBeNull();
+    fireEvent.mouseEnter(card);
+    await waitFor(() => expect(card.querySelector('video').src).toContain('loop.mp4'));
+    fireEvent.mouseLeave(card);
+    await waitFor(() => expect(card.querySelector('video')).toBeNull());
+  });
+
   it('measures sound only for the wallpaper that asks for it', async () => {
     invoke.mockImplementation(async (command) => (command === 'prepare_lively' ? 'http://lively.localhost/snow/index.html' : null));
     render(<App />);

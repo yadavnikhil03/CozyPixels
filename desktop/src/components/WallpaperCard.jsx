@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { LuCheck, LuDownload, LuHeart, LuImageOff, LuMonitor, LuPlay, LuTrash2 } from 'react-icons/lu';
 import { imageUrl, isLive, isVideo, titleOf } from '../lib/catalog.js';
+import { useNearView } from '../hooks/useNearView.js';
 import { useThumbnail } from '../hooks/useThumbnail.js';
 import { isImported, isLively, REACTS, settingsFor } from '../lib/lively.js';
 import { invoke } from '../lib/tauri.js';
@@ -8,6 +9,8 @@ import { PixelLoader } from './Brand.jsx';
 import { WebWallpaper } from './WebWallpaper.jsx';
 
 const HOVER_MS = 450;
+/** Cards pass under a resting mouse while scrolling; those must not start to play. */
+const PLAY_MS = 150;
 
 /** The wallpaper itself, small, once you have pointed at its card for a moment. */
 function LivePeek({ wallpaper }) {
@@ -32,11 +35,22 @@ export const WallpaperCard = React.memo(function WallpaperCard({
 }) {
   const [state, setState] = useState('loading');
   const [hovered, setHovered] = useState(false);
-  const video = useRef(null);
-  const thumb = useThumbnail(wallpaper);
-  // GIFs rest on a still until you point at them.
-  const playing = hovered && isLive(wallpaper) && !isLively(wallpaper) && !isVideo(wallpaper);
-  const src = playing ? imageUrl(wallpaper) : thumb;
+  const [pointed, setPointed] = useState(false);
+  const card = useRef(null);
+  const near = useNearView(card);
+  const { src: thumb, failed } = useThumbnail(wallpaper, near);
+  useEffect(() => {
+    if (!hovered) return undefined;
+    const timer = setTimeout(() => setPointed(true), PLAY_MS);
+    return () => {
+      clearTimeout(timer);
+      setPointed(false);
+    };
+  }, [hovered]);
+  // GIFs and videos rest on a still until you point at them.
+  const playing = pointed && isLive(wallpaper) && !isLively(wallpaper);
+  const video = isVideo(wallpaper) && (playing || (failed && near));
+  const src = playing || failed ? imageUrl(wallpaper) : thumb;
   const title = titleOf(wallpaper);
   const media = {
     className: 'card__media',
@@ -46,27 +60,22 @@ export const WallpaperCard = React.memo(function WallpaperCard({
 
   return (
     <article
+      ref={card}
       className="card"
       data-state={state}
       data-selected={selected || undefined}
-      onMouseEnter={() => {
-        setHovered(true);
-        video.current?.play().catch(() => {});
-      }}
-      onMouseLeave={() => {
-        setHovered(false);
-        video.current?.pause();
-      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
       {state === 'error' ? (
         <div className="card__error">
           <LuImageOff size={20} />
           Couldn't load
         </div>
-      ) : isVideo(wallpaper) ? (
-        <video {...media} ref={video} loop muted playsInline preload="metadata" onLoadedData={() => setState('ready')} />
+      ) : video ? (
+        <video {...media} key={playing ? 'playing' : 'still'} poster={thumb ?? undefined} autoPlay={playing} loop muted playsInline preload="metadata" onLoadedData={() => setState('ready')} />
       ) : (
-        <img {...media} alt="" loading="lazy" decoding="async" onLoad={() => setState('ready')} />
+        <img {...media} src={isVideo(wallpaper) ? (thumb ?? undefined) : media.src} alt="" loading="lazy" decoding="async" onLoad={() => setState('ready')} />
       )}
 
       {hovered && downloaded && !selecting && <LivePeek wallpaper={wallpaper} />}

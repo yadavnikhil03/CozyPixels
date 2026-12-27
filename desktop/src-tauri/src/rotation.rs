@@ -6,6 +6,9 @@ use std::time::{Duration, SystemTime};
 use tauri::{AppHandle, Emitter};
 
 const MIN_INTERVAL_MS: u64 = 60_000;
+/// After a wallpaper that can't be used, the next one gets its turn this soon. Doubles each time.
+const RETRY_MS: u64 = 3_000;
+const MAX_RETRY_MS: u64 = 60_000;
 
 static INTERVAL_MS: AtomicU64 = AtomicU64::new(15 * 60_000);
 /// Bumped on every start and stop; a running loop exits when it goes stale.
@@ -15,6 +18,10 @@ static GENERATION: AtomicU64 = AtomicU64::new(0);
 pub struct RotationItem {
     name: String,
     source: String,
+}
+
+fn retry_delay(failures: u32) -> u64 {
+    (RETRY_MS << failures.min(10)).min(MAX_RETRY_MS)
 }
 
 fn is_current(generation: u64) -> bool {
@@ -55,15 +62,23 @@ pub async fn start_auto_rotate(
     tauri::async_runtime::spawn(async move {
         let mut index = start_index % items.len();
         let mut first_delay = Some(initial_delay_ms);
+        let mut failures = 0;
         while wait(generation, first_delay.take()).await {
             let item = &items[index];
             index = (index + 1) % items.len();
             match crate::apply(&app, &item.source, || is_current(generation)).await {
                 Ok(true) => {
+                    failures = 0;
                     let _ = app.emit("wallpaper-changed", item);
                 }
                 Ok(false) => break,
-                Err(e) => eprintln!("[CozyPixels] rotation skipped {}: {e}", item.name),
+                Err(e) => {
+                    // Often the network isn't up yet after login. Waiting the whole interval
+                    // would leave the desktop without a wallpaper until then.
+                    eprintln!("[CozyPixels] rotation skipped {}: {e}", item.name);
+                    first_delay = Some(retry_delay(failures));
+                    failures += 1;
+                }
             }
         }
     });
@@ -78,4 +93,17 @@ pub fn stop_auto_rotate() {
 #[tauri::command]
 pub fn update_rotate_interval(interval_ms: u64) {
     INTERVAL_MS.store(interval_ms.max(MIN_INTERVAL_MS), Ordering::SeqCst);
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn retries_soon_but_less_and_less_often() {
+        assert_eq!(retry_delay(0), 3_000);
+        assert_eq!(retry_delay(1), 6_000);
+        assert_eq!(retry_delay(5), MAX_RETRY_MS);
+        assert_eq!(retry_delay(u32::MAX), MAX_RETRY_MS);
+    }
 }
