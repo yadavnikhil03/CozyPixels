@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.9.1] - 2026-12-25
+## [1.9.1] - 2026-12-27
 
 ### Added
 
@@ -10,7 +10,7 @@
 
 ### Changed
 
-- Optimized Rust release profile (`opt-level = "z"`, full LTO, `codegen-units = 1`, `panic = "abort"`, `strip = true`) and NSIS `lzma` compression for significantly smaller installers and executables.
+- Optimized Rust release profile (`opt-level = "z"`, full LTO, `codegen-units = 1`, `strip = true`) and NSIS `lzma` compression for significantly smaller installers and executables.
 
 ## [1.9.0] - 2026-12-25
 

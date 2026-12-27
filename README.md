@@ -25,7 +25,7 @@ CozyPixels is a hand-picked collection of more than 1,300 wallpapers, and three 
 - **Live wallpapers.** Play GIF, MP4, WebM and interactive web wallpapers behind your desktop icons.
 - **Your own folders.** Add folders from your computer and use them next to the collection.
 - **Fresh by itself.** Change the wallpaper on a timer, from all wallpapers or one collection.
-- **Five themes.** Light, Dark, Doomsday, Spider-Man and Iron Man.
+- **Six themes.** Light, Dark, Doomsday, Spider-Man, Iron Man and Venom.
 - **Stays out of the way.** It lives in the system tray, can start at login, and updates from inside the app.
 
 ### Community wallpapers

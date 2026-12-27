@@ -115,6 +115,12 @@ export default function App() {
   }, []);
 
   const changeTheme = (next) => {
+    if (venomEyes) {
+      if (next === 'venom') return;
+      // The transition does not block clicks, so a newer choice has to stop it from setting Venom later.
+      venomRef.current?.cancel();
+      setVenomEyes(false);
+    }
     if (next === theme || scene) return;
     // Play braided WebGL2 symbiote tendrils + white curved eyes flash for Venom.
     if (next === 'venom' && animations && venomRef.current) {
