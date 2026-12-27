@@ -1,6 +1,6 @@
 [package]
 name = "desktop"
-version = "1.9.0"
+version = "1.9.1"
 description = "CozyPixels Desktop - Wallpaper Manager"
 authors = ["Nikhil Yadav <@yadavnikhil03>"]
 edition = "2021"
@@ -38,3 +38,10 @@ windows = { version = "0.52", features = ["Foundation", "Media_Control", "Storag
 [target.'cfg(target_os = "macos")'.dependencies]
 cocoa = "0.25"
 objc = "0.2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

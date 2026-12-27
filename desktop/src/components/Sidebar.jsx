@@ -5,9 +5,9 @@ import {
 import { folderName, titleOf } from '../lib/catalog.js';
 import { livelyFor } from '../lib/lively.js';
 import { Skyline } from './Skyline.jsx';
-import { DoomMark, IronMark, Spider, SpiderMark } from './ThemeMarks.jsx';
+import { DoomMark, IronMark, Spider, SpiderMark, VenomMark } from './ThemeMarks.jsx';
 
-const MARKS = { doomsday: DoomMark, spiderman: SpiderMark, ironman: IronMark };
+const MARKS = { doomsday: DoomMark, spiderman: SpiderMark, ironman: IronMark, venom: VenomMark };
 
 function Item({ icon: Icon, label, count, active, onSelect, onRemove }) {
   return (

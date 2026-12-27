@@ -43,6 +43,27 @@ export function IronMark({ size = 40 }) {
   );
 }
 
+export function VenomMark({ size = 36 }) {
+  return (
+    <svg className="mark" width={size} height={size} viewBox="-150 -180 300 360" aria-hidden="true">
+      <path
+        fill="#0b0c10"
+        stroke="rgba(241,245,249,0.42)"
+        strokeWidth="6"
+        d="M0-172C94-172 138-100 132-8 126 84 68 172 0 176-68 172-126 84-132-8-138-100-94-172 0-172z"
+      />
+      {both(
+        <path
+          className="mark__lens"
+          fill="#f8fafc"
+          style={{ filter: 'drop-shadow(0 0 10px rgba(255,255,255,0.55))' }}
+          d="M16 14C34-42 82-72 122-68 112-14 82 28 48 34 32 36 22 28 16 14z"
+        />,
+      )}
+    </svg>
+  );
+}
+
 /** Hangs from its thread and drops to the selected item. */
 export function Spider() {
   return (

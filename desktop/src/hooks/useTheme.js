@@ -3,10 +3,10 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { invoke, isTauri } from '../lib/tauri.js';
 import { useStoredState } from './useStoredState.js';
 
-const TITLEBAR = { dark: [22, 22, 24], light: [228, 230, 232], doomsday: [10, 18, 10], spiderman: [110, 8, 18], ironman: [92, 11, 15] };
+const TITLEBAR = { dark: [22, 22, 24], light: [228, 230, 232], doomsday: [10, 18, 10], spiderman: [110, 8, 18], ironman: [92, 11, 15], venom: [6, 6, 9] };
 
 /** The window frame only knows light and dark. */
-const FRAME = { system: null, light: 'light', dark: 'dark', doomsday: 'dark', spiderman: 'dark', ironman: 'dark' };
+const FRAME = { system: null, light: 'light', dark: 'dark', doomsday: 'dark', spiderman: 'dark', ironman: 'dark', venom: 'dark' };
 
 /** `theme` is the preference: system, light, dark, doomsday, spiderman or ironman. */
 export function useTheme() {
@@ -22,16 +22,17 @@ export function useTheme() {
     return () => query.removeEventListener('change', onChange);
   }, []);
 
-  const resolved = theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
+  const knownTheme = Object.prototype.hasOwnProperty.call(FRAME, theme) ? theme : 'system';
+  const resolved = knownTheme === 'system' ? (systemDark ? 'dark' : 'light') : knownTheme;
 
   // Before paint, so the first frame already has the right colors.
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = resolved;
     if (!isTauri()) return;
-    getCurrentWindow().setTheme(FRAME[theme]).catch(console.error);
-    const [red, green, blue] = TITLEBAR[resolved];
+    getCurrentWindow().setTheme(FRAME[knownTheme]).catch(console.error);
+    const [red, green, blue] = TITLEBAR[resolved] ?? TITLEBAR.dark;
     invoke('set_titlebar_color', { red, green, blue }).catch(console.error);
-  }, [theme, resolved]);
+  }, [knownTheme, resolved]);
 
-  return [theme, setTheme];
+  return [knownTheme, setTheme];
 }

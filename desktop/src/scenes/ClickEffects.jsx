@@ -73,7 +73,37 @@ function repulsor(ctx, t, size) {
   }
 }
 
-const EFFECTS = { spiderman: splat, doomsday: shards, ironman: repulsor };
+/** Glossy black symbiote tendril splash with cool silver rims. */
+function symbiote(ctx, t, size, seed) {
+  const rnd = random(seed);
+  const reach = size * easeOut(Math.min(1, t * 1.5));
+  ctx.globalAlpha = 1 - t ** 1.8;
+  for (let i = 0; i < 8; i++) {
+    const a = ((i + rnd() * 0.5) / 8) * Math.PI * 2;
+    const len = reach * (0.55 + rnd() * 0.55);
+    const wave = Math.sin(t * 9 + i) * 6;
+    const ex = Math.cos(a) * len;
+    const ey = Math.sin(a) * len;
+    const cx = Math.cos(a) * (len * 0.55) - Math.sin(a) * wave;
+    const cy = Math.sin(a) * (len * 0.55) + Math.cos(a) * wave;
+    ctx.strokeStyle = '#07070a';
+    ctx.lineWidth = Math.max(1.2, (1 - t) * 7.5);
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(cx, cy, ex, ey);
+    ctx.stroke();
+
+    ctx.strokeStyle = 'rgba(241, 245, 249, 0.72)';
+    ctx.lineWidth = Math.max(0.6, (1 - t) * 1.6);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(cx, cy, ex, ey);
+    ctx.stroke();
+  }
+}
+
+const EFFECTS = { spiderman: splat, doomsday: shards, ironman: repulsor, venom: symbiote };
 
 export function ClickEffects({ theme }) {
   const canvas = useRef(null);

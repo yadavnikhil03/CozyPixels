@@ -1,0 +1,198 @@
+/*
+ * Venom — Symbiote Awakening: deep obsidian, wet graphite, and cool silver-white
+ * highlights with subtle organic edge sheen. Zero loud neon.
+ */
+[data-theme='venom'] {
+  color-scheme: dark;
+  --bg: #040406;
+  --surface: #0b0b0f;
+  --raised: #15161d;
+  --line: rgb(229 231 235 / 0.14);
+  --hover: rgb(229 231 235 / 0.09);
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --accent: #eef2f6;
+  --on-accent: #050507;
+  --danger: #f87171;
+  --on-danger: #2a0404;
+  --shadow: 0 24px 60px rgb(0 0 0 / 0.88);
+  --symbiote-chrome: linear-gradient(176deg, #ffffff 10%, #cfd4dc 48%, #6b7280 56%, #e5e7eb 90%);
+}
+
+[data-theme='venom'] :is(.brand span, .topbar h1, .sheet__header h2, .dialog h2, .empty h2) {
+  color: transparent;
+  background: var(--symbiote-chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 1px 6px rgb(255 255 255 / 0.18));
+  padding-right: 4px;
+}
+
+/* Sidebar: glossy obsidian with slow organic silver edge drift */
+[data-theme='venom'] .sidebar {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(90% 35% at 15% 0%, rgb(255 255 255 / 0.08), transparent 72%),
+    linear-gradient(180deg, #09090d 0%, #050508 60%, #030305 100%);
+  border-right-color: rgb(229 231 235 / 0.12);
+}
+
+[data-theme='venom'] .sidebar::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2px;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0%, rgb(241 245 249 / 0.45) 50%, transparent 100%);
+  animation: venomEdgeSheen 7s ease-in-out infinite;
+}
+
+@keyframes venomEdgeSheen {
+  0%, 100% { opacity: 0.25; transform: translateY(-10%); }
+  50% { opacity: 0.8; transform: translateY(10%); }
+}
+
+[data-theme='venom'] .nav__item { color: #cbd5e1; border-radius: 6px; }
+[data-theme='venom'] :is(.nav__heading, .nav__count) { color: #8f96a3; }
+[data-theme='venom'] .nav__item[aria-current] {
+  color: #ffffff;
+  background: linear-gradient(90deg, rgb(241 245 249 / 0.18), rgb(241 245 249 / 0.04));
+}
+
+[data-theme='venom'] .nav__marker::after {
+  content: '';
+  position: absolute;
+  inset: 4px auto 4px 12px;
+  width: 3px;
+  border-radius: 2px;
+  background: #f8fafc;
+  box-shadow: 0 0 12px 1px rgb(255 255 255 / 0.55);
+}
+
+[data-theme='venom'] .now {
+  background: rgb(12 12 17 / 0.9);
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+[data-theme='venom'] .main {
+  background: radial-gradient(65% 38% at 62% -10%, rgb(229 231 235 / 0.09), transparent), var(--bg);
+}
+
+[data-theme='venom'] :is(.btn--primary, .btn--primary:hover:not(:disabled), .card__btn--set) {
+  color: #050507;
+  background: linear-gradient(105deg, transparent 36%, rgb(255 255 255 / 0.85) 50%, transparent 64%) 120% 0 / 220% 100% no-repeat,
+    linear-gradient(#f8fafc, #cfd5de);
+  box-shadow: 0 0 22px rgb(241 245 249 / 0.22);
+}
+[data-theme='venom'] :is(.btn--primary, .card__btn--set):hover:not(:disabled) {
+  animation: shine 0.6s var(--ease);
+}
+
+[data-theme='venom'] .hero {
+  background: #0a0b0f;
+  box-shadow: 0 0 0 1px #000, 0 0 0 1.5px rgb(229 231 235 / 0.22);
+}
+
+/* Cards: glossy obsidian rim + wet silver sheen sweep on hover */
+[data-theme='venom'] .card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(229 231 235 / 0.14);
+  background: linear-gradient(112deg, transparent 42%, rgb(255 255 255 / 0.30) 50%, transparent 58%) 130% 0 / 260% 100% no-repeat;
+  transition: box-shadow 0.2s;
+}
+
+[data-theme='venom'] .card:is(:hover, :focus-within)::after {
+  box-shadow: inset 0 0 0 1.5px rgb(248 250 252 / 0.72), inset 0 0 26px rgb(255 255 255 / 0.14);
+  background-position: -60% 0;
+  transition: background-position 0.7s var(--ease), box-shadow 0.2s;
+}
+
+[data-theme='venom'] .sheet {
+  background:
+    radial-gradient(85% 28% at 75% 0%, rgb(229 231 235 / 0.12), transparent),
+    var(--surface);
+  box-shadow: -1px 0 rgb(229 231 235 / 0.24), var(--shadow);
+}
+
+[data-theme='venom'] .scrim { background: rgb(0 0 0 / 0.76); }
+[data-theme='venom'] .preview { background: #020204; }
+
+[data-theme='venom'] .switch { background: #1d1f28; }
+[data-theme='venom'] .switch::after { background: linear-gradient(#f8fafc, #9ca3af); }
+[data-theme='venom'] .switch[aria-checked='true'] {
+  background: #3b3f4d;
+  box-shadow: 0 0 14px rgb(241 245 249 / 0.42);
+}
+
+/* Venom braided WebGL2 transition canvas + peak white curved eyes */
+.venom-transition-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 120;
+  pointer-events: none;
+  display: none;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+.venom-transition-canvas.is-active {
+  display: block;
+}
+
+.venom-eyes-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 121;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.venom-eyes-flash svg {
+  width: min(64vw, 620px);
+  height: auto;
+  animation: venomEyesPulse 1650ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes venomEyesPulse {
+  0%, 22% { opacity: 0; transform: scale(0.84); }
+  46% { opacity: 0.98; transform: scale(1); }
+  66% { opacity: 0.96; transform: scale(1.02); }
+  78% { opacity: 0.92; transform: scale(1.06); }
+  100% { opacity: 0; transform: scale(1.14); }
+}
+
+html.theme-switching,
+html.theme-switching body,
+html.theme-switching .sidebar,
+html.theme-switching .card,
+html.theme-switching .sheet {
+  transition: none !important;
+}
+
+/* Theme card preview swatch in Settings — dramatic full-width Venom hero card below Doomsday/Spider-Man/Iron Man */
+.theme[data-theme-id='venom'] {
+  grid-column: 1 / -1;
+}
+
+.theme[data-theme-id='venom'] i {
+  height: 62px;
+  background:
+    radial-gradient(ellipse 8% 36% at 44% 50%, #f8fafc 60%, transparent 66%),
+    radial-gradient(ellipse 8% 36% at 56% 50%, #f8fafc 60%, transparent 66%),
+    radial-gradient(circle at 12% 85%, rgb(229 231 235 / 0.24), transparent 44%),
+    radial-gradient(circle at 88% 18%, rgb(229 231 235 / 0.22), transparent 42%),
+    linear-gradient(145deg, #020204 0%, #151720 52%, #050508 100%);
+}
