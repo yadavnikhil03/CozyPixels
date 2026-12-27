@@ -41,12 +41,18 @@ unsafe extern "system" fn find_legacy_worker(top: HWND, out: LPARAM) -> BOOL {
     TRUE
 }
 
+unsafe fn split_desktop() {
+    let progman = FindWindowA(c"Progman".as_ptr(), null_mut());
+    if !progman.is_null() {
+        SendMessageTimeoutA(progman, WM_SPAWN_WORKER, 0xD, 1, SMTO_NORMAL, 1000, null_mut());
+    }
+}
+
 unsafe fn find_desktop() -> Result<Desktop, String> {
     let progman = FindWindowA(c"Progman".as_ptr(), null_mut());
     if progman.is_null() {
         return Err("The Windows desktop isn't running".into());
     }
-    SendMessageTimeoutA(progman, WM_SPAWN_WORKER, 0xD, 1, SMTO_NORMAL, 1000, null_mut());
 
     if GetWindowLongW(progman, GWL_EXSTYLE) as u32 & WS_EX_NOREDIRECTIONBITMAP != 0 {
         let icons = child(progman, c"SHELLDLL_DefView");
@@ -190,15 +196,18 @@ pub fn desktop_covered() -> bool {
     uncovered.is_empty()
 }
 
+/// Leaves a hidden window hidden: `show` it once there is something to see.
 /// Must run on the thread that owns `hwnd`.
 pub fn attach(hwnd: isize) -> Result<(), String> {
     let hwnd = hwnd as HWND;
     unsafe {
+        split_desktop();
         let desktop = find_desktop()?;
+        let visible = if IsWindowVisible(hwnd) != 0 { WS_VISIBLE } else { 0 };
 
         // A leftover frame or caption style would inset the video, so replace
         // the styles outright instead of masking bits off.
-        let style = WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN;
+        let style = WS_CHILD | WS_CLIPSIBLINGS | WS_CLIPCHILDREN | visible;
         let mut ex_style = WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE;
         if desktop.raised.is_some() {
             ex_style |= WS_EX_LAYERED;
@@ -227,7 +236,7 @@ pub fn attach(hwnd: isize) -> Result<(), String> {
             origin.y,
             area.right - area.left,
             area.bottom - area.top,
-            SWP_NOACTIVATE | SWP_FRAMECHANGED | SWP_SHOWWINDOW,
+            SWP_NOACTIVATE | SWP_FRAMECHANGED,
         );
         if placed == 0 {
             return Err(format!("Could not cover the desktop (error {})", GetLastError()));
@@ -242,17 +251,47 @@ pub fn attach(hwnd: isize) -> Result<(), String> {
     Ok(())
 }
 
+pub fn show(hwnd: isize) {
+    unsafe {
+        ShowWindow(hwnd as HWND, SW_SHOWNA);
+    }
+}
+
 pub fn is_alive(hwnd: isize) -> bool {
     unsafe { IsWindow(hwnd as HWND) != 0 }
 }
 
-/// False after a resolution or monitor change, or if the shell moved us.
+/// Whether we sit below the icons and above the Windows wallpaper.
+unsafe fn is_between(hwnd: HWND, desktop: &RaisedDesktop) -> bool {
+    if desktop.icons.is_null() {
+        return true;
+    }
+    let mut below = GetWindow(desktop.icons, GW_HWNDNEXT);
+    while !below.is_null() && below != desktop.wallpaper {
+        if below == hwnd {
+            return true;
+        }
+        below = GetWindow(below, GW_HWNDNEXT);
+    }
+    false
+}
+
+/// False after a resolution or monitor change, or if the shell moved us. Also false when the
+/// shell finished building the desktop after we attached, which happens right after login.
 pub fn is_in_place(hwnd: isize) -> bool {
+    let hwnd = hwnd as HWND;
     unsafe {
+        let Ok(desktop) = find_desktop() else {
+            // Explorer is restarting; there is nothing to attach to yet.
+            return true;
+        };
         let mut rect: RECT = std::mem::zeroed();
-        GetWindowRect(hwnd as HWND, &mut rect) != 0
-            && !GetParent(hwnd as HWND).is_null()
+        GetWindowRect(hwnd, &mut rect) != 0
+            && GetParent(hwnd) == desktop.parent
             && same_rect(&rect, &virtual_bounds())
+            && desktop.raised.map_or(true, |raised| {
+                GetWindowLongW(hwnd, GWL_EXSTYLE) as u32 & WS_EX_LAYERED != 0 && is_between(hwnd, &raised)
+            })
     }
 }
 

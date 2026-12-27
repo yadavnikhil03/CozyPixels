@@ -89,8 +89,11 @@ pub async fn thumbnail(app: AppHandle, source: String, ready_made: Option<String
 
     let path = media::cache_path(&dir, &key(&source)).with_extension("jpg");
     if !path.is_file() {
+        // A whole gallery asks at once. Local files wait here, before they are read into memory.
+        let local = !media::is_remote(&source);
+        let early = if local { Some(DECODING.acquire().await) } else { None };
         let bytes = original(&app, &source).await?;
-        let _slot = DECODING.acquire().await;
+        let _slot = if local { early } else { Some(DECODING.acquire().await) };
         let small = tokio::task::spawn_blocking(move || shrink(&bytes)).await.map_err(|e| e.to_string())??;
         media::write_file(&path, &small).await?;
     }

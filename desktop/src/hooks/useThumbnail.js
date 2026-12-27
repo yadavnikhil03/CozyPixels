@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { imageUrl, isVideo, sourceOf, thumbUrl } from '../lib/catalog.js';
 import { isLively } from '../lib/lively.js';
+import { queueImage, queueVideo, stillOfImage, stillOfVideo } from '../lib/still.js';
 import { fileUrl, invoke, isTauri } from '../lib/tauri.js';
 
 const known = new Map(); // wallpaper path -> URL of its small copy
@@ -10,28 +11,51 @@ const NO_PICTURE = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
 
 export const forgetThumbnails = () => known.clear();
 
-/** A small copy for the gallery, or null until it is ready. Falls back to the full file. */
-export function useThumbnail(wallpaper) {
+/** Your own files are read and shrunk on this PC, so they wait for their turn. */
+function makeThumbnail(wallpaper) {
+  const url = imageUrl(wallpaper);
+  if (isVideo(wallpaper)) return queueVideo(() => stillOfVideo(url));
+  const small = () =>
+    invoke('thumbnail', { source: sourceOf(wallpaper), readyMade: thumbUrl(wallpaper) }).then((file) => {
+      if (!file) throw new Error('No thumbnail');
+      return fileUrl(file);
+    });
+  // The backend can't read every format the webview can, such as AVIF.
+  return wallpaper.realPath ? queueImage(() => small().catch(() => stillOfImage(url))) : { promise: small(), cancel: () => {} };
+}
+
+/**
+ * A small copy for the gallery, or null until it is ready. Nothing is loaded before `near` is true.
+ * `failed` means that there is no small copy and the full file has to do.
+ */
+export function useThumbnail(wallpaper, near) {
   const { path, thumb } = wallpaper;
-  const ready = thumb ?? (isLively(wallpaper) ? NO_PICTURE : null) ?? known.get(path) ?? (isVideo(wallpaper) ? imageUrl(wallpaper) : isTauri() ? null : (thumbUrl(wallpaper) ?? imageUrl(wallpaper)));
-  const [found, setFound] = useState(null);
+  const ready =
+    thumb ??
+    (isLively(wallpaper) ? NO_PICTURE : null) ??
+    known.get(path) ??
+    (isTauri() || isVideo(wallpaper) ? null : (thumbUrl(wallpaper) ?? imageUrl(wallpaper)));
+  const [made, setMade] = useState(null); // { path, url }, where a null url means it failed
+  const current = made?.path === path ? made : null;
+  const needed = !ready && !current && near;
 
   useEffect(() => {
-    if (ready) return undefined;
+    if (!needed) return undefined;
     let mounted = true;
-    invoke('thumbnail', { source: sourceOf(wallpaper), readyMade: thumbUrl(wallpaper) })
-      .then((file) => {
-        if (!file) throw new Error('No thumbnail');
-        known.set(path, fileUrl(file));
-        return fileUrl(file);
+    const { promise, cancel } = makeThumbnail(wallpaper);
+    promise
+      .then((url) => {
+        known.set(path, url);
+        return url;
       })
       // Not remembered, so the next look tries again.
-      .catch(() => imageUrl(wallpaper))
-      .then((url) => mounted && setFound(url));
+      .catch(() => null)
+      .then((url) => mounted && setMade({ path, url }));
     return () => {
       mounted = false;
+      cancel();
     };
-  }, [ready, wallpaper, path]);
+  }, [needed, wallpaper, path]);
 
-  return ready ?? found;
+  return { src: ready ?? current?.url ?? null, failed: !ready && current !== null && !current.url };
 }

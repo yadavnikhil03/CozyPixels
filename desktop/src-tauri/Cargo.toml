@@ -33,7 +33,7 @@ tauri-plugin-updater = "2"
 
 [target.'cfg(windows)'.dependencies]
 winapi = { version = "0.3", features = ["dwmapi", "errhandlingapi", "ifdef", "minwindef", "netioapi", "pdh", "processthreadsapi", "sysinfoapi", "windef", "wingdi", "winreg", "winuser"] }
-windows = { version = "0.52", features = ["Foundation", "Media_Control", "Storage", "Storage_Streams", "System_UserProfile", "Win32_Foundation", "Win32_Media_Audio", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant"] }
+windows = { version = "0.52", features = ["Foundation", "Graphics_Imaging", "Media_Control", "Storage", "Storage_Streams", "System_UserProfile", "Win32_Foundation", "Win32_Media_Audio", "Win32_System_Com", "Win32_System_Com_StructuredStorage", "Win32_System_Variant"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
 cocoa = "0.25"
@@ -44,3 +44,13 @@ opt-level = "z"
 lto = true
 codegen-units = 1
 strip = true
+
+# Making gallery thumbnails is about four times slower when these are built for size.
+[profile.release.package]
+fdeflate = { opt-level = 3 }
+image = { opt-level = 3 }
+image-webp = { opt-level = 3 }
+miniz_oxide = { opt-level = 3 }
+png = { opt-level = 3 }
+zune-core = { opt-level = 3 }
+zune-jpeg = { opt-level = 3 }

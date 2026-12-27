@@ -3,6 +3,8 @@ import { folderName } from '../lib/catalog.js';
 import { errorText, fileUrl, invoke, isTauri } from '../lib/tauri.js';
 import { useStoredState } from './useStoredState.js';
 
+const RETRY_MS = 5_000;
+
 const toWallpaper = (folder) => (file) => {
   const realPath = file.replace(/\\/g, '/');
   return {
@@ -21,18 +23,33 @@ export function useLocalFolders(notify) {
   useEffect(() => {
     if (!isTauri()) return undefined;
     let cancelled = false;
+    const timers = new Map();
+    const scan = (folder) =>
+      invoke('scan_local_directory', { path: folder }).then((files) => files.map(toWallpaper(folder)));
+    // Right after login a second or network drive may not be there yet.
+    const retry = (folder) => {
+      if (cancelled) return;
+      timers.set(folder, setTimeout(() => {
+        scan(folder)
+          .then((found) => {
+            if (cancelled) return;
+            setLocal((all) => folders.flatMap((f) => (f === folder ? found : all.filter((w) => w.folder === f))));
+          })
+          .catch(() => retry(folder));
+      }, RETRY_MS));
+    };
     Promise.all(
       folders.map((folder) =>
-        invoke('scan_local_directory', { path: folder })
-          .then((files) => files.map(toWallpaper(folder)))
-          .catch((err) => {
-            if (!cancelled) notify(errorText(err), 'error');
-            return [];
-          }),
+        scan(folder).catch((err) => {
+          if (!cancelled) notify(errorText(err), 'error');
+          retry(folder);
+          return [];
+        }),
       ),
     ).then((lists) => !cancelled && setLocal(lists.flat()));
     return () => {
       cancelled = true;
+      timers.forEach(clearTimeout);
     };
   }, [folders, notify]);
 
