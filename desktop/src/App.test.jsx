@@ -82,6 +82,29 @@ describe('App', () => {
     expect(localStorage.getItem('cozy_theme')).toContain(id);
   }, 10_000);
 
+  it.each(['Light', 'Dark'])('keeps %s when it is chosen while the Venom transition plays', async (name) => {
+    // jsdom has no WebGL, and without it Venom is set at once.
+    const context = vi.spyOn(HTMLCanvasElement.prototype, 'getContext')
+      .mockImplementation((type) => (type === 'webgl2' ? new Proxy({}, { get: () => () => ({}) }) : null));
+    try {
+      localStorage.setItem('cozy_theme', '"dark"');
+      const { container } = render(<App />);
+      await screen.findByLabelText('Preview Quiet Lake');
+      fireEvent.click(screen.getByText('Settings'));
+      fireEvent.click(await screen.findByRole('radio', { name: 'Venom' }));
+      expect(container.querySelector('.venom-transition-canvas.is-active')).not.toBeNull();
+      expect(document.documentElement.dataset.theme).toBe('dark');
+      fireEvent.click(screen.getByRole('radio', { name }));
+      expect(container.querySelector('.venom-eyes-flash')).toBeNull();
+      // Longer than the whole transition.
+      await new Promise((done) => setTimeout(done, 1900));
+      expect(document.documentElement.dataset.theme).toBe(name.toLowerCase());
+    } finally {
+      cleanup();
+      context.mockRestore();
+    }
+  }, 10_000);
+
   it('changes theme at once when animations are off', async () => {
     localStorage.setItem('cozy_animations', 'false');
     const { container } = render(<App />);
